@@ -159,7 +159,7 @@ export default function Hero() {
           />
         ))}
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-10 lg:pb-28 lg:pt-20">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-28 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-10 lg:pb-28 lg:pt-20">
         <motion.div
           variants={container}
           initial="hidden"
@@ -234,7 +234,7 @@ export default function Hero() {
               <span className="text-sm font-semibold leading-tight">
                 Trusted by
                 <br />
-                Parents Everywhere
+                50k+ Parents
               </span>
               <LaurelIcon flip />
             </motion.div>
@@ -245,7 +245,7 @@ export default function Hero() {
           initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 }}
-          className="relative order-first mx-auto aspect-[4/5] w-full max-w-md lg:order-none lg:mx-0 lg:aspect-auto lg:h-[560px] lg:max-w-none"
+          className="relative order-last mx-auto mt-6 aspect-[4/5] w-full max-w-md lg:order-none lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[560px] lg:max-w-none"
         >
           <Image
             src="/images/home-hero-new.png"
@@ -300,28 +300,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <motion.a
-        href="#app"
-        aria-hidden
-        animate={shouldReduceMotion ? undefined : { y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-brand-navy/40 sm:flex"
-      >
-        <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">
-          Scroll
-        </span>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-4 w-4"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </motion.a>
+
     </section>
   );
 }

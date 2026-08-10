@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat_Alternates, Open_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 const montserratAlternates = Montserrat_Alternates({
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           />
           <Navbar />
           {children}
+          <Footer />
         </div>
       </body>
     </html>
