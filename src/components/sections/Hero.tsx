@@ -107,9 +107,9 @@ export default function Hero() {
     shouldReduceMotion
       ? undefined
       : {
-          y: [0, -10, 0],
-          transition: { duration: 5, repeat: Infinity, ease: "easeInOut" as const, delay },
-        };
+        y: [0, -10, 0],
+        transition: { duration: 5, repeat: Infinity, ease: "easeInOut" as const, delay },
+      };
 
   return (
     <section id="overview" className="relative scroll-mt-24 overflow-hidden">
@@ -131,7 +131,7 @@ export default function Hero() {
             : { opacity: [0.6, 0.3, 0.6], scale: [1, 1.2, 1] }
         }
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-        className="pointer-events-none absolute right-[-4rem] top-8 h-80 w-80 rounded-full bg-brand-sky/25 blur-3xl"
+        className="pointer-events-none absolute right-[-4rem] top-24 h-80 w-80 rounded-full bg-brand-sky/25 blur-3xl"
       />
       <motion.div
         aria-hidden
@@ -159,7 +159,7 @@ export default function Hero() {
           />
         ))}
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-28 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-10 lg:pb-28 lg:pt-20">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 pb-14 pt-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-10 lg:pb-16 lg:pt-14">
         <motion.div
           variants={container}
           initial="hidden"
@@ -248,7 +248,7 @@ export default function Hero() {
           className="relative order-last mx-auto mt-6 aspect-[4/5] w-full max-w-md lg:order-none lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[560px] lg:max-w-none"
         >
           <Image
-            src="/images/home-hero-new.png"
+            src="/images/home/home-hero-new.png"
             alt="A mother tenderly holding her baby"
             fill
             priority

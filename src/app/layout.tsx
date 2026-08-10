@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="relative flex flex-1 flex-col">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] bg-gradient-to-b from-brand-sky/40 via-brand-sky/10 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-gradient-to-b from-brand-sky/22 via-brand-sky/6 to-transparent"
           />
           <Navbar />
           {children}

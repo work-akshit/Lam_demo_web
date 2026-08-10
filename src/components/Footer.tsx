@@ -62,10 +62,10 @@ export default function Footer() {
             : { opacity: [0.3, 0.6, 0.3], scale: [1, 1.1, 1] }
         }
         transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-brand-sky/20 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-brand-sky/20 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+      <div className="relative mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-14">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-3">

@@ -27,7 +27,7 @@ const ASSURANCES = [
     desc: "Understand symptoms instantly with visual guidance and scans.",
     icon: (
       <svg className="h-5 w-5 text-brand-sky" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.382-3.016z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
     ),
   },
@@ -53,11 +53,11 @@ export default function NightCare() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-brand-white via-brand-sky/5 to-brand-white py-20 sm:py-0">
+    <section className="relative overflow-hidden bg-gradient-to-b from-brand-white via-brand-sky/5 to-brand-white py-14 sm:py-0">
       {/* Background Image for screens larger than mobile */}
       <div className="absolute inset-0 hidden sm:block">
         <Image
-          src="/images/hero-sleep.jpg"
+          src="/images/home/hero-sleep.jpg"
           alt="A father smiling at his phone while his son sleeps beside him"
           fill
           sizes="100vw"
@@ -87,7 +87,7 @@ export default function NightCare() {
         </div>
       </motion.div> */}
 
-      <div className="relative mx-auto max-w-7xl px-6 sm:py-24 lg:px-10 lg:py-32">
+      <div className="relative mx-auto max-w-7xl px-6 sm:py-16 lg:px-10 lg:py-20">
         <motion.div
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="show"
@@ -137,7 +137,7 @@ export default function NightCare() {
           className="relative mt-10 aspect-[3/2] w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-brand-navy/5 sm:hidden"
         >
           <Image
-            src="/images/hero-sleep.jpg"
+            src="/images/home/hero-sleep.jpg"
             alt="A father smiling at his phone while his son sleeps beside him"
             fill
             sizes="100vw"

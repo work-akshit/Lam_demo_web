@@ -19,7 +19,7 @@ export default function CtaBand() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-brand-white to-brand-sky/15 py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-brand-white to-brand-sky/15 py-16"
     >
       {/* Mesh dot background grid */}
       <div

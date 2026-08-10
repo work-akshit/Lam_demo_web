@@ -48,7 +48,8 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #84d2e5; /* brand-sky */
+  background: #84d2e5;
+  /* brand-sky */
 }
 
 /* Firefox support */
