@@ -168,7 +168,7 @@ export default function TeamPage() {
           We&apos;re always looking to connect with people who care about children&apos;s health.
         </p>
         <Link
-          href="/#contact"
+          href="/contact"
           className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-navy px-8 py-3.5 text-sm font-bold text-brand-white shadow-lg shadow-brand-navy/15 transition-transform hover:-translate-y-0.5"
         >
           Contact Us

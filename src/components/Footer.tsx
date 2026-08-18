@@ -135,13 +135,13 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-brand-slate">
-            <a href="#" className="transition-colors hover:text-brand-navy">
+            <Link href="/terms" className="transition-colors hover:text-brand-navy">
               Terms of Use
-            </a>
+            </Link>
             <span aria-hidden>|</span>
-            <a href="#" className="transition-colors hover:text-brand-navy">
+            <Link href="/privacy" className="transition-colors hover:text-brand-navy">
               Privacy Notice
-            </a>
+            </Link>
             <span aria-hidden>|</span>
             <span>&copy; Little Angel Medical {year}. All rights reserved.</span>
           </div>

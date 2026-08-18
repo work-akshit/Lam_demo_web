@@ -27,11 +27,11 @@ const NAV_LINKS: NavLink[] = [
   { label: "Overview", href: "/#overview" },
   { label: "LAM App", href: "/child-health-app/flat-head-check", children: APP_MENU_ITEMS },
   { label: "Team", href: "/team" },
-  { label: "Mission", href: "/#mission" },
+  { label: "Mission", href: "/mission" },
   // { label: "Our story", href: "/#story" },
-  { label: "F.A.Q.s", href: "/#faqs" },
+  { label: "F.A.Q.s", href: "/faq" },
   { label: "Our Blog", href: "/blog" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -157,8 +157,8 @@ export default function Navbar() {
         </nav>
 
         <Link
-          href="/#contact"
-          onClick={() => handleLinkClick("/#contact")}
+          href="/contact"
+          onClick={() => handleLinkClick("/contact")}
           className="hidden shrink-0 rounded-full bg-brand-navy px-6 py-2.5 text-sm font-semibold text-brand-white transition-transform hover:-translate-y-0.5 lg:inline-block"
         >
           Contact us
@@ -269,8 +269,8 @@ export default function Navbar() {
             );
           })}
           <Link
-            href="/#contact"
-            onClick={() => handleLinkClick("/#contact")}
+            href="/contact"
+            onClick={() => handleLinkClick("/contact")}
             className="mt-2 rounded-full bg-brand-navy px-6 py-2.5 text-center text-sm font-semibold text-brand-white"
           >
             Contact us
