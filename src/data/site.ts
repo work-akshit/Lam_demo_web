@@ -1,0 +1,65 @@
+// Central place for every link on the site. Labels are translated in src/i18n/dictionaries.
+// Inner pages are not built yet, so most hrefs are "#" placeholders:
+// replace them here once the routes / real URLs exist.
+
+import { localePath, type Locale } from "@/i18n/config";
+
+export const APP_STORE_URL = "#"; // TODO: real App Store listing URL
+
+export const links = {
+  home: "/",
+  app: "#",
+  checks: "#",
+  throatCheck: "#",
+  headCheck: "#",
+  coughCheck: "#",
+  skinCheck: "#",
+  vitalsCheck: "#",
+  about: "#",
+  blog: "#",
+  faq: "#",
+  ambassadors: "#",
+  contact: "#",
+  partners: "#",
+  investors: "#",
+  privacy: "#",
+  terms: "#",
+} as const;
+
+export type LinkKey = keyof typeof links;
+
+/** Internal pages get the language prefix ("/fr/..."); "#" placeholders and external URLs don't. */
+export const hrefFor = (key: LinkKey, locale: Locale) => {
+  const href = links[key];
+  return href.startsWith("/") ? localePath(locale, href) : href;
+};
+
+export const checkLinks: LinkKey[] = ["throatCheck", "headCheck", "coughCheck", "skinCheck", "vitalsCheck"];
+
+export const mainNav: { key: LinkKey; children?: LinkKey[] }[] = [
+  { key: "home" },
+  { key: "app" },
+  { key: "checks", children: checkLinks },
+  { key: "about" },
+  { key: "blog" },
+  { key: "faq" },
+  { key: "ambassadors" },
+  { key: "contact" },
+];
+
+/** Footer columns; the Company column also ends with a link to the other language. */
+export const footerColumns: { title: "explore" | "company"; links: LinkKey[] }[] = [
+  { title: "explore", links: ["app", "checks", "ambassadors", "blog", "faq"] },
+  { title: "company", links: ["investors", "partners", "contact", "privacy", "terms"] },
+];
+
+export const transcriptHref = "#";
+export const privacyApproachHref = "#";
+
+// TODO: real profile URLs. The icon for each network is picked in Footer.tsx by `id`.
+export const socialLinks = [
+  { id: "x", label: "X", href: "#" },
+  { id: "facebook", label: "Facebook", href: "#" },
+  { id: "instagram", label: "Instagram", href: "#" },
+  { id: "linkedin", label: "LinkedIn", href: "#" },
+] as const;

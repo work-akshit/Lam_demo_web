@@ -1,59 +1,61 @@
 @import "tailwindcss";
 
+/* LAM design tokens (from the V11 homepage design) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-
-  --color-brand-slate: #6c718b;
-  --color-brand-dark: #303030;
-  --color-brand-sky: #84d2e5;
-  --color-brand-white: #ffffff;
-  --color-brand-gray: #f1f1f1;
-  --color-brand-navy: #10294d;
+  --lam-navy: #00194f;
+  --lam-navy-dark: #000e2e;
+  --lam-ink: #3a4458;
+  --lam-muted: #5e6879;
+  --lam-line: #e8e5e1;
+  --lam-pink: #ff9faa;
+  --lam-pink-soft: #fdecee;
+  --lam-pink-wash: #fdf6f7;
+  --lam-blue: #84d2e5;
+  --lam-blue-soft: #eaf6fa;
+  --lam-sand: #f6f4f1;
+  --lam-phone-frame: #0e1525;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-open-sans);
-  --font-heading: var(--font-montserrat-alternates);
-
-  --color-brand-slate: var(--color-brand-slate);
-  --color-brand-dark: var(--color-brand-dark);
-  --color-brand-sky: var(--color-brand-sky);
-  --color-brand-white: var(--color-brand-white);
-  --color-brand-gray: var(--color-brand-gray);
-  --color-brand-navy: var(--color-brand-navy);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), system-ui, sans-serif;
+  --color-lam-navy: var(--lam-navy);
+  --color-lam-ink: var(--lam-ink);
+  --color-lam-muted: var(--lam-muted);
+  --color-lam-pink: var(--lam-pink);
+  --color-lam-blue: var(--lam-blue);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: #fff;
+  color: var(--lam-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 16.5px;
+  line-height: 28px;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Custom global scrollbar design */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+h1,
+h2,
+h3 {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  color: var(--lam-navy);
+  margin: 0;
+  letter-spacing: -0.02em;
 }
 
-::-webkit-scrollbar-track {
-  background: #f8fafc;
+p {
+  margin: 0;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-  border: 2px solid #f8fafc;
+a {
+  color: var(--lam-navy);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #84d2e5;
-  /* brand-sky */
-}
-
-/* Firefox support */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 #f8fafc;
+@media (max-width: 900px) {
+  body {
+    font-size: 16px;
+    line-height: 27px;
+  }
 }

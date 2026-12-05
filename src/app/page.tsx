@@ -1,15 +1,7 @@
-import Hero from "@/components/sections/Hero";
-import NightCare from "@/components/sections/NightCare";
-import AppShowcase from "@/components/sections/AppShowcase";
-import CtaBand from "@/components/sections/CtaBand";
+import HomePage, { homeMetadata } from "@/components/home/HomePage";
 
-export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col">
-      <Hero />
-      <NightCare />
-      <AppShowcase />
-      <CtaBand />
-    </main>
-  );
+export const metadata = homeMetadata("en");
+
+export default function Page() {
+  return <HomePage locale="en" />;
 }

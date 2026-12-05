@@ -1,42 +1,24 @@
-import type { Metadata } from "next";
-import { Montserrat_Alternates, Open_Sans } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 
-const montserratAlternates = Montserrat_Alternates({
-  variable: "--font-montserrat-alternates",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
-const openSans = Open_Sans({
-  variable: "--font-open-sans",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-export const metadata: Metadata = {
-  title: "Little Angel Medical",
-  description: "AI Pediatric Doctor App by Little Angel Medical",
-};
-
+// One root layout for both languages, so switching EN ⇄ FR is an instant in-page
+// navigation. Each page marks its own language on its wrapper (and <HtmlLang> syncs <html lang>).
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${montserratAlternates.variable} ${openSans.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-sans">
-        <div className="relative flex flex-1 flex-col">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-gradient-to-b from-brand-sky/22 via-brand-sky/6 to-transparent"
-          />
-          <Navbar />
-          {children}
-          <Footer />
-        </div>
-      </body>
+    <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

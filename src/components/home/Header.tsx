@@ -1,0 +1,204 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import AppStoreBadge from "@/components/AppStoreBadge";
+import LangSwitch from "@/components/LangSwitch";
+import { ChevronDownIcon } from "@/components/icons";
+import { hrefFor, mainNav, type LinkKey } from "@/data/site";
+import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/get-dictionary";
+import logo from "@/assets/lam-logo.png";
+
+type NavLink = { label: string; href: string };
+type NavItem = NavLink & { key: LinkKey; children?: NavLink[] };
+
+/** Main nav with translated labels and language-aware hrefs. */
+const buildNav = (locale: Locale, t: Dictionary): NavItem[] =>
+  mainNav.map(({ key, children }) => ({
+    key,
+    label: t.links[key],
+    href: hrefFor(key, locale),
+    children: children?.map((c) => ({ label: t.links[c], href: hrefFor(c, locale) })),
+  }));
+
+/** Desktop "Checks ▾" dropdown */
+function ChecksMenu({ label, items }: { label: string; items: NavLink[] }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="nav__menu" ref={ref}>
+      <button
+        type="button"
+        className="nav__trigger"
+        aria-expanded={open}
+        aria-controls="checks-menu"
+        onClick={() => setOpen((v) => !v)}
+      >
+        {label}
+        <ChevronDownIcon width={14} height={14} />
+      </button>
+      {open && (
+        <ul id="checks-menu" className="nav__dropdown">
+          {items.map((item) => (
+            <li key={item.label}>
+              <a href={item.href} onClick={() => setOpen(false)}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** Mobile menu panel (always mounted so it can animate in and out) */
+type MobileMenuProps = { open: boolean; onClose: () => void; nav: NavItem[]; partners: NavLink; t: Dictionary };
+
+function MobileMenu({ open, onClose, nav, partners, t }: MobileMenuProps) {
+  const [checksOpen, setChecksOpen] = useState(false);
+  let i = 0;
+  const stagger = (): CSSProperties => ({ "--i": i++ }) as CSSProperties;
+
+  return (
+    <div id="mobile-menu" className="mobile-menu" data-open={open} inert={!open}>
+      <nav aria-label={t.header.mobileNavAria}>
+        {nav.map((item) =>
+          item.children ? (
+            <div key={item.key} className="mobile-menu__item" style={stagger()}>
+              <button
+                type="button"
+                className="mobile-menu__link"
+                aria-expanded={checksOpen}
+                aria-controls="mobile-checks"
+                onClick={() => setChecksOpen((v) => !v)}
+              >
+                {item.label}
+                <ChevronDownIcon width={18} height={18} />
+              </button>
+              <div id="mobile-checks" className="mobile-menu__sub" data-open={checksOpen}>
+                <div inert={!checksOpen}>
+                  {item.children.map((child) => (
+                    <a key={child.label} className="mobile-menu__link" href={child.href} onClick={onClose}>
+                      {child.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div key={item.key} className="mobile-menu__item" style={stagger()}>
+              <a
+                className="mobile-menu__link"
+                href={item.href}
+                aria-current={item.key === "home" ? "page" : undefined}
+                onClick={onClose}
+              >
+                {item.label}
+              </a>
+            </div>
+          ),
+        )}
+        <div className="mobile-menu__item" style={stagger()}>
+          <a className="mobile-menu__link" href={partners.href} onClick={onClose}>
+            {partners.label} →
+          </a>
+        </div>
+        <div className="mobile-menu__item mobile-menu__cta" style={stagger()}>
+          <AppStoreBadge t={t.common} />
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+export default function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const nav = buildNav(locale, t);
+  const partners = { label: t.links.partners, href: hrefFor("partners", locale) };
+
+  // While the menu is open: lock page scroll, close on Escape or when resized to desktop.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 1240) setMenuOpen(false); // matches the header breakpoint in home.css
+    };
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
+
+  return (
+    <header className="site-header">
+      <div className="wrap site-header__bar">
+        <Link href={localePath(locale)} aria-label={t.common.homeAria} className="site-header__logo">
+          <Image src={logo} alt={t.common.logoAlt} preload />
+        </Link>
+
+        <nav className="nav" aria-label={t.header.mainNavAria}>
+          {nav.map((item) =>
+            item.children ? (
+              <ChecksMenu key={item.key} label={item.label} items={item.children} />
+            ) : (
+              <a key={item.key} href={item.href} aria-current={item.key === "home" ? "page" : undefined}>
+                {item.label}
+              </a>
+            ),
+          )}
+          <a className="nav__partners" href={partners.href}>
+            {partners.label} →
+          </a>
+        </nav>
+
+        <div className="site-header__actions">
+          <LangSwitch locale={locale} label={t.common.languageAria} />
+          <AppStoreBadge t={t.common} size="sm" className="hdr-badge" />
+          <button
+            className="burger"
+            type="button"
+            aria-label={menuOpen ? t.header.closeMenu : t.header.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span className="burger__lines" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} nav={nav} partners={partners} t={t} />
+    </header>
+  );
+}
