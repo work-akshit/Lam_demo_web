@@ -182,7 +182,7 @@ export default function MissionClient() {
 
         <div className="relative mx-auto mt-16 max-w-3xl">
           {/* Vertical timeline center line */}
-          <div className="absolute left-4.5 top-0 bottom-0 w-0.5 bg-brand-sky/35 sm:left-1/2 sm:-translate-x-1/2" />
+          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-brand-sky/35 sm:left-1/2 sm:-translate-x-1/2" />
 
           <div className="space-y-12">
             {TIMELINE.map((milestone, idx) => {
@@ -190,12 +190,12 @@ export default function MissionClient() {
               return (
                 <div key={milestone.year} className="relative flex flex-col sm:flex-row sm:justify-between">
                   {/* Timeline dot */}
-                  <div className="absolute left-4.5 top-1.5 z-10 flex h-6.5 w-6.5 items-center justify-center rounded-full bg-brand-white ring-4 ring-brand-sky sm:left-1/2 sm:-translate-x-1/2">
+                  <div className="absolute left-[5px] top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-brand-white ring-4 ring-brand-sky sm:left-1/2 sm:-translate-x-1/2">
                     <div className="h-2 w-2 rounded-full bg-brand-navy" />
                   </div>
 
                   {/* Left Side (Even items on desktop, else placeholder) */}
-                  <div className={`pl-12 sm:w-[45%] sm:pl-0 ${isEven ? "sm:text-right" : "sm:invisible sm:h-0 sm:overflow-hidden"}`}>
+                  <div className={`pl-14 sm:w-[45%] sm:pl-0 ${isEven ? "sm:text-right" : "sm:invisible sm:h-0 sm:overflow-hidden"}`}>
                     {isEven && (
                       <motion.div
                         initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
@@ -211,7 +211,7 @@ export default function MissionClient() {
                   </div>
 
                   {/* Right Side (Odd items on desktop, else placeholder) */}
-                  <div className={`pl-12 sm:w-[45%] sm:pl-0 ${!isEven ? "sm:text-left" : "sm:invisible sm:h-0 sm:overflow-hidden"}`}>
+                  <div className={`pl-14 sm:w-[45%] sm:pl-0 ${!isEven ? "sm:text-left" : "sm:invisible sm:h-0 sm:overflow-hidden"}`}>
                     {!isEven && (
                       <motion.div
                         initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}

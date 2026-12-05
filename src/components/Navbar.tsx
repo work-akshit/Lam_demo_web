@@ -190,7 +190,7 @@ export default function Navbar() {
       </div>
 
       {isMenuOpen && (
-        <nav className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-3xl border border-white/60 bg-brand-white px-5 py-4 shadow-lg lg:hidden">
+        <nav className="absolute left-4 right-4 top-[calc(100%+0.5rem)] max-h-[calc(100vh-5rem)] overflow-y-auto flex flex-col gap-1 rounded-3xl border border-brand-navy/10 bg-brand-white px-5 py-4 shadow-xl lg:hidden">
           {NAV_LINKS.map((link) => {
             const isActive = link.children
               ? pathname.startsWith("/child-health-app")

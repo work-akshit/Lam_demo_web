@@ -87,7 +87,7 @@ function AccordionItem({
           }`}
         >
           <svg
-            className="h-4.5 w-4.5 stroke-current"
+            className="h-5 w-5 stroke-current"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth="2.5"
@@ -144,7 +144,7 @@ export default function FaqClient() {
     <div className="mx-auto max-w-4xl px-6 py-10 lg:px-10">
       {/* Search Bar */}
       <div className="relative mx-auto max-w-xl">
-        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4.5 text-brand-slate">
+        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-brand-slate">
           <svg className="h-5 w-5 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2.25">
             <circle cx="11" cy="11" r="8" />
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35" />
@@ -274,7 +274,7 @@ export default function FaqClient() {
             className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-white/20 px-7 py-3 text-sm font-bold text-brand-white hover:bg-brand-white/5"
           >
             <svg
-              className="h-4.5 w-4.5 fill-none stroke-current"
+              className="h-5 w-5 fill-none stroke-current"
               viewBox="0 0 24 24"
               strokeWidth="2.25"
             >

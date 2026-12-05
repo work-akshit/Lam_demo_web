@@ -109,7 +109,7 @@ export default function AppShowcase() {
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
           variants={containerVariants}
-          className="order-2 lg:order-1"
+          className="order-1 lg:order-1"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-slate">
             Explore the features
@@ -186,7 +186,7 @@ export default function AppShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as const }}
-          className="order-1 flex justify-center lg:order-2"
+          className="order-2 flex justify-center lg:order-2"
         >
           <div className="relative w-full max-w-[300px]">
             {/* Ambient Shadow glow */}

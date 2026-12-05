@@ -89,7 +89,7 @@ export default function ContactClient() {
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-sky/10 text-brand-sky">
                 <svg className="h-5 w-5 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2.25">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25s-7.5-4.108-7.5-11.25gA7.5 7.5 0 1119.5 10.5z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25s-7.5-4.108-7.5-11.25a7.5 7.5 0 1115 0z" />
                 </svg>
               </div>
               <div>
@@ -128,7 +128,7 @@ export default function ContactClient() {
             <div className="absolute left-[58%] top-[46%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
               <span className="absolute inline-flex h-12 w-12 rounded-full bg-brand-sky/40 animate-ping" />
               <span className="absolute inline-flex h-7 w-7 rounded-full bg-brand-sky/60 animate-pulse" />
-              <span className="relative z-10 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-brand-navy text-brand-white shadow-md ring-2 ring-brand-white">
+              <span className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full bg-brand-navy text-brand-white shadow-md ring-2 ring-brand-white">
                 <svg className="h-2.5 w-2.5 fill-current" viewBox="0 0 24 24">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
                 </svg>
@@ -214,7 +214,7 @@ export default function ContactClient() {
                         ))}
                       </select>
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-5 text-brand-slate">
-                        <svg className="h-4.5 w-4.5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2.5">
+                        <svg className="h-5 w-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2.5">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                       </div>
