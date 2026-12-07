@@ -1,0 +1,404 @@
+/* "The App" page. Builds on home.css (layout, hero, cards, motion); only what's new here. */
+
+/* ---------- Hero: real app screen (Health Check list) ---------- */
+.app-hero__photo {
+  object-position: 45% 30%;
+}
+/* The export already includes the phone frame: drop the drawn mockup's frame and box,
+   keep its position, entrance, float and mouse depth (.hero-art .phone in home.css). */
+.phone.phone--img {
+  width: 250px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  /* follows the rounded phone outline (transparent corners) */
+  filter: drop-shadow(0 30px 40px rgba(0, 25, 79, 0.18));
+}
+
+/* ---------- Checks: five equal cards ---------- */
+#checks {
+  scroll-margin-top: 72px;
+}
+.app-checks .eyebrow.rv {
+  margin-bottom: 12px;
+}
+.five {
+  margin-top: 48px;
+}
+/* Desktop grid only: on phones the shared .swipe row (home.css) takes over */
+@media (min-width: 901px) {
+  .five {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+/* Sand band, so the white check cards stand out */
+.app-checks-bg {
+  background: var(--lam-sand);
+}
+
+/* Each check is a white card: photo across the top, then the text, padded */
+.app-checks .card {
+  position: relative;
+  overflow: hidden;
+  gap: 10px;
+  padding-bottom: 22px;
+  background: #fff;
+  border: 1px solid rgba(232, 229, 225, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 25, 79, 0.06);
+  /* keeps the scroll-reveal fade (opacity/translate) next to the hover lift */
+  transition:
+    opacity 0.7s var(--ease-out) var(--rv-delay, 0ms),
+    translate 0.7s var(--ease-out) var(--rv-delay, 0ms),
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.3s ease-out;
+}
+.app-checks .card > :not(.card__visual) {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+.app-checks .card__media {
+  border-radius: 0;
+}
+.app-checks .card__media .img {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+.app-checks .card__badge {
+  left: 14px;
+}
+
+/* Age range as a tinted chip (pink / sky alternating) */
+.app-checks .card .eyebrow {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lam-pink-soft);
+  color: var(--lam-navy);
+  font-size: 11.5px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+}
+.app-checks .card:nth-child(even) .eyebrow {
+  background: var(--lam-blue-soft);
+}
+.app-checks .card .h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+.app-checks .card > p:not(.eyebrow) {
+  font-size: 14.5px;
+  line-height: 23px;
+}
+.app-checks .card .tlink {
+  margin-top: auto;
+  padding-top: 6px;
+  align-self: flex-start;
+  font-weight: 600;
+  text-decoration-color: transparent;
+  transition:
+    translate 0.35s var(--ease-out),
+    text-decoration-color 0.2s ease-out;
+}
+
+/* Footnote as a small white pill with a check mark */
+.app-checks__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--lam-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lam-ink);
+}
+.app-checks__note::before {
+  content: "✓";
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--lam-blue-soft);
+  color: var(--lam-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .app-checks .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0, 25, 79, 0.12);
+    border-color: rgba(132, 210, 229, 0.6);
+  }
+  .app-checks .card .card__media img {
+    transition: scale 0.8s var(--ease-out);
+  }
+  .app-checks .card:hover .card__media img {
+    scale: 1.06;
+    opacity: 1;
+  }
+  .app-checks .card:hover .tlink {
+    translate: 4px 0;
+    text-decoration-color: var(--lam-navy);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The five cards fade up one after another */
+  .five > .rv:nth-child(2) {
+    --rv-delay: 80ms;
+  }
+  .five > .rv:nth-child(3) {
+    --rv-delay: 160ms;
+  }
+  .five > .rv:nth-child(4) {
+    --rv-delay: 240ms;
+  }
+  .five > .rv:nth-child(5) {
+    --rv-delay: 320ms;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+}
+@media (max-width: 900px) {
+  /* Room above/below the swipe row so the card shadows aren't cut off */
+  .app-checks .five.swipe {
+    padding-top: 6px;
+    padding-bottom: 26px;
+    margin-bottom: -26px;
+  }
+  .app-checks__note {
+    align-items: flex-start;
+    border-radius: 14px;
+  }
+}
+
+/* ---------- Also included: real app screen on soft brand shapes ---------- */
+.app-screen {
+  --hx: 0;
+  --hy: 0;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+.app-screen__phone {
+  position: relative;
+  width: 300px;
+  height: auto;
+  /* follows the phone's rounded outline (transparent corners), unlike box-shadow */
+  filter: drop-shadow(0 30px 40px rgba(0, 25, 79, 0.16));
+}
+.app-screen__blob--pink {
+  top: 4%;
+  right: 6%;
+  width: 62%;
+  height: 46%;
+  border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+  background: var(--lam-pink-soft);
+}
+.app-screen__blob--blue {
+  bottom: 2%;
+  left: 6%;
+  width: 56%;
+  height: 40%;
+  border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%;
+  background: var(--lam-blue-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-screen__phone {
+    animation: lamFloat 8s ease-in-out infinite;
+  }
+  .app-screen__blob--pink {
+    animation: lamMorph 17s ease-in-out infinite;
+  }
+  .app-screen__blob--blue {
+    animation: lamMorph 21s ease-in-out -6s infinite reverse;
+  }
+}
+/* Mouse depth, like the hero (vars from PointerEffects via data-parallax) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .app-screen__phone,
+  .app-screen__blob {
+    transition: transform 0.9s var(--ease-out);
+  }
+  .app-screen__phone {
+    transform: translate3d(calc(var(--hx) * 22px), calc(var(--hy) * 18px), 0);
+  }
+  .app-screen__blob--pink {
+    transform: translate3d(calc(var(--hx) * -30px), calc(var(--hy) * -24px), 0);
+  }
+  .app-screen__blob--blue {
+    transform: translate3d(calc(var(--hx) * 26px), calc(var(--hy) * 20px), 0);
+  }
+}
+@media (max-width: 900px) {
+  .app-screen {
+    padding: 8px 0 16px;
+  }
+  .app-screen__phone {
+    width: 240px;
+  }
+}
+
+/* ---------- Also included: three stacked features ---------- */
+.app-included__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.app-feature {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+}
+.app-feature .why__icon {
+  flex: none; /* keep the icon circle round in the row */
+}
+.app-feature__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.app-feature__text .eyebrow {
+  margin-top: 2px;
+}
+.app-feature__note {
+  margin-top: 4px;
+}
+@media (min-width: 901px) {
+  .app-included {
+    align-items: center;
+  }
+}
+@media (max-width: 900px) {
+  .five {
+    margin-top: 32px;
+  }
+  .app-checks__note {
+    margin-top: 24px;
+  }
+  .app-included__list {
+    gap: 16px;
+  }
+  /* Phones: each feature becomes a white card. Grid: icon + label on a header row,
+     then title/text/note at full card width (the text column "dissolves" into the grid). */
+  .app-feature {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 8px;
+    position: relative;
+    overflow: hidden;
+    padding: 22px 20px 20px;
+    background: #fff;
+    border: 1px solid rgba(255, 159, 170, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 25, 79, 0.07);
+  }
+  .app-feature__text {
+    display: contents;
+  }
+  .app-feature .why__icon {
+    width: 48px;
+    height: 48px;
+  }
+  .app-feature .ico {
+    width: 24px;
+    height: 24px;
+  }
+  .app-feature__text .eyebrow {
+    margin: 0;
+  }
+  .app-feature__text > :not(.eyebrow) {
+    grid-column: 1 / -1;
+  }
+  .app-feature__text .h3 {
+    margin-top: 6px;
+    font-size: 19px;
+    line-height: 25px;
+  }
+  .app-feature__text > p:not(.eyebrow):not(.small) {
+    font-size: 15.5px;
+    line-height: 25px;
+  }
+}
+
+/* Feature cards (all sizes): tinted icon circle per item, gradient accent line on top,
+   and the LIA safety note as a soft callout */
+.app-feature:nth-child(1) .why__icon,
+.app-feature:nth-child(3) .why__icon {
+  background: var(--lam-pink-soft);
+}
+.app-feature:nth-child(2) .why__icon {
+  background: var(--lam-blue-soft);
+}
+.app-feature::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--lam-pink), var(--lam-blue));
+  transform-origin: 0 50%;
+}
+.app-feature__note {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--lam-blue-soft);
+  color: var(--lam-navy);
+  font-size: 13px;
+  line-height: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* On reveal: the accent line draws across, then the icon pops in */
+  .reveal-ready .app-feature.rv::after {
+    scale: 0 1;
+    transition: scale 0.9s var(--ease-out) 0.2s;
+  }
+  .reveal-ready .app-feature.rv.is-visible::after {
+    scale: 1 1;
+  }
+  /* A one-off animation (not a transition), so the desktop hover on the icon stays instant.
+     "backwards" holds the start frame during the delay, then hands back to normal styles. */
+  .reveal-ready .app-feature.rv:not(.is-visible) .why__icon {
+    opacity: 0;
+  }
+  .reveal-ready .app-feature.rv.is-visible .why__icon {
+    animation: lamIconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-delay, 0ms) + 300ms) backwards;
+  }
+}
+@keyframes lamIconPop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+  /* Stagger the three cards */
+  .app-included__list > .rv:nth-child(2) {
+    --rv-delay: 90ms;
+  }
+  .app-included__list > .rv:nth-child(3) {
+    --rv-delay: 180ms;
+  }
+}

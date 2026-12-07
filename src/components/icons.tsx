@@ -45,7 +45,35 @@ export const HeartIcon = (p: SVGProps<SVGSVGElement>) => (
   </Stroke>
 );
 
-export const LockIcon =(p: SVGProps<SVGSVGElement>) => (
+// "Also included" on The App page: LIA chat, trackers, health timeline.
+export const ChatIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M4 5.5h16v11H9l-5 4v-15z" />
+    <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" strokeWidth={2.2} />
+  </Stroke>
+);
+
+export const ChartIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M4 4v16h16" />
+    <path d="M7.5 15l3.5-4 3 2.5L19 8" />
+  </Stroke>
+);
+
+export const TimelineIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <rect x="4" y="5" width="16" height="15" rx="2" />
+    <path d="M4 9.5h16M8.5 3v4M15.5 3v4M8 13.5h3M8 16.5h6" />
+  </Stroke>
+);
+
+export const ChevronRightIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M9 6l6 6-6 6" />
+  </Stroke>
+);
+
+export const LockIcon = (p: SVGProps<SVGSVGElement>) => (
   <Stroke {...p}>
     <rect x="5" y="10.5" width="14" height="10" rx="1.5" />
     <path d="M8 10.5V7.5a4 4 0 018 0v3" />

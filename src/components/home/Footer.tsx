@@ -10,7 +10,8 @@ import logo from "@/assets/lam-logo.png";
 
 const socialIcons = { x: XLogo, facebook: FacebookLogo, instagram: InstagramLogo, linkedin: LinkedInLogo };
 
-export default function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
+/** `path`: this page's path without the language prefix, so the language links stay on it. */
+export default function Footer({ locale, t, path = "/" }: { locale: Locale; t: Dictionary; path?: string }) {
   const f = t.footer;
   const other: Locale = locale === "en" ? "fr" : "en";
 
@@ -35,7 +36,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
                 </a>
               ))}
               {col.title === "company" && (
-                <Link href={localePath(other)} lang={other} hrefLang={other} scroll={false}>
+                <Link href={localePath(other, path)} lang={other} hrefLang={other} scroll={false}>
                   {f.otherLanguage}
                 </Link>
               )}
@@ -68,7 +69,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
 
         <div className="footer-bottom">
           <span>{f.copyright}</span>
-          <LangSwitch locale={locale} label={t.common.languageAria} />
+          <LangSwitch locale={locale} label={t.common.languageAria} path={path} />
         </div>
       </div>
     </footer>

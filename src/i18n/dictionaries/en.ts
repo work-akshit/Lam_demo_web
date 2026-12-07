@@ -183,6 +183,73 @@ const en = {
     photoAlt: "Parents and their daughter smiling together, feeling better",
   },
 
+  // "The App" overview page (copy doc 3a, 3g, 3h; SEO from the design spec).
+  appPage: {
+    meta: {
+      title: "The LAM App: Symptom Chat, Checks and Trackers",
+      description:
+        "A symptom chat, guided checks and a health timeline in one app, to help guide what could be watched at home and what may need a doctor.",
+    },
+    hero: {
+      title: { text: "One app for the moments ", hl: "you're not sure." },
+      lead: "The LAM app combines a symptom chat, guided phone checks and trackers for children 0–9. It provides guidance on what could potentially be safely watched at home, and what may be more concerning and worth seeing a doctor about. It is not a replacement for your doctor.",
+      checksLink: "See the checks",
+      photoAlt: "Father laughing as his toddler son hugs him from behind",
+      screenAlt:
+        "LAM app Health Check screen: a Full Wellness Check with a Start now button, then the list of checks: Vitals, Head, Cough, Skin and Throat",
+    },
+    checks: {
+      eyebrow: "Checks",
+      title: { text: "Five guided checks, ", hl: "all on your phone" },
+      // Throat and Head use the home page's `checks` copy; these are the other three.
+      cough: {
+        ages: "Ages 0–9",
+        body: "Record your child's cough and get guidance on whether it may need a doctor's attention.",
+      },
+      skin: {
+        ages: "Ages 0–9",
+        body: "Take a photo of a rash and get guidance on whether it may be worth having it looked at.",
+      },
+      vitals: {
+        ages: "12 months and up",
+        body: "Measure your child's heart rate and breathing rate with your phone's camera and light.",
+      },
+      photoAlts: {
+        throat: "Father holding a tissue for his toddler in bed",
+        head: "Father kissing his newborn baby's hand",
+        cough: "Mother comforting her sleepy toddler on the sofa",
+        skin: "Smiling toddler girl crawling on the floor",
+        vitals: "Mother checking her young daughter's temperature",
+      },
+      note: "All checks provide information to help guide your next step. They do not diagnose.",
+    },
+    included: {
+      title: "Also included",
+      screenAlt:
+        "LAM app home screen: a health timeline update, Check Health and Check Symptoms buttons, and the child's growth trackers for height, weight and head",
+      items: [
+        {
+          name: "LIA triage chat",
+          title: "Like texting a pediatric nurse, any time.",
+          body: "LIA asks the questions a triage nurse would ask, based on your child's age and history, and gives you a clear next step. It works with every check to make the result more specific.",
+          note: "LIA does not diagnose. In an emergency, call 911.",
+        },
+        {
+          name: "Trackers",
+          title: "Everything in one place.",
+          body: "Growth, Milestones, Tummy Time and Medication trackers. Every check is saved automatically, so you can show your doctor how things changed.",
+          note: "",
+        },
+        {
+          name: "Health timeline",
+          title: "Share with your doctor in one tap.",
+          body: "Every sick episode is logged in your child's personalized health timeline, so it's simple to look back and spot trends. Send a summary to your doctor in one tap.",
+          note: "",
+        },
+      ],
+    },
+  },
+
   footer: {
     tagline: "Guidance for parents when their child is sick, for children 0–9.",
     explore: "Explore",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CheckBadge from "@/components/CheckBadge";
 import SplitTitle from "@/components/motion/SplitTitle";
 import { hrefFor } from "@/data/site";
 import type { Locale } from "@/i18n/config";
@@ -21,13 +22,16 @@ export default function FeaturedChecks({ locale, t }: { locale: Locale; t: Dicti
       <div className="two swipe">
         {featured.map((check) => (
           <a key={check.key} href={hrefFor(check.key, locale)} className="card rv" data-tilt>
-            <div className="card__media">
-              <Image
-                className="img"
-                src={check.image}
-                alt={check.alt}
-                sizes="(max-width: 900px) 78vw, 588px"
-              />
+            <div className="card__visual">
+              <div className="card__media">
+                <Image
+                  className="img"
+                  src={check.image}
+                  alt={check.alt}
+                  sizes="(max-width: 900px) 78vw, 588px"
+                />
+              </div>
+              <CheckBadge check={check.key} />
             </div>
             <p className="eyebrow">{check.ages}</p>
             <h3 className="h3">{t.links[check.key]}</h3>

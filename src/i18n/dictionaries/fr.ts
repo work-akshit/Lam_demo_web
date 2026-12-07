@@ -184,6 +184,71 @@ const fr: Dictionary = {
     photoAlt: "Des parents et leur fille souriant ensemble, se sentant mieux",
   },
 
+  appPage: {
+    meta: {
+      title: "L'application LAM : clavardage, vérifications et suivis",
+      description:
+        "Un clavardage sur les symptômes, des vérifications guidées et un historique de santé réunis dans une application, pour savoir quoi surveiller à la maison et quand consulter.",
+    },
+    hero: {
+      title: { text: "Une application pour les moments ", hl: "où vous hésitez." },
+      lead: "L'application LAM réunit un clavardage sur les symptômes, des vérifications guidées avec votre téléphone et des outils de suivi pour les enfants de 0 à 9 ans. Elle vous donne de l'information sur ce qui pourrait être surveillé en toute sécurité à la maison, et sur ce qui pourrait être plus préoccupant et justifier une consultation médicale. Elle ne remplace pas votre médecin.",
+      checksLink: "Voir les vérifications",
+      photoAlt: "Un père qui rit pendant que son jeune fils le serre dans ses bras",
+      screenAlt:
+        "Écran Health Check de l'application LAM : un bilan de santé complet avec un bouton pour commencer, puis la liste des vérifications : signes vitaux, tête, toux, peau et gorge",
+    },
+    checks: {
+      eyebrow: "Vérifications",
+      title: { text: "Cinq vérifications guidées, ", hl: "sur votre téléphone" },
+      cough: {
+        ages: "0 à 9 ans",
+        body: "Enregistrez la toux de votre enfant et obtenez des conseils pour savoir si elle pourrait nécessiter l'attention d'un médecin.",
+      },
+      skin: {
+        ages: "0 à 9 ans",
+        body: "Prenez une photo d'une éruption cutanée et obtenez des conseils pour savoir s'il vaudrait la peine de la faire examiner.",
+      },
+      vitals: {
+        ages: "12 mois et plus",
+        body: "Mesurez la fréquence cardiaque et la fréquence respiratoire de votre enfant avec l'appareil photo et le flash de votre téléphone.",
+      },
+      photoAlts: {
+        throat: "Un père tend un mouchoir à son jeune enfant au lit",
+        head: "Un père embrasse la main de son nouveau-né",
+        cough: "Une mère réconforte son jeune enfant endormi sur le canapé",
+        skin: "Une fillette souriante qui marche à quatre pattes",
+        vitals: "Une mère prend la température de sa jeune fille",
+      },
+      note: "Toutes les vérifications donnent de l'information pour vous aider à choisir la prochaine étape. Elles ne posent pas de diagnostic.",
+    },
+    included: {
+      title: "Également inclus",
+      screenAlt:
+        "Écran d'accueil de l'application LAM : une mise à jour de l'historique de santé, les boutons de vérification de la santé et des symptômes, et le suivi de la croissance (taille, poids et tête)",
+      items: [
+        {
+          name: "LIA, clavardage de triage",
+          title: "Comme texter une infirmière en pédiatrie, en tout temps.",
+          body: "LIA pose les questions qu'une infirmière de triage poserait, selon l'âge et les antécédents de votre enfant, et vous indique une prochaine étape claire. Elle fonctionne avec chaque vérification pour préciser le résultat.",
+          note: "LIA ne pose pas de diagnostic. En cas d'urgence, composez le 911.",
+        },
+        {
+          name: "Outils de suivi",
+          title: "Tout au même endroit.",
+          body: "Suivi de la croissance, des étapes de développement, du temps sur le ventre et des médicaments. Chaque vérification est enregistrée automatiquement pour montrer à votre médecin comment les choses ont évolué.",
+          note: "",
+        },
+        {
+          name: "Historique de santé",
+          title: "Partagez avec votre médecin en un geste.",
+          body: "Chaque épisode de maladie est consigné dans l'historique de santé personnalisé de votre enfant, pour revenir en arrière et repérer les tendances facilement. Envoyez un résumé à votre médecin en un seul geste.",
+          note: "",
+        },
+      ],
+    },
+  },
+
   footer: {
     tagline: "Des conseils pour les parents quand leur enfant est malade, pour les enfants de 0 à 9 ans.",
     explore: "Explorer",

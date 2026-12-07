@@ -72,9 +72,16 @@ function ChecksMenu({ label, items }: { label: string; items: NavLink[] }) {
 }
 
 /** Mobile menu panel (always mounted so it can animate in and out) */
-type MobileMenuProps = { open: boolean; onClose: () => void; nav: NavItem[]; partners: NavLink; t: Dictionary };
+type MobileMenuProps = {
+  open: boolean;
+  onClose: () => void;
+  nav: NavItem[];
+  partners: NavLink;
+  current: LinkKey;
+  t: Dictionary;
+};
 
-function MobileMenu({ open, onClose, nav, partners, t }: MobileMenuProps) {
+function MobileMenu({ open, onClose, nav, partners, current, t }: MobileMenuProps) {
   const [checksOpen, setChecksOpen] = useState(false);
   let i = 0;
   const stagger = (): CSSProperties => ({ "--i": i++ }) as CSSProperties;
@@ -110,7 +117,7 @@ function MobileMenu({ open, onClose, nav, partners, t }: MobileMenuProps) {
               <a
                 className="mobile-menu__link"
                 href={item.href}
-                aria-current={item.key === "home" ? "page" : undefined}
+                aria-current={item.key === current ? "page" : undefined}
                 onClick={onClose}
               >
                 {item.label}
@@ -131,7 +138,16 @@ function MobileMenu({ open, onClose, nav, partners, t }: MobileMenuProps) {
   );
 }
 
-export default function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
+type HeaderProps = {
+  locale: Locale;
+  t: Dictionary;
+  /** Nav item to mark as the current page. */
+  current?: LinkKey;
+  /** This page's path without the language prefix, so EN | FR stays on the same page. */
+  path?: string;
+};
+
+export default function Header({ locale, t, current = "home", path = "/" }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const nav = buildNav(locale, t);
   const partners = { label: t.links.partners, href: hrefFor("partners", locale) };
@@ -168,7 +184,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dictionary })
             item.children ? (
               <ChecksMenu key={item.key} label={item.label} items={item.children} />
             ) : (
-              <a key={item.key} href={item.href} aria-current={item.key === "home" ? "page" : undefined}>
+              <a key={item.key} href={item.href} aria-current={item.key === current ? "page" : undefined}>
                 {item.label}
               </a>
             ),
@@ -179,7 +195,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dictionary })
         </nav>
 
         <div className="site-header__actions">
-          <LangSwitch locale={locale} label={t.common.languageAria} />
+          <LangSwitch locale={locale} label={t.common.languageAria} path={path} />
           <AppStoreBadge t={t.common} size="sm" className="hdr-badge" />
           <button
             className="burger"
@@ -198,7 +214,14 @@ export default function Header({ locale, t }: { locale: Locale; t: Dictionary })
         </div>
       </div>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} nav={nav} partners={partners} t={t} />
+      <MobileMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        nav={nav}
+        partners={partners}
+        current={current}
+        t={t}
+      />
     </header>
   );
 }
