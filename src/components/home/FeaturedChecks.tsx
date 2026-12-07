@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SplitTitle from "@/components/motion/SplitTitle";
 import { hrefFor } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -14,19 +15,20 @@ export default function FeaturedChecks({ locale, t }: { locale: Locale; t: Dicti
 
   return (
     <section className="wrap sec checks">
-      <h2 className="h2 rv">
-        {c.title.text}
-        <span className="hl">{c.title.hl}</span>
+      <h2 className="h2 rv split">
+        <SplitTitle text={c.title.text} hl={c.title.hl} />
       </h2>
       <div className="two swipe">
         {featured.map((check) => (
-          <a key={check.key} href={hrefFor(check.key, locale)} className="card rv">
-            <Image
-              className="img"
-              src={check.image}
-              alt={check.alt}
-              sizes="(max-width: 900px) 78vw, 588px"
-            />
+          <a key={check.key} href={hrefFor(check.key, locale)} className="card rv" data-tilt>
+            <div className="card__media">
+              <Image
+                className="img"
+                src={check.image}
+                alt={check.alt}
+                sizes="(max-width: 900px) 78vw, 588px"
+              />
+            </div>
             <p className="eyebrow">{check.ages}</p>
             <h3 className="h3">{t.links[check.key]}</h3>
             <p>{check.body}</p>

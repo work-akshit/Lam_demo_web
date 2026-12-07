@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import SplitTitle from "@/components/motion/SplitTitle";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 // Quote-mark colour per card, cycling. The reviews themselves live in the dictionaries.
@@ -87,7 +88,9 @@ export default function Testimonials({ t }: { t: Dictionary["testimonials"] }) {
 
   return (
     <section className="wrap sec quotes">
-      <h2 className="h2 rv">{t.title}</h2>
+      <h2 className="h2 rv split">
+        <SplitTitle text={t.title} />
+      </h2>
       <div className="three swipe" ref={rowRef} aria-label={t.listAria}>
         {testimonials.map((item, i) => (
           <figure key={i} className="card quote rv">

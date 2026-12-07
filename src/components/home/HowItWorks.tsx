@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import SplitTitle from "@/components/motion/SplitTitle";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import screen1 from "@/assets/home/step-1-lia-chat.webp";
 import screen2 from "@/assets/home/step-2-throat-check.webp";
@@ -30,6 +31,7 @@ export default function HowItWorks({ t }: { t: Dictionary["how"] }) {
   const steps = t.steps.map((text, i) => ({ ...text, ...media[i] }));
   const [active, setActive] = useState(0);
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
 
   // While a click/keyboard jump is smooth-scrolling, hold the chosen step so the
   // images don't flick through every step in between.
@@ -46,6 +48,13 @@ export default function HowItWorks({ t }: { t: Dictionary["how"] }) {
 
     const sync = () => {
       raf = 0;
+      // Progress rail: fills down the step list up to the reading line (CSS var, no re-render).
+      const list = listRef.current;
+      if (list && !mq.matches) {
+        const r = list.getBoundingClientRect();
+        const p = (window.innerHeight * DESKTOP_LINE - r.top) / r.height;
+        list.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
+      }
       const wait = lockUntil.current - performance.now();
       if (wait > 0) {
         clearTimeout(unlockTimer);
@@ -121,12 +130,11 @@ export default function HowItWorks({ t }: { t: Dictionary["how"] }) {
       <div className="wrap sec hiw">
         <div className="hiw-left">
           <p className="eyebrow rv">{t.eyebrow}</p>
-          <h2 className="h2 rv">
-            {t.title.text}
-            <span className="hl">{t.title.hl}</span>
+          <h2 className="h2 rv split">
+            <SplitTitle text={t.title.text} hl={t.title.hl} />
           </h2>
 
-          <div className="hsteps" role="tablist" aria-label={t.stepsAria} aria-orientation="vertical">
+          <div className="hsteps" ref={listRef} role="tablist" aria-label={t.stepsAria} aria-orientation="vertical">
             {steps.map((step, i) => (
               <button
                 key={i}
@@ -156,7 +164,7 @@ export default function HowItWorks({ t }: { t: Dictionary["how"] }) {
           <ol className="hiw-mobile" role="list">
             {steps.map((step, i) => (
               <li key={i} className="mstep rv">
-                <div className={`mshot${i === 0 ? " mshot--chat" : i === 2 ? " mshot--light" : ""}`}>
+                <div className={`mshot rv${i === 0 ? " mshot--chat" : i === 2 ? " mshot--light" : ""}`}>
                   <Image src={step.screen} alt={step.screenAlt} fill sizes="240px" />
                 </div>
                 <p className="eyebrow">{t.stepLabel.replace("{n}", String(i + 1))}</p>
@@ -174,14 +182,14 @@ export default function HowItWorks({ t }: { t: Dictionary["how"] }) {
           aria-labelledby={`how-tab-${active + 1}`}
           aria-live="polite"
         >
-          <svg className="hline" width="320" height="170" viewBox="0 0 320 170" fill="none" aria-hidden="true">
+          <svg className="hline rv" width="320" height="170" viewBox="0 0 320 170" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="hiwGrad" x1="0" y1="1" x2="1" y2="0">
                 <stop offset="0" stopColor="#84D2E5" />
                 <stop offset="1" stopColor="#FF9FAA" />
               </linearGradient>
             </defs>
-            <path d="M2 170 V44 Q2 2 44 2 H320" stroke="url(#hiwGrad)" strokeWidth="2" />
+            <path d="M2 170 V44 Q2 2 44 2 H320" stroke="url(#hiwGrad)" strokeWidth="2" pathLength={1} />
           </svg>
 
           <div className="hcard">

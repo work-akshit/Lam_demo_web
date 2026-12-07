@@ -49,6 +49,12 @@ const en = {
   hero: {
     title: { text: "Your child is sick. ", hl: "Know what to do next." },
     lead: "LAM uses your phone's camera and microphone to check your child's throat, head shape, cough and more, then gives you information to help guide your next step: what could be safely watched at home, and what may need a doctor.",
+    // Line under the headline; the words cycle in one at a time: "LAM checks your child's throat".
+    rotator: {
+      prefix: "LAM checks your child's ",
+      words: ["throat", "head shape", "cough", "skin", "vitals"],
+      suffix: "",
+    },
     howLink: "See how it works",
     note: "For children 0–9. Available on iPhone.",
     photoAlt: "Mother and baby smiling at the camera",
@@ -113,6 +119,7 @@ const en = {
 
   checks: {
     title: { text: "Checks for the ", hl: "most common worries" },
+    ribbonAria: "Checks in the LAM app",
     learnMore: "Learn more →",
     seeAll: "See all checks (Cough, Skin, Vitals) →",
     throat: {

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import AppStoreBadge from "@/components/AppStoreBadge";
+import RotatingWords from "@/components/motion/RotatingWords";
+import SplitTitle from "@/components/motion/SplitTitle";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import heroPhoto from "@/assets/home/hero-mother-baby.webp";
 
@@ -40,9 +42,9 @@ export default function Hero({ t }: { t: Dictionary }) {
       <div className="hero">
         <div className="hero-copy">
           <h1 className="h1">
-            {h.title.text}
-            <span className="hl">{h.title.hl}</span>
+            <SplitTitle text={h.title.text} hl={h.title.hl} />
           </h1>
+          <RotatingWords prefix={h.rotator.prefix} words={h.rotator.words} suffix={h.rotator.suffix} />
           <p className="lead">{h.lead}</p>
           <div className="hero-ctas">
             <AppStoreBadge t={t.common} />
@@ -53,7 +55,7 @@ export default function Hero({ t }: { t: Dictionary }) {
           <p className="small">{h.note}</p>
         </div>
 
-        <div className="hero-art">
+        <div className="hero-art" data-parallax>
           <div className="blob blob--hero-pink" aria-hidden="true" />
           <div className="blob blob--hero-blue" aria-hidden="true" />
           <Image

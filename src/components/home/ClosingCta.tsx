@@ -1,5 +1,6 @@
 import Image from "next/image";
 import AppStoreBadge from "@/components/AppStoreBadge";
+import SplitTitle from "@/components/motion/SplitTitle";
 import { hrefFor } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -11,9 +12,8 @@ export default function ClosingCta({ locale, t }: { locale: Locale; t: Dictionar
     <section className="cta-bg">
       <div className="wrap sec why">
         <div className="cta-copy">
-          <h2 className="h2 rv">
-            {c.title.text}
-            <span className="hl">{c.title.hl}</span>
+          <h2 className="h2 rv split">
+            <SplitTitle text={c.title.text} hl={c.title.hl} />
           </h2>
           <div className="rv">
             <AppStoreBadge t={t.common} />

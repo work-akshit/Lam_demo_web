@@ -8,10 +8,15 @@ import WhyParents from "@/components/home/WhyParents";
 import Testimonials from "@/components/home/Testimonials";
 import PrivacyPromise from "@/components/home/PrivacyPromise";
 import ClosingCta from "@/components/home/ClosingCta";
+import ChecksRibbon from "@/components/home/ChecksRibbon";
+import StickyCta from "@/components/home/StickyCta";
 import Footer from "@/components/home/Footer";
 import BackToTop from "@/components/BackToTop";
 import HtmlLang from "@/components/HtmlLang";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import ClickSpark from "@/components/motion/ClickSpark";
+import CountUpText from "@/components/motion/CountUpText";
+import PointerEffects from "@/components/motion/PointerEffects";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import "@/components/home/home.css";
@@ -37,6 +42,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
   return (
     <div className="home" lang={htmlLang[locale]}>
       <HtmlLang lang={htmlLang[locale]} />
+      {/* Reading progress along the top edge (CSS scroll timeline; hidden where unsupported) */}
+      <div className="scroll-progress" aria-hidden="true" />
       <Header locale={locale} t={t} />
       <main>
         <Hero t={t} />
@@ -44,7 +51,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <div className="wrap rv">
           <hr className="hair" />
           <p className="proof">
-            {t.proof.downloads}{" "}
+            <CountUpText text={t.proof.downloads} />{" "}
             <span className="proof__dot" aria-hidden="true">
               ●
             </span>{" "}
@@ -52,6 +59,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
           </p>
           <hr className="hair" />
         </div>
+        <ChecksRibbon locale={locale} t={t} />
 
         <VideoSection t={t} />
         <HowItWorks t={t.how} />
@@ -62,8 +70,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <ClosingCta locale={locale} t={t} />
       </main>
       <Footer locale={locale} t={t} />
+      <StickyCta t={t} />
       <BackToTop label={t.common.backToTop} />
       <RevealOnScroll />
+      <PointerEffects />
+      <ClickSpark />
     </div>
   );
 }

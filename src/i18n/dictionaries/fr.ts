@@ -52,6 +52,11 @@ const fr: Dictionary = {
   hero: {
     title: { text: "Votre enfant est malade. ", hl: "Sachez quoi faire ensuite." },
     lead: "LAM utilise l'appareil photo et le micro de votre téléphone pour vérifier la gorge, la forme de la tête, la toux de votre enfant et plus encore, puis vous donne de l'information pour guider votre prochaine étape : ce qui peut être surveillé en toute sécurité à la maison, et ce qui pourrait nécessiter un médecin.",
+    rotator: {
+      prefix: "LAM vérifie ",
+      words: ["la gorge", "la forme de la tête", "la toux", "la peau", "les signes vitaux"],
+      suffix: " de votre enfant",
+    },
     howLink: "Voir comment ça fonctionne",
     note: "Pour les enfants de 0 à 9 ans. Offert sur iPhone.",
     photoAlt: "Une mère et son bébé souriant à l'appareil photo",
@@ -116,6 +121,7 @@ const fr: Dictionary = {
 
   checks: {
     title: { text: "Des vérifications pour ", hl: "les inquiétudes les plus courantes" },
+    ribbonAria: "Vérifications offertes dans l'application LAM",
     learnMore: "En savoir plus →",
     seeAll: "Voir toutes les vérifications (toux, peau, signes vitaux) →",
     throat: {
