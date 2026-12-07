@@ -1,0 +1,333 @@
+import type { Metadata } from "next";
+import Image, { type StaticImageData } from "next/image";
+import type { ComponentType, CSSProperties, SVGProps } from "react";
+import AppStoreBadge from "@/components/AppStoreBadge";
+import CheckBadge from "@/components/CheckBadge";
+import ClosingCta from "@/components/home/ClosingCta";
+import CountUpText from "@/components/motion/CountUpText";
+import SplitTitle from "@/components/motion/SplitTitle";
+import SiteShell from "@/components/SiteShell";
+import { AlertIcon, ChatIcon, CheckCircleIcon } from "@/components/icons";
+import { links, type LinkKey } from "@/data/site";
+import type { Locale } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
+import { headShapes } from "./HeadShapes";
+import headHero from "@/assets/checks/head/hero.webp";
+import headScreen from "@/assets/checks/head/screen-capture.webp";
+import headClosing from "@/assets/checks/head/closing.webp";
+import trackerScreen from "@/assets/app/screen-home.webp";
+import "./checks.css";
+
+export type CheckSlug = keyof Dictionary["checkPages"];
+
+type CheckConfig = {
+  link: LinkKey;
+  hero: StaticImageData;
+  /** object-position for the hero photo's 4:5 crop */
+  heroFocus: string;
+  screen: StaticImageData;
+  closing: StaticImageData;
+  /** one small illustration per condition card, in dictionary order */
+  conditionArt?: ComponentType<SVGProps<SVGSVGElement>>[];
+};
+
+// Per-check assets. Add the other four checks here as their pages are built.
+const config: Record<CheckSlug, CheckConfig> = {
+  head: {
+    link: "headCheck",
+    hero: headHero,
+    heroFocus: "42% 50%",
+    screen: headScreen,
+    closing: headClosing,
+    conditionArt: headShapes,
+  },
+};
+
+const pathOf = (check: CheckSlug) => links[config[check].link];
+
+export function checkMetadata(check: CheckSlug, locale: Locale): Metadata {
+  const m = getDictionary(locale).checkPages[check].meta;
+  const path = pathOf(check);
+  return {
+    title: m.title,
+    description: m.description,
+    alternates: {
+      canonical: locale === "en" ? path : `/fr${path}`,
+      languages: { en: path, fr: `/fr${path}`, "x-default": path },
+    },
+  };
+}
+
+/**
+ * A check's app screen with a soft scanning line sweeping over the head template, as if
+ * the check is analyzing. `className` positions the frame (hero phone slot or section phone).
+ */
+function ScanPhone({
+  src,
+  alt,
+  sizes,
+  className,
+  preload = false,
+}: {
+  src: StaticImageData;
+  alt: string;
+  sizes: string;
+  className: string;
+  preload?: boolean;
+}) {
+  return (
+    <div className={`scan-phone ${className}`}>
+      <Image className="scan-phone__img" src={src} alt={alt} sizes={sizes} preload={preload} />
+      <span className="scan-phone__scan" aria-hidden="true" />
+    </div>
+  );
+}
+
+export default function CheckPage({ check, locale }: { check: CheckSlug; locale: Locale }) {
+  const t = getDictionary(locale);
+  const shared = t.checkPage;
+  const c = t.checkPages[check];
+  const cfg = config[check];
+
+  return (
+    <SiteShell locale={locale} t={t} current={cfg.link} path={pathOf(check)}>
+      {/* Hero */}
+      <section className="wrap hero-sec">
+        <div className="hero">
+          <div className="hero-copy">
+            <div className="check-hero__tag">
+              <CheckBadge check={cfg.link} inline />
+              <span className="chip">{c.hero.ages}</span>
+            </div>
+            <h1 className="h1">
+              <SplitTitle text={c.hero.title.text} hl={c.hero.title.hl} />
+            </h1>
+            <p className="lead">{c.hero.lead}</p>
+            <div className="hero-ctas">
+              <AppStoreBadge t={t.common} />
+              <a className="tlink" href="#how">
+                {shared.howLink}
+              </a>
+            </div>
+            <p className="small">{c.hero.note}</p>
+          </div>
+
+          <div className="hero-art" data-parallax>
+            <div className="blob blob--hero-pink" aria-hidden="true" />
+            <div className="blob blob--hero-blue" aria-hidden="true" />
+            <Image
+              className="photo img"
+              src={cfg.hero}
+              alt={c.hero.photoAlt}
+              sizes="(max-width: 900px) 78vw, 448px"
+              style={{ objectPosition: cfg.heroFocus }}
+              preload
+            />
+            <ScanPhone
+              className="phone phone--img"
+              src={cfg.screen}
+              alt={c.hero.screenAlt}
+              sizes="(max-width: 900px) 200px, 250px"
+              preload
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Who it's for + the key number */}
+      <section className="wrap sec check-created">
+        <div className="check-created__copy">
+          <h2 className="h2 rv split">
+            <SplitTitle text={c.created.title} />
+          </h2>
+          {c.created.body.map((p) => (
+            <p key={p} className="rv">
+              {p}
+            </p>
+          ))}
+        </div>
+        <div className="check-stat rv" aria-label={`${c.created.stat.value} ${c.created.stat.label}`}>
+          <div className="blob check-stat__blob" aria-hidden="true" />
+          <div className="check-stat__ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="statRing" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#FF9FAA" />
+                  <stop offset="1" stopColor="#84D2E5" />
+                </linearGradient>
+              </defs>
+              <circle className="check-stat__track" cx="60" cy="60" r="52" />
+              <circle
+                className="check-stat__arc"
+                cx="60"
+                cy="60"
+                r="52"
+                pathLength={100}
+                style={{ "--to": 100 - parseInt(c.created.stat.value, 10) } as CSSProperties}
+              />
+            </svg>
+            <p className="check-stat__value">
+              <CountUpText text={c.created.stat.value} />
+            </p>
+          </div>
+          <p className="check-stat__label" aria-hidden="true">
+            {c.created.stat.label}
+          </p>
+        </div>
+      </section>
+
+      {/* How it works: the app screen + the explanation */}
+      <section id="how" className="how check-how">
+        <div className="wrap sec why">
+          <div className="why-media app-screen rv" data-parallax>
+            <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
+            <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
+            <ScanPhone
+              className="app-screen__phone"
+              src={cfg.screen}
+              alt={c.hero.screenAlt}
+              sizes="(max-width: 900px) 240px, 300px"
+            />
+          </div>
+          <div className="why-copy">
+            <h2 className="h2 rv split">
+              <SplitTitle text={c.how.title} />
+            </h2>
+            {c.how.body.map((p) => (
+              <p key={p} className="rv check-how__p">
+                {p}
+              </p>
+            ))}
+            <div className="lia-bubble rv">
+              <span className="lia-bubble__avatar" aria-hidden="true">
+                <ChatIcon width={22} height={22} />
+              </span>
+              <div className="lia-bubble__body">
+                <p className="lia-bubble__name">LIA</p>
+                <p>{c.how.lia}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Monitoring: intro + numbered steps */}
+      <section className="wrap sec check-monitor">
+        <div className="check-monitor__intro">
+          <h2 className="h2 rv split">
+            <SplitTitle text={c.monitor.title} />
+          </h2>
+          <p className="lead rv">{c.monitor.body}</p>
+        </div>
+        {/* Timeline: numbered dots joined by a line that draws across (down on phones) */}
+        <ol className="check-steps rv" role="list">
+          {c.monitor.steps.map((step, i) => (
+            <li key={step.title} className="check-steps__item rv">
+              <span className="check-step__num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="check-step" data-spot>
+                <span className="sr-only">{shared.stepsLabel.replace("{n}", String(i + 1))}: </span>
+                <h3 className="h3">{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Tracking: text + trackers, app screen */}
+      <section className="why-bg">
+        <div className="wrap sec why check-track">
+          <div className="why-copy">
+            <h2 className="h2 rv split">
+              <SplitTitle text={c.track.title} />
+            </h2>
+            <p className="rv">{c.track.body}</p>
+            <ul className="check-list" role="list">
+              {c.track.list.map((item) => (
+                <li key={item} className="rv">
+                  <CheckCircleIcon className="check-list__icon" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="why-media app-screen rv" data-parallax>
+            <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
+            <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
+            <Image
+              className="app-screen__phone"
+              src={trackerScreen}
+              alt={c.track.screenAlt}
+              sizes="(max-width: 900px) 240px, 300px"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* App features */}
+      <section className="wrap sec check-features">
+        <p className="eyebrow rv">{shared.featuresEyebrow}</p>
+        <h2 className="h2 rv split">
+          <SplitTitle text={c.features.title} />
+        </h2>
+        <ul className="check-features__grid" role="list">
+          {c.features.items.map((item, i) => (
+            <li key={item} className="check-feature rv" style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}>
+              <span className="check-feature__icon" aria-hidden="true">
+                <CheckCircleIcon width={24} height={24} />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Conditions it can help with */}
+      <section className="check-conditions-bg">
+        <div className="wrap sec check-conditions">
+          <p className="eyebrow rv">{shared.conditionsEyebrow}</p>
+          <h2 className="h2 rv split">
+            <SplitTitle text={c.conditions.title} />
+          </h2>
+          <p className="check-conditions__intro rv">{c.conditions.intro}</p>
+          <div className="check-conditions__grid">
+            {c.conditions.items.map((item, i) => {
+              const Art = cfg.conditionArt?.[i];
+              return (
+                <article
+                  key={item.name}
+                  className="check-condition rv"
+                  data-spot
+                  style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
+                >
+                  {Art && (
+                    <span className="check-condition__art">
+                      <Art width={68} height={68} />
+                    </span>
+                  )}
+                  <h3 className="h3">{item.name}</h3>
+                  <p>{item.body}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Emergency box (every check page) */}
+      <section className="wrap check-emergency-sec">
+        <div className="check-emergency rv" role="note">
+          <AlertIcon className="check-emergency__icon" />
+          <div>
+            <p className="check-emergency__title">{shared.emergency.title}</p>
+            <p>{shared.emergency.body}</p>
+          </div>
+        </div>
+      </section>
+
+      <ClosingCta locale={locale} t={t} photo={cfg.closing} photoAlt={c.closingPhotoAlt} />
+    </SiteShell>
+  );
+}

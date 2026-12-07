@@ -18,13 +18,13 @@ const icons: Partial<Record<LinkKey, StaticImageData>> = {
 /**
  * White icon tile that sits over the bottom-left corner of a check card's photo.
  * Place it inside `.card__visual`, next to `.card__media`. Decorative: the card's
- * heading already names the check.
+ * heading already names the check. `inline`: a static tile (e.g. beside a page title).
  */
-export default function CheckBadge({ check }: { check: LinkKey }) {
+export default function CheckBadge({ check, inline = false }: { check: LinkKey; inline?: boolean }) {
   const icon = icons[check];
   if (!icon) return null;
   return (
-    <span className="card__badge" aria-hidden="true">
+    <span className={inline ? "card__badge card__badge--inline" : "card__badge"} aria-hidden="true">
       <Image src={icon} alt="" width={48} height={48} />
     </span>
   );

@@ -11,7 +11,7 @@ import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import logo from "@/assets/lam-logo.png";
 
-type NavLink = { label: string; href: string };
+type NavLink = { label: string; href: string; key?: LinkKey };
 type NavItem = NavLink & { key: LinkKey; children?: NavLink[] };
 
 /** Main nav with translated labels and language-aware hrefs. */
@@ -20,11 +20,12 @@ const buildNav = (locale: Locale, t: Dictionary): NavItem[] =>
     key,
     label: t.links[key],
     href: hrefFor(key, locale),
-    children: children?.map((c) => ({ label: t.links[c], href: hrefFor(c, locale) })),
+    children: children?.map((c) => ({ key: c, label: t.links[c], href: hrefFor(c, locale) })),
   }));
 
 /** Desktop "Checks ▾" dropdown */
-function ChecksMenu({ label, items }: { label: string; items: NavLink[] }) {
+function ChecksMenu({ label, items, current }: { label: string; items: NavLink[]; current: LinkKey }) {
+  const active = items.some((item) => item.key === current);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -48,7 +49,7 @@ function ChecksMenu({ label, items }: { label: string; items: NavLink[] }) {
     <div className="nav__menu" ref={ref}>
       <button
         type="button"
-        className="nav__trigger"
+        className={active ? "nav__trigger is-active" : "nav__trigger"}
         aria-expanded={open}
         aria-controls="checks-menu"
         onClick={() => setOpen((v) => !v)}
@@ -60,7 +61,11 @@ function ChecksMenu({ label, items }: { label: string; items: NavLink[] }) {
         <ul id="checks-menu" className="nav__dropdown">
           {items.map((item) => (
             <li key={item.label}>
-              <a href={item.href} onClick={() => setOpen(false)}>
+              <a
+                href={item.href}
+                aria-current={item.key === current ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
                 {item.label}
               </a>
             </li>
@@ -105,7 +110,13 @@ function MobileMenu({ open, onClose, nav, partners, current, t }: MobileMenuProp
               <div id="mobile-checks" className="mobile-menu__sub" data-open={checksOpen}>
                 <div inert={!checksOpen}>
                   {item.children.map((child) => (
-                    <a key={child.label} className="mobile-menu__link" href={child.href} onClick={onClose}>
+                    <a
+                      key={child.label}
+                      className="mobile-menu__link"
+                      href={child.href}
+                      aria-current={child.key === current ? "page" : undefined}
+                      onClick={onClose}
+                    >
                       {child.label}
                     </a>
                   ))}
@@ -182,7 +193,7 @@ export default function Header({ locale, t, current = "home", path = "/" }: Head
         <nav className="nav" aria-label={t.header.mainNavAria}>
           {nav.map((item) =>
             item.children ? (
-              <ChecksMenu key={item.key} label={item.label} items={item.children} />
+              <ChecksMenu key={item.key} label={item.label} items={item.children} current={current} />
             ) : (
               <a key={item.key} href={item.href} aria-current={item.key === current ? "page" : undefined}>
                 {item.label}

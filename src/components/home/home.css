@@ -1891,6 +1891,88 @@ a.card:hover img {
   }
 }
 
+/* ---------- Real app screen in the hero phone slot (The App, check pages) ---------- */
+/* The export already includes the phone frame: drop the drawn mockup's frame and box,
+   keep its position, entrance, float and mouse depth (.hero-art .phone in home.css). */
+.phone.phone--img {
+  width: 250px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  /* follows the rounded phone outline (transparent corners) */
+  filter: drop-shadow(0 30px 40px rgba(0, 25, 79, 0.18));
+}
+
+/* ---------- App screen on soft brand shapes (The App, check pages) ---------- */
+.app-screen {
+  --hx: 0;
+  --hy: 0;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+.app-screen__phone {
+  position: relative;
+  width: 300px;
+  height: auto;
+  /* follows the phone's rounded outline (transparent corners), unlike box-shadow */
+  filter: drop-shadow(0 30px 40px rgba(0, 25, 79, 0.16));
+}
+.app-screen__blob--pink {
+  top: 4%;
+  right: 6%;
+  width: 62%;
+  height: 46%;
+  border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+  background: var(--lam-pink-soft);
+}
+.app-screen__blob--blue {
+  bottom: 2%;
+  left: 6%;
+  width: 56%;
+  height: 40%;
+  border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%;
+  background: var(--lam-blue-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-screen__phone {
+    animation: lamFloat 8s ease-in-out infinite;
+  }
+  .app-screen__blob--pink {
+    animation: lamMorph 17s ease-in-out infinite;
+  }
+  .app-screen__blob--blue {
+    animation: lamMorph 21s ease-in-out -6s infinite reverse;
+  }
+}
+/* Mouse depth, like the hero (vars from PointerEffects via data-parallax) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .app-screen__phone,
+  .app-screen__blob {
+    transition: transform 0.9s var(--ease-out);
+  }
+  .app-screen__phone {
+    transform: translate3d(calc(var(--hx) * 22px), calc(var(--hy) * 18px), 0);
+  }
+  .app-screen__blob--pink {
+    transform: translate3d(calc(var(--hx) * -30px), calc(var(--hy) * -24px), 0);
+  }
+  .app-screen__blob--blue {
+    transform: translate3d(calc(var(--hx) * 26px), calc(var(--hy) * 20px), 0);
+  }
+}
+@media (max-width: 900px) {
+  .app-screen {
+    padding: 8px 0 16px;
+  }
+  .app-screen__phone {
+    width: 240px;
+  }
+}
+
 /* ---------- Checks ribbon (endless strip of the checks, under the proof line) ---------- */
 .ribbon {
   padding: 24px 0 8px;
@@ -2655,4 +2737,10 @@ a.card:hover img {
     flex-direction: column;
     gap: 8px;
   }
+}
+
+/* Header: "Checks" reads as current while on one of the check pages */
+.nav__trigger.is-active,
+.nav__dropdown a[aria-current="page"] {
+  font-weight: 600;
 }

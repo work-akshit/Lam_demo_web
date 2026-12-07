@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import AppStoreBadge from "@/components/AppStoreBadge";
 import SplitTitle from "@/components/motion/SplitTitle";
 import { hrefFor } from "@/data/site";
@@ -6,7 +6,15 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import familyPhoto from "@/assets/home/family-feeling-better.webp";
 
-export default function ClosingCta({ locale, t }: { locale: Locale; t: Dictionary }) {
+type Props = {
+  locale: Locale;
+  t: Dictionary;
+  /** Page-specific closing photo (the spec gives each check page its own); defaults to the family photo. */
+  photo?: StaticImageData;
+  photoAlt?: string;
+};
+
+export default function ClosingCta({ locale, t, photo = familyPhoto, photoAlt }: Props) {
   const c = t.cta;
   return (
     <section className="cta-bg">
@@ -27,8 +35,8 @@ export default function ClosingCta({ locale, t }: { locale: Locale; t: Dictionar
         </div>
         <Image
           className="img rv cta-image"
-          src={familyPhoto}
-          alt={c.photoAlt}
+          src={photo}
+          alt={photoAlt ?? c.photoAlt}
           sizes="(max-width: 900px) 100vw, 560px"
         />
       </div>

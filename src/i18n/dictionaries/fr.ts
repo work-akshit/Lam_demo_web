@@ -249,6 +249,113 @@ const fr: Dictionary = {
     },
   },
 
+  // Pages des vérifications : ébauche de traduction (texte anglais du D' Lee), à faire réviser.
+  checkPage: {
+    howLink: "Voir comment ça fonctionne",
+    stepsLabel: "Étape {n}",
+    featuresEyebrow: "Dans l'application",
+    conditionsEyebrow: "Ce qu'elle peut aider à repérer",
+    emergency: {
+      title: "Et en cas d'urgence?",
+      body: "Composez le 911 ou rendez-vous à l'urgence la plus proche. N'attendez pas une application.",
+    },
+  },
+  checkPages: {
+    head: {
+      meta: {
+        title: "Vérification de la tête pour bébés de 0 à 12 mois | LAM",
+        description:
+          "Suivez la forme de la tête de votre bébé semaine après semaine avec votre téléphone, avec des conseils de repositionnement et de temps sur le ventre.",
+      },
+      hero: {
+        ages: "0 à 12 mois",
+        title: { text: "Vérification complète ", hl: "de la tête" },
+        lead: "Suivez le développement de la forme de la tête de votre bébé en toute confiance. Utilisez la vérification de la tête pour obtenir une analyse instantanée et des conseils personnalisés, directement depuis votre téléphone.",
+        note: "Pour les bébés de 0 à 12 mois. Offert sur iPhone.",
+        photoAlt: "Un père embrasse la main de son nouveau-né",
+        screenAlt:
+          "Application LAM : la vérification de la tête enregistre une courte vidéo du dessus de la tête du bébé, avec un contour pour bien le cadrer",
+      },
+      created: {
+        title: "Nous avons créé la vérification de la tête pour les bébés de 0 à 12 mois",
+        body: [
+          "Utilisez l'application LAM pour avoir l'esprit tranquille quant au bon développement de la tête de votre bébé, grâce à des renseignements instantanés sur l'évolution de la forme de sa tête.",
+          "Nous avons créé la vérification de la tête pour vous aider à suivre le développement de la forme de la tête au fil du temps. Comme la tête d'un bébé est molle et malléable au cours de la première année de vie, des zones aplaties peuvent apparaître assez rapidement pendant cette période.",
+        ],
+        stat: { value: "90 %", label: "du développement de la forme de la tête se fait au cours de la première année de vie" },
+      },
+      how: {
+        title: "Comment fonctionne la vérification de la tête",
+        body: [
+          "Notre technologie enregistre une courte vidéo du dessus de la tête de l'enfant pour analyser instantanément la forme de la tête et donner des résultats en quelques secondes. La vérification de la tête aide à repérer les zones aplaties ou les développements anormaux (comme la brachycéphalie et la scaphocéphalie), fournit des mesures de gravité et aide à recommander ce qui peut être fait.",
+        ],
+        lia: "Si vous avez des questions ou des renseignements précis à ajouter, vous pouvez personnaliser davantage votre évaluation avec notre robot conversationnel pédiatrique, LIA. C'est comme parler à une infirmière.",
+      },
+      monitor: {
+        title: "Mesurer et suivre la santé de la tête de bébé",
+        body: "La tête des bébés se développe rapidement de 0 à 12 mois. Les parents peuvent utiliser la vérification de la tête pour faire un petit bilan chaque semaine, pendant le temps sur le ventre ou à l'heure du bain!",
+        steps: [
+          {
+            title: "Le dépistage précoce est essentiel : vérifiez la forme de la tête de bébé instantanément",
+            body: "Au cours de la première année de vie, nous recommandons d'utiliser la vérification de la tête chaque semaine. Les parents peuvent vérifier plus souvent s'ils le souhaitent, mais nous recommandons d'attendre une semaine entre deux vérifications pour voir des différences plus marquées. Les vérifications après 12 mois ne sont pas nécessairement requises, puisque 90 % du développement de la forme de la tête se fait au cours de la première année de vie.",
+          },
+          {
+            title: "Des conseils personnalisés selon les besoins particuliers de votre bébé",
+            body: "Selon les résultats de votre première évaluation, on pourrait vous proposer des exercices précis ou vous suggérer de consulter un spécialiste de votre région pour répondre aux besoins particuliers de votre bébé.",
+          },
+          {
+            title: "Des exercices simples, étape par étape : des approches de prévention recommandées par des professionnels de la santé qualifiés",
+            body: "De simples exercices de repositionnement et suffisamment de temps sur le ventre peuvent aider à corriger les problèmes de forme de la tête.",
+          },
+        ],
+      },
+      track: {
+        title: "Suivez les progrès grâce à un suivi simple",
+        body: "Une technologie d'IA brevetée vous aide à suivre le développement de la forme de la tête de votre bébé directement depuis votre téléphone. Suivez l'évolution de la forme de la tête au fil du temps, facilement et avec précision. Vous pouvez aussi utiliser les outils de suivi inclus :",
+        list: [
+          "Suivi du temps sur le ventre en un geste : c'est aussi simple que ça!",
+          "Suivi des étapes de la forme de la tête",
+          "Courbe de croissance (taille et poids)",
+        ],
+        screenAlt:
+          "Écran d'accueil de l'application LAM avec le suivi de la croissance de l'enfant : taille, poids et tête",
+      },
+      features: {
+        title: "Fonctionnalités de la vérification de la tête de Little Angel",
+        items: [
+          "Analyse instantanée de la forme de la tête de bébé",
+          "Conseils personnalisés",
+          "Exercices simples, étape par étape",
+          "Partage des résultats avec un professionnel de la santé de votre région",
+        ],
+      },
+      conditions: {
+        title: "Des évaluations rapides pour plusieurs problèmes de forme de la tête",
+        intro:
+          "La vérification de la tête est un moyen simple et facile pour les parents d'obtenir une évaluation du syndrome de la tête plate, afin de soutenir le développement sain de la tête de leur bébé.",
+        items: [
+          {
+            name: "Torticolis",
+            body: "Une position anormale et asymétrique de la tête ou du cou : la tête penche d'un côté tandis que le menton tourne de l'autre.",
+          },
+          {
+            name: "Plagiocéphalie",
+            body: "Une zone aplatie d'un côté ou à l'arrière de la tête du bébé, souvent appelée syndrome de la tête plate, causée par une pression constante sur le crâne encore mou, en raison des positions de sommeil ou de muscles du cou tendus.",
+          },
+          {
+            name: "Brachycéphalie",
+            body: "Une tête plus large et plus courte, caractérisée par l'aplatissement de l'arrière du crâne, habituellement causée par une pression prolongée sur l'arrière de la tête, par exemple en restant couché dans la même position.",
+          },
+          {
+            name: "Scaphocéphalie",
+            body: "Une tête longue et étroite résultant de la fermeture prématurée de la suture sagittale.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Une mère et son bébé qui rient ensemble sur le canapé",
+    },
+  },
+
   footer: {
     tagline: "Des conseils pour les parents quand leur enfant est malade, pour les enfants de 0 à 9 ans.",
     explore: "Explorer",

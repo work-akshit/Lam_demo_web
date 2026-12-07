@@ -1,0 +1,796 @@
+/* Check pages (Head, Throat, Cough, Skin, Vitals). Builds on home.css; only what's new. */
+
+/* ---------- Hero: icon tile + age chip above the title ---------- */
+.check-hero__tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card__badge--inline {
+  position: static;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+.card__badge--inline img {
+  width: 38px;
+  height: 38px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--lam-pink-soft);
+  color: var(--lam-navy);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Who it's for + key number ---------- */
+.check-created {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+.check-created__copy {
+  flex: 1 1 600px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.check-created__copy .h2 {
+  max-width: 640px;
+}
+.check-stat {
+  flex: 0 1 380px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 40px 36px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--lam-line);
+  box-shadow: 0 20px 50px rgba(0, 25, 79, 0.08);
+  overflow: hidden;
+}
+.check-stat__blob {
+  z-index: -1;
+  right: -60px;
+  top: -70px;
+  width: 220px;
+  height: 200px;
+  border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+  background: var(--lam-blue-soft);
+}
+.check-stat__ring {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  margin-bottom: 8px;
+}
+.check-stat__ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+}
+.check-stat__track,
+.check-stat__arc {
+  fill: none;
+  stroke-width: 10;
+}
+.check-stat__track {
+  stroke: var(--lam-blue-soft);
+}
+.check-stat__arc {
+  stroke: url(#statRing);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--to, 10);
+}
+.check-stat__ring .check-stat__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.check-stat__value {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg, var(--lam-navy) 30%, #3b6fb6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.check-stat__label {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 19px;
+  line-height: 27px;
+  font-weight: 500;
+  color: var(--lam-navy);
+}
+
+/* ---------- How it works ---------- */
+.check-how .why-copy {
+  gap: 20px;
+}
+.check-how__p {
+  max-width: 560px;
+}
+
+/* ---------- Monitoring: intro + numbered steps ---------- */
+.check-monitor__intro {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.check-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* The timeline line: from the first number's centre to the last one's */
+.check-steps::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 28px;
+  right: calc((100% - 40px) / 3 - 28px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--lam-pink), var(--lam-blue));
+  transform-origin: 0 50%;
+}
+.check-steps__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.check-step__num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, var(--lam-pink), var(--lam-blue)) border-box;
+  box-shadow: 0 8px 20px rgba(0, 25, 79, 0.1);
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--lam-navy);
+  box-sizing: border-box;
+}
+.check-step {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 26px 28px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--lam-line);
+  box-shadow: 0 10px 30px rgba(0, 25, 79, 0.05);
+  transition:
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.3s ease-out;
+}
+.check-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(132, 210, 229, 0.22), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+.check-step .h3 {
+  font-size: 19px;
+  line-height: 26px;
+}
+.check-step p {
+  font-size: 15px;
+  line-height: 25px;
+}
+.check-steps > .rv:nth-child(2) {
+  --rv-delay: 150ms;
+}
+.check-steps > .rv:nth-child(3) {
+  --rv-delay: 300ms;
+}
+
+/* ---------- Tracking list ---------- */
+.check-track .why-copy {
+  gap: 20px;
+}
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(255, 159, 170, 0.25);
+  color: var(--lam-navy);
+  font-weight: 500;
+}
+.check-list__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--lam-pink);
+}
+.check-list > .rv:nth-child(2) {
+  --rv-delay: 80ms;
+}
+.check-list > .rv:nth-child(3) {
+  --rv-delay: 160ms;
+}
+
+/* ---------- App features ---------- */
+.check-features .eyebrow {
+  margin-bottom: 12px;
+}
+.check-features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.check-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--lam-blue-soft), #fff 70%);
+  border: 1px solid rgba(132, 210, 229, 0.35);
+  color: var(--lam-navy);
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.check-feature:nth-child(even) {
+  background: linear-gradient(160deg, var(--lam-pink-soft), #fff 70%);
+  border-color: rgba(255, 159, 170, 0.3);
+}
+.check-feature__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--lam-navy);
+  box-shadow: 0 6px 16px rgba(0, 25, 79, 0.08);
+}
+
+/* ---------- Conditions ---------- */
+.check-conditions-bg {
+  background: var(--lam-sand);
+}
+.check-conditions .eyebrow {
+  margin-bottom: 12px;
+}
+.check-conditions__intro {
+  max-width: 680px;
+  margin-top: 16px;
+}
+.check-conditions__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.check-condition {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 24px 28px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--lam-line);
+  box-shadow: 0 10px 30px rgba(0, 25, 79, 0.05);
+  transition:
+    opacity 0.7s var(--ease-out) var(--rv-delay, 0ms),
+    translate 0.7s var(--ease-out) var(--rv-delay, 0ms),
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.3s ease-out;
+}
+.check-condition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 159, 170, 0.18), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+.check-condition__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: var(--lam-sand);
+  transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.check-condition .h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+.check-condition p {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* ---------- Emergency box ---------- */
+.check-emergency-sec {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.check-emergency {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border-left: 4px solid #b42318;
+  border-radius: 4px;
+  background: #fdecea;
+  color: #5c1a14;
+}
+.check-emergency__icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  color: #b42318;
+}
+.check-emergency__title {
+  font-weight: 600;
+  color: #b42318;
+}
+
+/* ---------- Hover (real mouse, wide screens) ---------- */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .check-step:hover,
+  .check-condition:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 44px rgba(0, 25, 79, 0.1);
+    border-color: rgba(132, 210, 229, 0.6);
+  }
+  .check-step[data-active]::before,
+  .check-condition[data-active]::before {
+    opacity: 1;
+  }
+  .check-condition:hover .check-condition__art {
+    rotate: -6deg;
+  }
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1100px) {
+  .check-features__grid,
+  .check-conditions__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .check-created {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+  /* stacked: the desktop 600px flex-basis would otherwise become a min height */
+  .check-created__copy {
+    flex: none;
+  }
+  .check-stat {
+    flex: none;
+    padding: 28px 24px;
+  }
+  .check-stat__ring {
+    width: 140px;
+    height: 140px;
+  }
+  .check-stat__value {
+    font-size: 38px;
+  }
+  .check-stat__label {
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .check-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .check-steps::before {
+    display: none;
+  }
+  .check-steps__item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  /* vertical connector from each number down to the next */
+  .check-steps__item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 44px;
+    bottom: -16px;
+    width: 2px;
+    background: linear-gradient(var(--lam-pink), var(--lam-blue));
+    transform-origin: 50% 0;
+  }
+  .check-step__num {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+  .check-step {
+    padding: 20px 18px 22px;
+  }
+  .check-features__grid {
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .check-feature {
+    gap: 12px;
+    padding: 18px 16px;
+    font-size: 15px;
+    line-height: 21px;
+  }
+  .check-feature__icon {
+    width: 38px;
+    height: 38px;
+  }
+  .check-conditions__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .check-condition {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 6px;
+    align-items: center;
+    padding: 20px;
+  }
+  .check-condition__art {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+  .check-condition__art svg {
+    width: 54px;
+    height: 54px;
+  }
+  .check-condition p {
+    grid-column: 1 / -1;
+  }
+  .check-emergency-sec {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .check-emergency {
+    padding: 16px 18px;
+  }
+}
+
+/* ======================= Motion + interactive extras ======================= */
+
+/* ---------- Scanning phone (hero + How it works) ---------- */
+.scan-phone__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Clipped to the head template on the screen (oval, ~29%–78% of the height) */
+.scan-phone__scan {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 29%;
+  height: 49%;
+  border-radius: 50% / 46%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scan-phone__scan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22%;
+  /* soft trail above a crisp, glowing line */
+  background: linear-gradient(rgba(132, 210, 229, 0), rgba(132, 210, 229, 0.45) 88%, rgba(132, 210, 229, 0.6));
+  border-bottom: 2px solid #c9f2fb;
+  box-shadow: 0 4px 14px rgba(132, 210, 229, 0.9);
+  opacity: 0;
+}
+
+/* ---------- LIA chat bubble ---------- */
+.lia-bubble {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+.lia-bubble__avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--lam-navy), var(--lam-navy)) padding-box,
+    linear-gradient(135deg, var(--lam-blue), var(--lam-pink)) border-box;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(0, 25, 79, 0.18);
+  box-sizing: border-box;
+}
+.lia-bubble__body {
+  max-width: 520px;
+  padding: 14px 18px 16px;
+  border: 1px solid var(--lam-line);
+  border-radius: 20px 20px 20px 4px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(0, 25, 79, 0.08);
+  font-size: 15.5px;
+  line-height: 25px;
+  transform-origin: 0 100%;
+}
+.lia-bubble__name {
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lam-muted);
+}
+
+/* ---------- Features: light sweep (used on hover) ---------- */
+.check-feature {
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.7s var(--ease-out) var(--rv-delay, 0ms),
+    translate 0.7s var(--ease-out) var(--rv-delay, 0ms),
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+.check-feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%);
+  translate: -120% 0;
+  pointer-events: none;
+}
+.check-feature__icon {
+  transition:
+    rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scan sweeps down the head template, pauses, repeats */
+  .scan-phone__scan::before {
+    animation: lamHeadScan 3.2s ease-in-out 1.2s infinite;
+  }
+
+  /* 90% ring draws as the number counts up */
+  .reveal-ready .check-stat.rv .check-stat__arc {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1.9s var(--ease-out) 0.25s;
+  }
+  .reveal-ready .check-stat.rv.is-visible .check-stat__arc {
+    stroke-dashoffset: var(--to, 10);
+  }
+
+  /* LIA: avatar pops, then the bubble grows from its tail */
+  .reveal-ready .lia-bubble.rv.is-visible .lia-bubble__avatar {
+    animation: lamPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards;
+  }
+  .reveal-ready .lia-bubble.rv.is-visible .lia-bubble__body {
+    animation: lamBubbleIn 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.35s backwards;
+  }
+
+  /* Timeline: the line draws across, each number pops as its card rises */
+  .reveal-ready .check-steps.rv {
+    opacity: 1;
+    translate: none;
+  }
+  .reveal-ready .check-steps.rv::before {
+    scale: 0 1;
+    transition: scale 1.4s var(--ease-out) 0.2s;
+  }
+  .reveal-ready .check-steps.rv.is-visible::before {
+    scale: 1 1;
+  }
+  .reveal-ready .check-steps__item.rv.is-visible .check-step__num {
+    animation: lamPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-delay, 0ms) + 200ms) backwards;
+  }
+  .reveal-ready .check-steps__item.rv::after {
+    scale: 1 0;
+    transition: scale 0.8s var(--ease-out) calc(var(--rv-delay, 0ms) + 400ms);
+  }
+  .reveal-ready .check-steps__item.rv.is-visible::after {
+    scale: 1 1;
+  }
+
+  /* Tracker list: slides in from the side, ticks pop */
+  .reveal-ready .check-list > .rv {
+    translate: -24px 0;
+  }
+  .reveal-ready .check-list > .rv.is-visible {
+    translate: none;
+  }
+  .reveal-ready .check-list > .rv.is-visible .check-list__icon {
+    animation: lamPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-delay, 0ms) + 250ms) backwards;
+  }
+
+  /* Feature icons pop in */
+  .reveal-ready .check-feature.rv.is-visible .check-feature__icon {
+    animation: lamPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-delay, 0ms) + 250ms) backwards;
+  }
+
+  /* Head-shape diagrams draw themselves, then fill */
+  .reveal-ready .check-condition.rv .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+    transition:
+      stroke-dashoffset 1.3s var(--ease-out) calc(var(--rv-delay, 0ms) + 250ms),
+      fill-opacity 0.6s ease-out calc(var(--rv-delay, 0ms) + 1.1s);
+  }
+  .reveal-ready .check-condition.rv.is-visible .draw {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+  .reveal-ready .check-condition.rv path[stroke-dasharray] {
+    opacity: 0;
+    transition: opacity 0.6s ease-out calc(var(--rv-delay, 0ms) + 1.1s);
+  }
+  .reveal-ready .check-condition.rv.is-visible path[stroke-dasharray] {
+    opacity: 1;
+  }
+
+  /* Emergency icon: a gentle pulse */
+  .check-emergency__icon {
+    animation: lamAlertPulse 2.8s ease-in-out infinite;
+  }
+}
+
+/* Hover extras (real mouse, wide screens) */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .check-feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 25, 79, 0.1);
+  }
+  .check-feature:hover::after {
+    animation: lamSweep 0.9s var(--ease-out);
+  }
+  .check-feature:hover .check-feature__icon {
+    rotate: -8deg;
+    scale: 1.08;
+  }
+}
+
+@keyframes lamHeadScan {
+  0% {
+    translate: 0 -100%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  66% {
+    translate: 0 455%;
+    opacity: 1;
+  }
+  74%,
+  100% {
+    translate: 0 455%;
+    opacity: 0;
+  }
+}
+@keyframes lamPopIn {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes lamBubbleIn {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes lamSweep {
+  from {
+    translate: -120% 0;
+  }
+  to {
+    translate: 120% 0;
+  }
+}
+@keyframes lamAlertPulse {
+  0%,
+  40%,
+  100% {
+    scale: 1;
+  }
+  20% {
+    scale: 1.15;
+  }
+}
+
+/* Phones */
+@media (max-width: 900px) {
+  .lia-bubble__avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .lia-bubble__body {
+    font-size: 15px;
+    line-height: 24px;
+  }
+}

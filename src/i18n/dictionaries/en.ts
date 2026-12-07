@@ -250,6 +250,117 @@ const en = {
     },
   },
 
+  // Check pages (copy doc 3b–3f: Dr. Lee's text, word for word; SEO from the design spec).
+  // Shared labels first, then one entry per check, all with the same shape.
+  checkPage: {
+    howLink: "See how it works",
+    stepsLabel: "Step {n}",
+    featuresEyebrow: "In the app",
+    conditionsEyebrow: "What it can help with",
+    // FAQ copy (section 4b), used as the emergency box on every check page.
+    emergency: {
+      title: "What if it's an emergency?",
+      body: "Call 911 or go to the nearest emergency room. Don't wait for an app.",
+    },
+  },
+  checkPages: {
+    head: {
+      meta: {
+        title: "Head Check for Babies 0–12 Months | LAM",
+        description:
+          "Follow your baby's head shape week by week from your phone, with repositioning and tummy time guidance.",
+      },
+      hero: {
+        ages: "0–12 months",
+        title: { text: "Complete ", hl: "Head Check" },
+        lead: "Monitor your baby’s head shape development with confidence. Use our Head Check to get instant analysis and personalized guidance, right from your phone.",
+        note: "For babies 0–12 months. Available on iPhone.",
+        photoAlt: "Father kissing his newborn baby's hand",
+        screenAlt:
+          "LAM app: Head Check recording a short video from the top of the baby's head, with a head-shape outline to line it up",
+      },
+      created: {
+        title: "We created Head Check for babies from 0 to 12 months of age",
+        body: [
+          "Use the LAM Child Health App to get peace of mind that your baby’s head is developing well with instant insights into their unique head shape development.",
+          "We created Head Check to help you monitor head shape development over time. Since a baby’s head is soft and malleable in the first year of life, flat areas can develop during this period fairly quickly.",
+        ],
+        // From the "Early detection" paragraph below.
+        stat: { value: "90%", label: "of head shape development occurs in the first year of life" },
+      },
+      how: {
+        title: "How Head Check Works",
+        body: [
+          "Our technology captures a brief video from the top of the child’s head to instantly analyze head shape, delivering results in seconds. Head Check helps identify flat areas or abnormal development patterns (such as brachycephaly and scaphocephaly), provide severity measurements, and help with recommendations on what can be done.",
+        ],
+        // Shown as a chat bubble from LIA.
+        lia: "If you have questions or specific information to add, you can further customize your assessment using our pediatric chatbot, LIA. It’s just like talking to a nurse.",
+      },
+      monitor: {
+        title: "Measure and monitor baby head health",
+        body: "Baby’s heads develop rapidly from 0 to 12 months of age. Parents can use Head Check to do a quick check-up every week, during tummy time or bath time!",
+        steps: [
+          {
+            title: "Early detection is key: check baby head shape instantly",
+            body: "During the first year of life, we recommend using Head Check on a weekly basis. Parents can check more frequently if they prefer, however we recommend waiting one week between head checks to be able to see more noticeable differences in development. Head checks beyond 12 months of age are not necessarily required as 90% of head shape development occurs in the first year of life.",
+          },
+          {
+            title: "Personalized guidance: get feedback based on your baby’s specific needs",
+            body: "Depending on the results of your initial assessment, you may be prompted to try specific exercises or contact a specialist in your area to address your baby’s unique needs.",
+          },
+          {
+            title: "Easy, step-by-step exercises: prevention approaches recommended by qualified health professionals",
+            body: "Simple repositioning exercises and adequate tummy time can help address head shape concerns.",
+          },
+        ],
+      },
+      track: {
+        title: "Track your progress with simple monitoring",
+        body: "Patented AI technology helps you monitor your baby’s head shape development right from your phone. Track head shape progress over time, easily and accurately. You can also use included trackers for:",
+        list: [
+          "One-tap tummy time tracking: it’s that easy!",
+          "Head shape milestone tracking",
+          "Growth chart tracking (height & weight)",
+        ],
+        screenAlt:
+          "LAM app home screen with the child's growth trackers for height, weight and head",
+      },
+      features: {
+        title: "Little Angel Head Check App Features",
+        items: [
+          "Instant baby head shape analysis",
+          "Personalized guidance",
+          "Easy, step-by-step exercises",
+          "Communicate results with a local health care professional",
+        ],
+      },
+      conditions: {
+        title: "Quick head health assessments for multiple head shape issues",
+        intro:
+          "Head Check is a simple and easy way that parents can get a flat head syndrome assessment to help support their baby’s healthy head development.",
+        items: [
+          {
+            name: "Torticollis",
+            body: "An abnormal, asymmetrical head or neck position, where the head tilts to one side while the chin rotates to the other.",
+          },
+          {
+            name: "Plagiocephaly",
+            body: "A flat spot on one side or the back of a baby’s head, often called flat head syndrome, caused by consistent pressure on the soft skull from sleeping positions or tight neck muscles.",
+          },
+          {
+            name: "Brachycephaly",
+            body: "A wider, shorter infant head shape characterized by the flattening of the back of the skull, usually caused by prolonged pressure on the back of the head, such as from lying in one position.",
+          },
+          {
+            name: "Scaphocephaly",
+            body: "A long, narrow head shape resulting from the premature fusion of the sagittal suture.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Mother and baby giggling together on the sofa",
+    },
+  },
+
   footer: {
     tagline: "Guidance for parents when their child is sick, for children 0–9.",
     explore: "Explore",

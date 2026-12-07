@@ -67,7 +67,22 @@ export const TimelineIcon = (p: SVGProps<SVGSVGElement>) => (
   </Stroke>
 );
 
-export const ChevronRightIcon = (p: SVGProps<SVGSVGElement>) => (
+// Check pages: feature ticks and the emergency box.
+export const CheckCircleIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M8 12.5l2.7 2.7L16 9.8" />
+  </Stroke>
+);
+
+export const AlertIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M12 3.5L21.5 20h-19z" />
+    <path d="M12 10v4.5M12 17.5h.01" />
+  </Stroke>
+);
+
+export const ChevronRightIcon =(p: SVGProps<SVGSVGElement>) => (
   <Stroke {...p}>
     <path d="M9 6l6 6-6 6" />
   </Stroke>

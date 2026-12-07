@@ -11,7 +11,7 @@ export const links = {
   app: "/app/",
   checks: "#",
   throatCheck: "#",
-  headCheck: "#",
+  headCheck: "/checks/head/",
   coughCheck: "#",
   skinCheck: "#",
   vitalsCheck: "#",
