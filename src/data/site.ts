@@ -20,7 +20,7 @@ export const links = {
   about: "/about/mission/",
   aboutMission: "/about/mission/",
   aboutTeam: "/about/team/",
-  blog: "https://littleangelmedical.com/our-blog/", // unchanged live blog (copy doc 8a)
+  blog: "/our-blog/", // same address as the live blog (copy doc 8a); articles keep theirs too: /<slug>/
   faq: "/faq/",
   ambassadors: "https://ambassadors.littleangelmedical.com/",
   contact: "/contact/",

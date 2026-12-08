@@ -341,6 +341,37 @@ const fr: Dictionary = {
   },
 
   // Avis de confidentialité + conditions d'utilisation : la page autour du texte juridique (le texte est dans src/data/legal, mot pour mot, en anglais).
+  // Blogue (notre texte ; les articles restent en anglais, comme sur le site actuel).
+  blogPage: {
+    meta: {
+      title: "Blogue : guides santé pour les parents | LAM",
+      description:
+        "Des guides simples pour les parents sur les symptômes courants chez l'enfant, les étapes du développement de bébé et quoi faire ensuite.",
+    },
+    hero: {
+      eyebrow: "Blogue",
+      title: { text: "Des réponses claires pour ", hl: "les parents curieux" },
+      lead: "Des guides pratiques sur les symptômes courants, les étapes du développement de bébé et quoi faire ensuite. Écrits pour les parents, par l'équipe de LAM.",
+    },
+    englishOnly: "Nos articles sont offerts en anglais seulement pour le moment.",
+    latest: "Article le plus récent",
+    more: "Plus d'articles",
+    read: "Lire l'article",
+    minutes: "{n} min de lecture",
+    back: "Tous les articles",
+    toc: "Dans cet article",
+    note: "LAM ne pose pas de diagnostic et ne donne pas d'avis médical. Si votre enfant vous inquiète, consultez votre médecin. En cas d'urgence, composez le 911.",
+    related: "Dans l'application",
+    relatedLink: "En savoir plus",
+    keepReading: "À lire aussi",
+    ask: {
+      eyebrow: "Dans l'application",
+      title: "Une question sur la santé de votre enfant\u00a0?",
+      body: "Demandez à LIA. Elle pose les questions qu'une infirmière de triage poserait et vous indique une prochaine étape claire, de la surveillance à la maison à la consultation.",
+      link: "Découvrir LIA",
+    },
+  },
+
   legalPages: {
     eyebrow: "Juridique",
     toc: "Sur cette page",

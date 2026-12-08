@@ -342,6 +342,38 @@ const en = {
   },
 
   // Privacy Notice + Terms of Use: the page around the legal text (the text itself is in src/data/legal, word for word).
+  // Blog (our wording: the copy doc keeps the articles as they are and gives no page headline).
+  blogPage: {
+    meta: {
+      title: "Blog: Child Health Guides for Parents | LAM",
+      description:
+        "Simple guides for parents on common childhood symptoms, baby milestones and what to do next, from the team behind the LAM app.",
+    },
+    hero: {
+      eyebrow: "Blog",
+      title: { text: "Clear answers for ", hl: "curious parents" },
+      lead: "Practical guides on common symptoms, baby milestones and knowing what to do next. Written for parents, by the team behind LAM.",
+    },
+    englishOnly: "",
+    latest: "Latest article",
+    more: "More articles",
+    read: "Read article",
+    minutes: "{n} min read",
+    back: "All articles",
+    toc: "In this article",
+    note: "LAM doesn't diagnose or give medical advice. If you're worried about your child, please consult your doctor. In an emergency, call 911.",
+    related: "Related in the app",
+    relatedLink: "Learn more",
+    keepReading: "Keep reading",
+    // Tile at the end of the article grid
+    ask: {
+      eyebrow: "In the app",
+      title: "Have a question about your child's health?",
+      body: "Ask LIA. It asks the questions a triage nurse would ask and gives you a clear next step, from watching at home to seeing a doctor.",
+      link: "Meet LIA",
+    },
+  },
+
   legalPages: {
     eyebrow: "Legal",
     toc: "On this page",
