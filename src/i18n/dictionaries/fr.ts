@@ -252,7 +252,6 @@ const fr: Dictionary = {
   // Pages des vérifications : ébauche de traduction (texte anglais du D' Lee), à faire réviser.
   checkPage: {
     howLink: "Voir comment ça fonctionne",
-    stepsLabel: "Étape {n}",
     featuresEyebrow: "Dans l'application",
     conditionsEyebrow: "Ce qu'elle peut aider à repérer",
     emergency: {
@@ -261,6 +260,105 @@ const fr: Dictionary = {
     },
   },
   checkPages: {
+    throat: {
+      meta: {
+        title: "Vérification de la gorge pour les maux de gorge des enfants | LAM",
+        description:
+          "Enregistrez une courte vidéo de la gorge et obtenez de l'information pour savoir si un mal de gorge pourrait justifier un test de streptocoque. De 3 à 9 ans.",
+      },
+      hero: {
+        ages: "3 à 9 ans",
+        title: { text: "", hl: "Vérification de la gorge" },
+        lead: "La vérification de la gorge est un moyen simple et efficace pour les parents d'obtenir une évaluation immédiate du mal de gorge de leur enfant. L'application aide les parents à comprendre quand leur enfant pourrait avoir une pharyngite à streptocoque, difficile à distinguer d'un mal de gorge causé par un simple rhume.",
+        note: "Pour les enfants de 3 à 9 ans. Offert sur iPhone.",
+        photoAlt: "Un père tend un mouchoir à son jeune enfant au lit",
+        screenAlt:
+          "Application LAM : la vérification de la gorge enregistre une courte vidéo de la bouche ouverte de l'enfant, avec un gabarit pour cadrer le fond de la gorge",
+      },
+      created: {
+        title: "Nous avons créé la vérification de la gorge pour les enfants de 3 à 9 ans",
+        body: [
+          "Utilisez l'application LAM pour obtenir des réponses personnalisées sur le mal de gorge de votre enfant et décider de façon éclairée s'il faut consulter un médecin pour un traitement antibiotique.",
+          "Les médecins peuvent passer à côté de jusqu'à 50 % des cas de pharyngite à streptocoque, et considérer jusqu'à 40 % des maux de gorge non streptococciques comme nécessitant des antibiotiques. En fait, le mal de gorge entraîne près de 8 millions d'ordonnances d'antibiotiques chaque année, dont la moitié auraient pu être inutiles.",
+          "La pharyngite à streptocoque nécessite des antibiotiques et, si elle n'est pas traitée rapidement, peut s'aggraver très vite : il est donc important de savoir quand un test pourrait être nécessaire.",
+        ],
+        stat: { value: "50 %", label: "des cas de pharyngite à streptocoque peuvent échapper aux médecins" },
+      },
+      how: {
+        title: "Comment fonctionne la vérification de la gorge",
+        body: [
+          "La culture de gorge est la référence pour diagnostiquer la pharyngite à streptocoque, mais il faut un à deux jours pour obtenir les résultats. Notre technologie brevetée enregistre une courte vidéo de la gorge, l'analyse instantanément pour y repérer des motifs anormaux et détecte des caractéristiques qui pourraient être préoccupantes pour une pharyngite à streptocoque.",
+          "C'est une solution concrète que les parents peuvent utiliser au milieu de la nuit, quand leur enfant se réveille avec de la fièvre et un mal de gorge, au moment où ils ont le plus besoin de réponses et de soutien. Faites la vérification de la gorge chaque fois que votre enfant ne se sent pas bien.",
+        ],
+        lia: "Vous pouvez même ajouter d'autres détails avec notre robot conversationnel pédiatrique, LIA : c'est comme parler à une infirmière de triage.",
+      },
+      monitor: {
+        title: "Les signes qui pourraient indiquer une pharyngite à streptocoque",
+        body: "Contrairement au rhume, la pharyngite à streptocoque ne s'accompagne généralement pas de toux, d'écoulement nasal ni de congestion. Les symptômes s'aggravent rapidement en 24 à 48 heures plutôt que de s'installer graduellement.",
+        steps: [
+          {
+            title: "Est-ce un simple rhume?",
+            body: "La pharyngite aiguë (mal de gorge) est une affection courante chez les enfants, le plus souvent causée par une infection virale (rhume) qui guérit habituellement d'elle-même.",
+          },
+          {
+            title: "Des symptômes qui ne ressemblent pas à un rhume",
+            body: "Si votre enfant a un mal de gorge soudain avec de la fièvre, sans symptômes de rhume, il pourrait avoir une pharyngite à streptocoque. Celle-ci se caractérise aussi par de la fièvre (que vous pouvez vérifier avec la vérification des signes vitaux) et un enfant plus fatigué ou irritable que d'habitude.",
+          },
+          {
+            title: "Les symptômes de la pharyngite à streptocoque à ne pas ignorer",
+            body: "En plus du mal de gorge et de la fièvre, beaucoup d'enfants atteints se plaignent de maux de tête ou de ventre, et certains ont des nausées ou des vomissements. Dans la bouche, la gorge peut paraître rouge et enflée, parfois avec des plaques blanches, mais ce n'est pas toujours le cas. Des ganglions enflés et sensibles au cou sont fréquents. Une fine éruption rouge, rugueuse comme du papier sablé (scarlatine), peut aussi apparaître.",
+          },
+        ],
+      },
+      track: {
+        title: "Suivez les progrès grâce à un suivi simple",
+        body: "Une fois le traitement commencé, vous pouvez utiliser le suivi des médicaments pour noter chaque dose donnée.",
+        list: [],
+        action: {
+          title: "Agissez selon les recommandations de professionnels de la santé qualifiés",
+          body: "La vérification de la gorge vous indiquera de consulter un médecin si nécessaire. Comme la pharyngite à streptocoque est causée par la bactérie Streptococcus pyogenes, elle nécessite un test pour être confirmée et des antibiotiques pour être traitée.",
+          pathLabel: "De la vérification de la gorge au traitement",
+          path: [
+            { title: "Vérification de la gorge", body: "« Il pourrait être utile de consulter un médecin pour un test de streptocoque »" },
+            { title: "Consulter un médecin", body: "Un test pour confirmer la pharyngite à streptocoque" },
+            { title: "Des antibiotiques pour traiter", body: "Selon la prescription de votre médecin" },
+            { title: "Suivi des médicaments", body: "Notez chaque dose donnée" },
+          ],
+        },
+      },
+      features: {
+        title: "Fonctionnalités de la vérification de la gorge de LAM",
+        items: [
+          "Conseils personnalisés",
+          "Actions recommandées",
+          "Partage des résultats avec un professionnel de la santé de votre région",
+        ],
+      },
+      conditions: {
+        title: "Des évaluations rapides de la gorge pour aider les parents à comprendre ce qu'ils voient",
+        intro:
+          "Bien des problèmes de gorge ont des symptômes semblables, mais l'analyse des signes visuels propres aux amygdales et à la paroi de la gorge peut aider à savoir si la cause est virale, bactérienne ou environnementale.",
+        items: [
+          {
+            name: "Pharyngite virale (rhume)",
+            body: "La plupart des maux de gorge chez les enfants sont causés par des virus et présentent une rougeur et une enflure généralisées, souvent accompagnées d'autres symptômes comme un écoulement nasal ou de la toux.",
+          },
+          {
+            name: "Pharyngite à streptocoque",
+            body: "Contrairement à un rhume, le streptocoque est une infection bactérienne. Les signes visuels comprennent souvent des amygdales très rouges et enflées, parfois avec des plaques blanches ou des traînées de pus.",
+          },
+          {
+            name: "Écoulement postnasal (irritation)",
+            body: "Cette irritation se produit quand le mucus s'écoule dans le fond de la gorge, ce qui cause généralement de petites bosses couleur chair sur la paroi arrière de la gorge.",
+          },
+          {
+            name: "Syndrome pieds-mains-bouche (herpangine)",
+            body: "Cette infection virale peut causer des ampoules douloureuses ou des ulcères superficiels au fond de la gorge et au palais, avant l'apparition de l'éruption typique sur les mains ou les pieds.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Un grand-père, une mère et sa fille qui rient ensemble à la maison",
+    },
     head: {
       meta: {
         title: "Vérification de la tête pour bébés de 0 à 12 mois | LAM",
@@ -317,8 +415,18 @@ const fr: Dictionary = {
           "Suivi des étapes de la forme de la tête",
           "Courbe de croissance (taille et poids)",
         ],
-        screenAlt:
-          "Écran d'accueil de l'application LAM avec le suivi de la croissance de l'enfant : taille, poids et tête",
+        action: null,
+        visual: {
+          label:
+            "Illustration : la forme de la tête d'un bébé vérifiée à 1, 2, 3 et 4 mois, avec le suivi du temps sur le ventre, des étapes et de la croissance",
+          title: "La forme de la tête au fil du temps",
+          points: ["1 mois", "2 mois", "3 mois", "4 mois"],
+          latest: "Dernière",
+          tummy: "Temps sur le ventre",
+          today: "Aujourd'hui",
+          milestones: "Étapes",
+          growth: "Croissance",
+        },
       },
       features: {
         title: "Fonctionnalités de la vérification de la tête de Little Angel",

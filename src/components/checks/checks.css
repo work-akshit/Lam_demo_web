@@ -224,6 +224,304 @@
   --rv-delay: 300ms;
 }
 
+/* ---------- Care path (Throat): Take action + Medication Tracker ---------- */
+.check-care__track {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(132, 210, 229, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 25, 79, 0.06);
+}
+.check-care__track .h3 {
+  margin-bottom: 6px;
+}
+.check-care__track-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--lam-blue-soft);
+  color: var(--lam-navy);
+}
+.check-care__track-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.track-art {
+  --hx: 0;
+  --hy: 0;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+/* white card on the blobs, shared by the care path and the head tracking card */
+.track-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 60px rgba(0, 25, 79, 0.12);
+}
+.care-path {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  list-style: none;
+}
+.care-path__step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+/* line from this icon down to the next one (fills the gap between steps) */
+.care-path__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 48px;
+  bottom: calc(-1 * var(--care-gap, 24px));
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--lam-pink), var(--lam-blue));
+  transform-origin: top;
+}
+.care-path__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  /* white ring hides the line behind each icon */
+  box-shadow: 0 0 0 6px #fff;
+  color: var(--lam-navy);
+}
+.care-path__icon svg {
+  width: 24px;
+  height: 24px;
+}
+.care-path__step:nth-child(1) .care-path__icon img {
+  width: 48px;
+  height: 48px;
+}
+.care-path__step:nth-child(2) .care-path__icon {
+  background: var(--lam-pink-soft);
+}
+.care-path__step:nth-child(3) .care-path__icon {
+  background: var(--lam-blue-soft);
+}
+.care-path__step:nth-child(4) .care-path__icon {
+  background: var(--lam-navy);
+  color: #fff;
+}
+.care-path__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--lam-muted);
+}
+.care-path__text strong {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--lam-navy);
+}
+/* the check's guidance, shown like a message */
+.care-path__quote {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--lam-pink-soft);
+  color: var(--lam-navy);
+  font-weight: 500;
+}
+/* a week of doses: four given, today next */
+.care-path__doses {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.care-path__dose {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--lam-blue);
+  background: #fff;
+}
+.care-path__dose:nth-child(-n + 4) {
+  background: var(--lam-blue)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300194f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+.care-path__dose:nth-child(5) {
+  border-color: var(--lam-pink);
+}
+
+/* ---------- Head tracking card ---------- */
+.head-track {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.head-track__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.head-track__head strong,
+.head-track__tile strong {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 600;
+  color: var(--lam-navy);
+}
+.head-track__head strong {
+  font-size: 16px;
+  line-height: 22px;
+}
+.head-track__shapes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* dashed line joining the four checks */
+.head-track__shapes::before {
+  content: "";
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 32px;
+  border-top: 2px dashed rgba(132, 210, 229, 0.8);
+  transform-origin: left;
+}
+.head-track__shape {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--lam-muted);
+}
+.head-track__shape svg {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--lam-sand);
+}
+.head-track__shape .draw {
+  fill: var(--lam-pink-soft);
+}
+.head-track__shape.is-latest svg {
+  background: var(--lam-blue-soft);
+  box-shadow: 0 0 0 2px var(--lam-blue);
+}
+.head-track__shape.is-latest span {
+  color: var(--lam-navy);
+  font-weight: 600;
+}
+.head-track__shape em {
+  position: absolute;
+  top: -10px;
+  right: -4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--lam-navy);
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  font-style: normal;
+  font-weight: 600;
+}
+.head-track__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lam-line);
+}
+.head-track__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--lam-pink-wash);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--lam-muted);
+}
+.head-track__tile strong {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 17px;
+}
+.head-track__ring {
+  width: 36px;
+  height: 36px;
+  rotate: -90deg;
+}
+.head-track__ring circle {
+  fill: none;
+  stroke: var(--lam-blue-soft);
+  stroke-width: 5;
+}
+.head-track__ring .head-track__ring-fill {
+  stroke: var(--lam-blue);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 30;
+}
+.head-track__ticks {
+  display: flex;
+  gap: 5px;
+  height: 36px;
+  align-items: center;
+}
+.head-track__tick {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--lam-pink);
+  background: #fff;
+}
+.head-track__tick:nth-child(-n + 2) {
+  border-color: var(--lam-pink);
+  background: var(--lam-pink)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300194f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
+    center / 11px no-repeat;
+}
+.head-track__spark {
+  width: 64px;
+  height: 36px;
+}
+.head-track__spark path {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
 /* ---------- Tracking list ---------- */
 .check-track .why-copy {
   gap: 20px;
@@ -266,7 +564,7 @@
 }
 .check-features__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   gap: 16px;
   margin: 40px 0 0;
   padding: 0;
@@ -416,6 +714,10 @@
   .check-conditions__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* an odd last tile spans the row instead of sitting alone */
+  .check-features__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 900px) {
   .check-created {
@@ -534,10 +836,10 @@
 /* Clipped to the head template on the screen (oval, ~29%–78% of the height) */
 .scan-phone__scan {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 29%;
-  height: 49%;
+  left: var(--scan-side, 8%);
+  right: var(--scan-side, 8%);
+  top: var(--scan-top, 29%);
+  height: var(--scan-h, 49%);
   border-radius: 50% / 46%;
   overflow: hidden;
   pointer-events: none;
@@ -792,5 +1094,170 @@
   .lia-bubble__body {
     font-size: 15px;
     line-height: 24px;
+  }
+}
+
+/* ---------- Care path motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .track-card {
+    animation: lamFloat 8s ease-in-out infinite;
+  }
+  /* each segment draws down after its icon pops in */
+  .reveal-ready .track-art .care-path__step::before {
+    scale: 1 0;
+    transition: scale 0.4s var(--ease-out);
+    transition-delay: calc(450ms + var(--i) * 220ms);
+  }
+  .reveal-ready .track-art.is-visible .care-path__step::before {
+    scale: 1 1;
+  }
+  .reveal-ready .track-art .care-path__step {
+    opacity: 0;
+    translate: -14px 0;
+    transition:
+      opacity 0.5s var(--ease-out),
+      translate 0.5s var(--ease-out);
+    transition-delay: calc(250ms + var(--i) * 220ms);
+  }
+  .reveal-ready .track-art.is-visible .care-path__step {
+    opacity: 1;
+    translate: none;
+  }
+  .reveal-ready .track-art.is-visible .care-path__icon {
+    animation: lamPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(250ms + var(--i) * 220ms);
+  }
+  .reveal-ready .track-art.is-visible .care-path__dose {
+    animation: lamPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(1.1s + var(--d) * 110ms);
+  }
+  .care-path__dose:nth-child(5) {
+    animation: lamDoseToday 2s ease-out infinite;
+  }
+  .reveal-ready .track-art.is-visible .care-path__dose:nth-child(5) {
+    animation:
+      lamPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.1s + var(--d) * 110ms) backwards,
+      lamDoseToday 2s ease-out 2s infinite;
+  }
+}
+@keyframes lamDoseToday {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 159, 170, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(255, 159, 170, 0);
+  }
+}
+/* Mouse depth, like the app screens */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .track-card {
+    transition: transform 0.9s var(--ease-out);
+    transform: translate3d(calc(var(--hx) * 16px), calc(var(--hy) * 12px), 0);
+  }
+}
+@media (max-width: 900px) {
+  .track-art {
+    padding: 8px 0 16px;
+  }
+  .track-card {
+    padding: 22px 20px;
+  }
+  .care-path {
+    --care-gap: 20px;
+    gap: 20px;
+  }
+  .head-track__shape svg {
+    width: 54px;
+    height: 54px;
+  }
+  .head-track__shapes::before {
+    top: 27px;
+  }
+  .head-track__tiles {
+    gap: 8px;
+  }
+  .head-track__tile {
+    padding: 10px;
+  }
+  .check-care__track {
+    padding: 18px;
+  }
+}
+
+/* ---------- Head tracking card motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready .track-art .head-track__shapes::before {
+    scale: 0 1;
+    transition: scale 1.2s var(--ease-out) 0.3s;
+  }
+  .reveal-ready .track-art.is-visible .head-track__shapes::before {
+    scale: 1 1;
+  }
+  /* each head pops in, then its outline draws */
+  .reveal-ready .track-art.is-visible .head-track__shape svg {
+    animation: lamPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(250ms + var(--i) * 220ms);
+  }
+  .reveal-ready .track-art .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+    transition:
+      stroke-dashoffset 0.9s var(--ease-out),
+      fill-opacity 0.5s ease-out;
+  }
+  .reveal-ready .track-art.is-visible .draw {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+  .reveal-ready .track-art .head-track__shape .draw {
+    transition-delay: calc(400ms + var(--i) * 220ms), calc(900ms + var(--i) * 220ms);
+  }
+  .reveal-ready .track-art .head-track__spark .draw {
+    transition-duration: 1.2s;
+    transition-delay: 1.3s;
+  }
+  .reveal-ready .track-art.is-visible .head-track__shape em {
+    animation: lamPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s backwards;
+  }
+  .reveal-ready .track-art .head-track__tile {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 0.5s var(--ease-out),
+      translate 0.5s var(--ease-out);
+  }
+  .reveal-ready .track-art.is-visible .head-track__tile {
+    opacity: 1;
+    translate: none;
+  }
+  .reveal-ready .track-art .head-track__tile:nth-child(1) {
+    transition-delay: 1.1s;
+  }
+  .reveal-ready .track-art .head-track__tile:nth-child(2) {
+    transition-delay: 1.2s;
+  }
+  .reveal-ready .track-art .head-track__tile:nth-child(3) {
+    transition-delay: 1.3s;
+  }
+  .reveal-ready .track-art .head-track__ring-fill {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1.4s var(--ease-out) 1.3s;
+  }
+  .reveal-ready .track-art.is-visible .head-track__ring-fill {
+    stroke-dashoffset: 30;
+  }
+  .reveal-ready .track-art.is-visible .head-track__tick {
+    animation: lamPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(1.4s + var(--t) * 140ms);
+  }
+  .head-track__tick:nth-child(3) {
+    animation: lamDoseToday 2s ease-out 2.5s infinite;
+  }
+  .reveal-ready .track-art.is-visible .head-track__tick:nth-child(3) {
+    animation:
+      lamPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.4s + var(--t) * 140ms) backwards,
+      lamDoseToday 2s ease-out 2.5s infinite;
   }
 }

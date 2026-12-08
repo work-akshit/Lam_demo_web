@@ -82,7 +82,23 @@ export const AlertIcon = (p: SVGProps<SVGSVGElement>) => (
   </Stroke>
 );
 
-export const ChevronRightIcon =(p: SVGProps<SVGSVGElement>) => (
+// Throat Check care path: see a doctor, then treatment.
+export const StethoscopeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M6 3.5H5v5a4 4 0 008 0v-5h-1" />
+    <path d="M9 12.5v2a4.5 4.5 0 009 0V13" />
+    <circle cx="18" cy="11" r="2" />
+  </Stroke>
+);
+
+export const PillIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <rect x="3.2" y="8.5" width="17.6" height="7" rx="3.5" transform="rotate(-45 12 12)" />
+    <path d="M9.5 9.5l5 5" />
+  </Stroke>
+);
+
+export const ChevronRightIcon = (p: SVGProps<SVGSVGElement>) => (
   <Stroke {...p}>
     <path d="M9 6l6 6-6 6" />
   </Stroke>

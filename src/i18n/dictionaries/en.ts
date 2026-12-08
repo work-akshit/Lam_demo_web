@@ -254,7 +254,6 @@ const en = {
   // Shared labels first, then one entry per check, all with the same shape.
   checkPage: {
     howLink: "See how it works",
-    stepsLabel: "Step {n}",
     featuresEyebrow: "In the app",
     conditionsEyebrow: "What it can help with",
     // FAQ copy (section 4b), used as the emergency box on every check page.
@@ -264,6 +263,107 @@ const en = {
     },
   },
   checkPages: {
+    throat: {
+      meta: {
+        title: "Throat Check for Children's Sore Throats | LAM",
+        description:
+          "Record a short throat video and get information on whether a sore throat may be worth a strep test. For ages 3–9.",
+      },
+      hero: {
+        ages: "Ages 3–9",
+        title: { text: "", hl: "Throat Check" },
+        lead: "Throat Check is a simple and effective way for parents to get an immediate assessment of their child’s sore throat. This app helps parents understand when their child might have strep throat, which is difficult to distinguish from a sore throat caused by the common cold.",
+        note: "For children 3–9. Available on iPhone.",
+        photoAlt: "Father holding a tissue for his toddler in bed",
+        screenAlt:
+          "LAM app: Throat Check recording a short video of the child's open mouth, with a template to line up the back of the throat",
+      },
+      created: {
+        title: "We created Throat Check for children age 3 to 9",
+        body: [
+          "Use the LAM Child Health App to access personalized answers about your child’s sore throat, and make an informed decision on whether you should visit a physician for antibiotic treatment.",
+          "Physicians may miss up to 50% of strep throat cases and identify up to 40% of non-GAS sore throat cases as requiring antibiotics. In fact, sore throat accounts for nearly 8 million antibiotic prescriptions each year, half of which may have been unnecessary.",
+          "Strep throat requires antibiotics and if not treated promptly can worsen very rapidly, so it’s important to know when testing may be needed.",
+        ],
+        // From the paragraph above.
+        stat: { value: "50%", label: "of strep throat cases may be missed by physicians" },
+      },
+      how: {
+        title: "How Throat Check Works",
+        body: [
+          "The gold standard in strep throat diagnosis is throat culture. However, it takes one to two days to get the results. Our patented technology captures a short video of the throat and instantly analyzes the video for abnormal patterns and detects features that may be concerning for strep throat.",
+          "It’s a real-world solution that parents can use in the middle of the night when their child wakes up with fever and a sore throat, when they need answers and support the most. Perform Throat Check whenever your child is not feeling well.",
+        ],
+        lia: "They can even add other details via our pediatric chatbot, LIA, which is just like speaking with a triage nurse.",
+      },
+      monitor: {
+        title: "Signs that may point to strep throat",
+        body: "Unlike colds, strep throat usually does not come with a cough, runny nose, or congestion. Symptoms tend to worsen quickly over 24–48 hours rather than building gradually.",
+        steps: [
+          {
+            title: "Is it just the common cold?",
+            body: "Acute pharyngitis (sore throat) is a common clinical condition seen in children that is most often caused by virus infection (common cold) which typically resolves on its own.",
+          },
+          {
+            title: "Symptoms that do not match the common cold",
+            body: "If your child has a sudden sore throat with fever and no cold symptoms, they may have strep throat. Strep throat is also characterized by fever (which you can verify using Vitals Check) and a child who is more tired or irritable than usual.",
+          },
+          {
+            title: "Strep throat symptoms you should not ignore",
+            body: "In addition to a sore throat and a fever, many children with strep throat will complain of headache or stomach pain, and some may have nausea or vomiting. When you look in the mouth, the throat may appear red and swollen, sometimes with white patches but this is not always the case. Swollen, tender lymph nodes in the neck are common. A fine, red rash that feels like sandpaper (scarlet fever) can also occur.",
+          },
+        ],
+      },
+      track: {
+        title: "Track your progress with simple monitoring",
+        body: "Once you have begun treatment, you can use the Medication Tracker to note when you administer each dose.",
+        list: [],
+        // When set, the section leads with this and shows a care path instead of an app screen.
+        action: {
+          title: "Take action as recommended by qualified health professionals",
+          body: "Throat Check will guide you to consult a doctor if necessary. Because strep throat is caused by the bacteria Streptococcus pyogenes, it requires testing to confirm and antibiotics to treat.",
+          pathLabel: "From Throat Check to treatment",
+          path: [
+            { title: "Throat Check", body: "“May be worth seeing a doctor for a strep test”" },
+            { title: "Consult a doctor", body: "Testing to confirm strep throat" },
+            { title: "Antibiotics to treat", body: "As prescribed by your doctor" },
+            { title: "Medication Tracker", body: "Note when you give each dose" },
+          ],
+        },
+      },
+      features: {
+        title: "LAM Throat Check App Features",
+        items: [
+          "Personalized guidance",
+          "Recommended actions",
+          "Communicate results with a local health care professional",
+        ],
+      },
+      conditions: {
+        title: "Quick throat assessments to help parents understand what they’re seeing",
+        intro:
+          "Many throat conditions share similar symptoms, but analyzing the specific visual markers of the tonsils and throat wall can offer deeper insights into whether the cause is viral, bacterial, or environmental.",
+        items: [
+          {
+            name: "Viral Pharyngitis (Common Cold)",
+            body: "Most sore throats in children are caused by viruses, and will show generalized redness and swelling, often accompanied by other symptoms like a runny nose or cough.",
+          },
+          {
+            name: "Streptococcal Pharyngitis (Strep Throat)",
+            body: "Unlike a standard cold, Strep is a bacterial infection. Visual markers often include intensely red, swollen tonsils, sometimes accompanied by white patches or streaks of pus.",
+          },
+          {
+            name: "Post-Nasal Drip (Drainage Irritation)",
+            body: "This irritation occurs when mucus drips down the back of the throat, typically resulting in small, flesh-colored bumps on the back of the throat.",
+          },
+          {
+            name: "Hand, Foot, and Mouth Disease (Herpangina)",
+            body: "This viral infection can cause distinct, painful blisters or shallow ulcers in the back of the throat and on the roof of the mouth, before the tell-tale rash appears on the hands or feet.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Grandfather, mother and daughter laughing together at home",
+    },
     head: {
       meta: {
         title: "Head Check for Babies 0–12 Months | LAM",
@@ -322,8 +422,19 @@ const en = {
           "Head shape milestone tracking",
           "Growth chart tracking (height & weight)",
         ],
-        screenAlt:
-          "LAM app home screen with the child's growth trackers for height, weight and head",
+        action: null,
+        // Drawn tracking card beside the text (decorative labels; the list above says the same).
+        visual: {
+          label:
+            "Illustration: a baby's head shape checked at 1, 2, 3 and 4 months, with tummy time, milestone and growth trackers",
+          title: "Head shape over time",
+          points: ["1 mo", "2 mo", "3 mo", "4 mo"],
+          latest: "Latest",
+          tummy: "Tummy time",
+          today: "Today",
+          milestones: "Milestones",
+          growth: "Growth",
+        },
       },
       features: {
         title: "Little Angel Head Check App Features",

@@ -10,7 +10,7 @@ export const links = {
   home: "/",
   app: "/app/",
   checks: "#",
-  throatCheck: "#",
+  throatCheck: "/checks/throat/",
   headCheck: "/checks/head/",
   coughCheck: "#",
   skinCheck: "#",

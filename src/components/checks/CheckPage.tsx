@@ -7,15 +7,27 @@ import ClosingCta from "@/components/home/ClosingCta";
 import CountUpText from "@/components/motion/CountUpText";
 import SplitTitle from "@/components/motion/SplitTitle";
 import SiteShell from "@/components/SiteShell";
-import { AlertIcon, ChatIcon, CheckCircleIcon } from "@/components/icons";
+import {
+  AlertIcon,
+  ChatIcon,
+  CheckCircleIcon,
+  PillIcon,
+  StethoscopeIcon,
+  TimelineIcon,
+} from "@/components/icons";
 import { links, type LinkKey } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
 import { headShapes } from "./HeadShapes";
+import HeadTrackCard from "./HeadTrackCard";
+import { throatShapes } from "./ThroatShapes";
 import headHero from "@/assets/checks/head/hero.webp";
 import headScreen from "@/assets/checks/head/screen-capture.webp";
 import headClosing from "@/assets/checks/head/closing.webp";
-import trackerScreen from "@/assets/app/screen-home.webp";
+import throatHero from "@/assets/checks/throat/hero.webp";
+import throatScreen from "@/assets/checks/throat/screen-capture.webp";
+import throatClosing from "@/assets/checks/throat/closing.webp";
+import throatIcon from "@/assets/icons/circle-throat.png";
 import "./checks.css";
 
 export type CheckSlug = keyof Dictionary["checkPages"];
@@ -26,6 +38,8 @@ type CheckConfig = {
   /** object-position for the hero photo's 4:5 crop */
   heroFocus: string;
   screen: StaticImageData;
+  /** Where the scan line sweeps on `screen`: the capture template, in % of the image. */
+  scan: { top: string; height: string; side: string };
   closing: StaticImageData;
   /** one small illustration per condition card, in dictionary order */
   conditionArt?: ComponentType<SVGProps<SVGSVGElement>>[];
@@ -38,12 +52,30 @@ const config: Record<CheckSlug, CheckConfig> = {
     hero: headHero,
     heroFocus: "42% 50%",
     screen: headScreen,
+    scan: { top: "29%", height: "49%", side: "8%" },
     closing: headClosing,
     conditionArt: headShapes,
+  },
+  throat: {
+    link: "throatCheck",
+    hero: throatHero,
+    heroFocus: "38% 50%",
+    screen: throatScreen,
+    scan: { top: "30%", height: "41%", side: "6%" },
+    closing: throatClosing,
+    conditionArt: throatShapes,
   },
 };
 
 const pathOf = (check: CheckSlug) => links[config[check].link];
+
+// Care path (Throat): the check, a doctor, treatment, then the Medication Tracker.
+const carePathIcons = [
+  <Image key="check" src={throatIcon} alt="" width={48} height={48} />,
+  <StethoscopeIcon key="doctor" />,
+  <PillIcon key="treat" />,
+  <TimelineIcon key="track" />,
+];
 
 export function checkMetadata(check: CheckSlug, locale: Locale): Metadata {
   const m = getDictionary(locale).checkPages[check].meta;
@@ -59,7 +91,7 @@ export function checkMetadata(check: CheckSlug, locale: Locale): Metadata {
 }
 
 /**
- * A check's app screen with a soft scanning line sweeping over the head template, as if
+ * A check's app screen with a soft scanning line sweeping over its capture template, as if
  * the check is analyzing. `className` positions the frame (hero phone slot or section phone).
  */
 function ScanPhone({
@@ -68,15 +100,18 @@ function ScanPhone({
   sizes,
   className,
   preload = false,
+  scan,
 }: {
   src: StaticImageData;
   alt: string;
   sizes: string;
   className: string;
   preload?: boolean;
+  scan: CheckConfig["scan"];
 }) {
+  const scanVars = { "--scan-top": scan.top, "--scan-h": scan.height, "--scan-side": scan.side } as CSSProperties;
   return (
-    <div className={`scan-phone ${className}`}>
+    <div className={`scan-phone ${className}`} style={scanVars}>
       <Image className="scan-phone__img" src={src} alt={alt} sizes={sizes} preload={preload} />
       <span className="scan-phone__scan" aria-hidden="true" />
     </div>
@@ -129,6 +164,7 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
               alt={c.hero.screenAlt}
               sizes="(max-width: 900px) 200px, 250px"
               preload
+              scan={cfg.scan}
             />
           </div>
         </div>
@@ -187,6 +223,7 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
               src={cfg.screen}
               alt={c.hero.screenAlt}
               sizes="(max-width: 900px) 240px, 300px"
+              scan={cfg.scan}
             />
           </div>
           <div className="why-copy">
@@ -227,7 +264,6 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="check-step" data-spot>
-                <span className="sr-only">{shared.stepsLabel.replace("{n}", String(i + 1))}: </span>
                 <h3 className="h3">{step.title}</h3>
                 <p>{step.body}</p>
               </div>
@@ -236,34 +272,77 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
         </ol>
       </section>
 
-      {/* Tracking: text + trackers, app screen */}
+      {/* Tracking. With an `action` (Throat): next steps + care path. Otherwise: text + trackers list + drawn card. */}
       <section className="why-bg">
-        <div className="wrap sec why check-track">
-          <div className="why-copy">
-            <h2 className="h2 rv split">
-              <SplitTitle text={c.track.title} />
-            </h2>
-            <p className="rv">{c.track.body}</p>
-            <ul className="check-list" role="list">
-              {c.track.list.map((item) => (
-                <li key={item} className="rv">
-                  <CheckCircleIcon className="check-list__icon" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+        {c.track.action ? (
+          <div className="wrap sec why check-track check-care">
+            <div className="why-copy">
+              <h2 className="h2 rv split">
+                <SplitTitle text={c.track.action.title} />
+              </h2>
+              <p className="rv">{c.track.action.body}</p>
+              <div className="check-care__track rv">
+                <span className="check-care__track-icon" aria-hidden="true">
+                  <TimelineIcon />
+                </span>
+                <div>
+                  <h3 className="h3">{c.track.title}</h3>
+                  <p>{c.track.body}</p>
+                </div>
+              </div>
+            </div>
+            <div className="why-media track-art rv" data-parallax>
+              <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
+              <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
+              <ol className="track-card care-path" aria-label={c.track.action.pathLabel}>
+                {c.track.action.path.map((step, i, all) => (
+                  <li key={step.title} className="care-path__step" style={{ "--i": i } as CSSProperties}>
+                    <span className="care-path__icon" aria-hidden="true">
+                      {carePathIcons[i]}
+                    </span>
+                    <span className="care-path__text">
+                      <strong>{step.title}</strong>
+                      <span className={i === 0 ? "care-path__quote" : undefined}>{step.body}</span>
+                      {i === all.length - 1 && (
+                        <span className="care-path__doses" aria-hidden="true">
+                          {Array.from({ length: 7 }, (_, d) => (
+                            <span key={d} className="care-path__dose" style={{ "--d": d } as CSSProperties} />
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
-          <div className="why-media app-screen rv" data-parallax>
-            <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
-            <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
-            <Image
-              className="app-screen__phone"
-              src={trackerScreen}
-              alt={c.track.screenAlt}
-              sizes="(max-width: 900px) 240px, 300px"
-            />
+        ) : (
+          <div className="wrap sec why check-track">
+            <div className="why-copy">
+              <h2 className="h2 rv split">
+                <SplitTitle text={c.track.title} />
+              </h2>
+              <p className="rv">{c.track.body}</p>
+              {c.track.list.length > 0 && (
+                <ul className="check-list" role="list">
+                  {c.track.list.map((item) => (
+                    <li key={item} className="rv">
+                      <CheckCircleIcon className="check-list__icon" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {"visual" in c.track && (
+              <div className="why-media track-art rv" data-parallax>
+                <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
+                <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
+                <HeadTrackCard labels={c.track.visual} />
+              </div>
+            )}
           </div>
-        </div>
+        )}
       </section>
 
       {/* App features */}
@@ -272,7 +351,11 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
         <h2 className="h2 rv split">
           <SplitTitle text={c.features.title} />
         </h2>
-        <ul className="check-features__grid" role="list">
+        <ul
+          className="check-features__grid"
+          role="list"
+          style={{ "--cols": Math.min(c.features.items.length, 4) } as CSSProperties}
+        >
           {c.features.items.map((item, i) => (
             <li key={item} className="check-feature rv" style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}>
               <span className="check-feature__icon" aria-hidden="true">
