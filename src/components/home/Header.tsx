@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import AppStoreBadge from "@/components/AppStoreBadge";
 import LangSwitch from "@/components/LangSwitch";
 import { ChevronDownIcon } from "@/components/icons";
@@ -10,6 +10,20 @@ import { hrefFor, mainNav, partnerNav, type LinkKey } from "@/data/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import logo from "@/assets/lam-logo.png";
+import throatIcon from "@/assets/icons/circle-throat.png";
+import headIcon from "@/assets/icons/circle-head.png";
+import coughIcon from "@/assets/icons/circle-cough.png";
+import skinIcon from "@/assets/icons/circle-skin.png";
+import vitalsIcon from "@/assets/icons/circle-vitals.png";
+
+// The app's round check icons, shown beside each check in the "Checks" dropdown.
+const menuIcons: Partial<Record<LinkKey, StaticImageData>> = {
+  throatCheck: throatIcon,
+  headCheck: headIcon,
+  coughCheck: coughIcon,
+  skinCheck: skinIcon,
+  vitalsCheck: vitalsIcon,
+};
 
 type NavLink = { label: string; href: string; key?: LinkKey };
 type NavItem = NavLink & { key: LinkKey; children?: NavLink[] };
@@ -61,17 +75,21 @@ function DropMenu({ id, label, items, current }: DropMenuProps) {
       </button>
       {open && (
         <ul id={id} className="nav__dropdown">
-          {items.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                aria-current={item.key === current ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {items.map((item) => {
+            const icon = item.key && menuIcons[item.key];
+            return (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  aria-current={item.key === current ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {icon && <Image className="nav__icon" src={icon} alt="" width={28} height={28} />}
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
@@ -175,6 +193,33 @@ export default function Header({ locale, t, current = "home", path = "/", theme 
     : { label: `${t.links.partners} →`, href: hrefFor("partners", locale) };
   const pilotHref = hrefFor("bookPilot", locale);
 
+  // Spec: white header, with its bottom line (and a soft shadow) once the page is scrolled.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // A soft pill that glides to whichever menu item the pointer is over.
+  const navRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const movePill = (e: ReactPointerEvent<HTMLElement>) => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    const item = (e.target as HTMLElement).closest<HTMLElement>(".nav > a, .nav__trigger");
+    if (!nav || !pill || !item || !nav.contains(item)) return;
+    const box = item.getBoundingClientRect();
+    const navBox = nav.getBoundingClientRect();
+    pill.style.setProperty("--x", `${box.left - navBox.left}px`);
+    pill.style.setProperty("--w", `${box.width}px`);
+    pill.dataset.show = "true";
+  };
+  const hidePill = () => {
+    if (pillRef.current) pillRef.current.dataset.show = "false";
+  };
+
   // While the menu is open: lock page scroll, close on Escape or when resized to desktop.
   useEffect(() => {
     if (!menuOpen) return;
@@ -196,7 +241,7 @@ export default function Header({ locale, t, current = "home", path = "/", theme 
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled || menuOpen}>
       <div className="wrap site-header__bar">
         <div className="site-header__brand">
           <Link href={localePath(locale)} aria-label={t.common.homeAria} className="site-header__logo">
@@ -210,7 +255,14 @@ export default function Header({ locale, t, current = "home", path = "/", theme 
           )}
         </div>
 
-        <nav className="nav" aria-label={isPartners ? t.header.partnersNavAria : t.header.mainNavAria}>
+        <nav
+          ref={navRef}
+          className="nav"
+          aria-label={isPartners ? t.header.partnersNavAria : t.header.mainNavAria}
+          onPointerOver={movePill}
+          onPointerLeave={hidePill}
+        >
+          <span ref={pillRef} className="nav__pill" data-show="false" aria-hidden="true" />
           {nav.map((item) =>
             item.children ? (
               <DropMenu
@@ -232,7 +284,7 @@ export default function Header({ locale, t, current = "home", path = "/", theme 
         </nav>
 
         <div className="site-header__actions">
-          <LangSwitch locale={locale} label={t.common.languageAria} path={path} />
+          <LangSwitch locale={locale} label={t.common.languageAria} path={path} variant="toggle" />
           {isPartners ? (
             <a className="btn btn--sm hdr-badge" href={pilotHref}>
               {t.links.bookPilot}

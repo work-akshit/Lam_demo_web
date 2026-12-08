@@ -214,12 +214,28 @@ a.card:hover img {
 }
 
 /* ---------- Header ---------- */
+/* Spec: sticky, 72 px, white, with a 1 px bottom border once scrolled. Frosted where supported. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
   background: #fff;
-  border-bottom: 1px solid var(--lam-line);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.25s ease-out,
+    box-shadow 0.25s ease-out,
+    background-color 0.25s ease-out;
+}
+.site-header[data-scrolled="true"] {
+  border-bottom-color: var(--lam-line);
+  box-shadow: 0 10px 30px rgba(0, 25, 79, 0.06);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header[data-scrolled="true"] {
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+  }
 }
 .site-header__bar {
   height: 72px;
@@ -267,37 +283,94 @@ a.card:hover img {
   flex: none;
 }
 .nav {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 2px;
   flex: 1 1 auto;
   justify-content: center;
   white-space: nowrap;
 }
-/* French labels are longer: tighten the spacing so the nav stays inside the page width. */
-@media (max-width: 1400px) {
-  :lang(fr) .nav {
-    gap: 14px;
-  }
-}
-.nav a,
+.nav > a,
 .nav__trigger {
+  position: relative;
+  z-index: 1;
+  padding: 8px 11px;
+  border-radius: 999px;
   color: var(--lam-navy);
   text-decoration: none;
   font-size: 14.5px;
   line-height: 20px;
-  transition: color 0.15s ease-out;
+  transition:
+    color 0.15s ease-out,
+    background-color 0.2s ease-out;
 }
-.nav a:hover,
+/* French labels are longer: tighten the spacing so the nav stays inside the page width. */
+@media (max-width: 1400px) {
+  :lang(fr) .nav > a,
+  :lang(fr) .nav__trigger {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+.nav > a:focus-visible,
+.nav__trigger:focus-visible {
+  outline: 2px solid var(--lam-navy);
+  outline-offset: 2px;
+}
+/* Current page: a light-blue pill */
+.nav > a[aria-current="page"],
+.nav__trigger.is-active {
+  background: var(--lam-blue-soft);
+}
+/* Hover: a soft pill that glides between the items (Header.tsx sets --x / --w) */
+.nav__pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 0;
+  width: var(--w, 0);
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(0, 25, 79, 0.06);
+  translate: var(--x, 0) -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
+.nav__pill[data-show="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav__pill[data-show="true"] {
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+/* Without the pill (touch, keyboard): a plain hover colour */
+.nav > a:hover,
 .nav__trigger:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--lam-navy-dark);
 }
-.nav a[aria-current="page"] {
+.nav > a[aria-current="page"] {
   font-weight: 600;
 }
+/* "For Partners →" reads as a separate area: a thin divider before it */
 .nav__partners {
+  margin-left: 13px;
   font-weight: 500;
+}
+.nav__partners::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 1px;
+  height: 18px;
+  background: var(--lam-line);
+  translate: 0 -50%;
 }
 .nav__menu {
   position: relative;
@@ -308,7 +381,6 @@ a.card:hover img {
   gap: 4px;
   border: 0;
   background: none;
-  padding: 0;
   font-family: inherit;
   cursor: pointer;
 }
@@ -320,27 +392,45 @@ a.card:hover img {
 }
 .nav__dropdown {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 12px);
   left: 50%;
   transform: translateX(-50%);
-  min-width: 200px;
+  min-width: 220px;
   margin: 0;
   padding: 8px;
   list-style: none;
   background: #fff;
   border: 1px solid var(--lam-line);
-  border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(0, 25, 79, 0.1);
-  animation: lamFade 0.15s ease-out both;
+  border-radius: 16px;
+  box-shadow:
+    0 18px 44px rgba(0, 25, 79, 0.12),
+    0 2px 6px rgba(0, 25, 79, 0.04);
+  animation: navDrop 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
 }
 .nav__dropdown a {
-  display: block;
-  padding: 10px 12px;
-  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--lam-navy);
+  text-decoration: none;
+  font-size: 14.5px;
+  line-height: 20px;
+  transition: background-color 0.15s ease-out;
 }
 .nav__dropdown a:hover {
   background: var(--lam-blue-soft);
-  text-decoration: none;
+}
+.nav__icon {
+  flex: none;
+  border-radius: 999px;
 }
 .lang {
   font-size: 13px;
@@ -356,6 +446,42 @@ a.card:hover img {
 .lang a:hover {
   color: var(--lam-navy);
   text-decoration: underline;
+}
+/* Header: EN | FR as a small two-segment toggle */
+.lang--toggle {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--lam-line);
+  border-radius: 999px;
+  background: var(--lam-sand);
+}
+.lang--toggle b,
+.lang--toggle a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.lang--toggle b {
+  background: #fff;
+  color: var(--lam-navy);
+  box-shadow: 0 1px 3px rgba(0, 25, 79, 0.14);
+}
+.lang--toggle a {
+  transition:
+    color 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+.lang--toggle a:hover {
+  color: var(--lam-navy);
+  background: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
 }
 /* Burger: three lines that morph into an X */
 .burger {
