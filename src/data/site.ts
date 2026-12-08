@@ -9,6 +9,8 @@ export const APP_STORE_URL = "#"; // TODO: real App Store listing URL
 export const links = {
   home: "/",
   app: "/app/",
+  lia: "/app/lia/",
+  trackers: "/app/trackers/",
   checks: "#",
   throatCheck: "/checks/throat/",
   headCheck: "/checks/head/",

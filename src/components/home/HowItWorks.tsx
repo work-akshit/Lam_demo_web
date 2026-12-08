@@ -4,7 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import SplitTitle from "@/components/motion/SplitTitle";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import screen1 from "@/assets/home/step-1-lia-chat.webp";
+import screen1 from "@/assets/home/step-1-lia-symptoms.webp";
 import screen2 from "@/assets/home/step-2-throat-check.webp";
 import screen3 from "@/assets/home/step-3-result.webp";
 import screen4 from "@/assets/home/step-4-timeline.webp";
@@ -14,8 +14,9 @@ import photo3 from "@/assets/home/how-3-family-doctor.webp";
 import photo4 from "@/assets/home/how-4-feeling-better.webp";
 
 // Images per step, in the same order as the dictionary's `how.steps` (text comes from there).
-const media: { screen: StaticImageData; photo: StaticImageData }[] = [
-  { screen: screen1, photo: photo1 },
+// `fit`: the screen's shape differs a little from the frame, so show it whole (no crop).
+const media: { screen: StaticImageData; photo: StaticImageData; fit?: boolean }[] = [
+  { screen: screen1, photo: photo1, fit: true },
   { screen: screen2, photo: photo2 },
   { screen: screen3, photo: photo3 },
   { screen: screen4, photo: photo4 },
@@ -164,7 +165,7 @@ export default function HowItWorks({ t }: { t: Dictionary["how"] }) {
           <ol className="hiw-mobile" role="list">
             {steps.map((step, i) => (
               <li key={i} className="mstep rv">
-                <div className={`mshot rv${i === 0 ? " mshot--chat" : i === 2 ? " mshot--light" : ""}`}>
+                <div className={`mshot rv${i === 2 ? " mshot--light" : ""}${step.fit ? " mshot--fit" : ""}`}>
                   <Image src={step.screen} alt={step.screenAlt} fill sizes="240px" />
                 </div>
                 <p className="eyebrow">{t.stepLabel.replace("{n}", String(i + 1))}</p>
@@ -213,7 +214,7 @@ export default function HowItWorks({ t }: { t: Dictionary["how"] }) {
                 src={step.screen}
                 alt={i === active ? step.screenAlt : ""}
                 aria-hidden={i !== active}
-                className={[i === 0 ? "hphone__chat" : "", i === active ? "on" : ""].join(" ").trim() || undefined}
+                className={[step.fit ? "is-fit" : "", i === active ? "on" : ""].join(" ").trim() || undefined}
                 fill
                 sizes="(max-width: 900px) 124px, 296px"
               />

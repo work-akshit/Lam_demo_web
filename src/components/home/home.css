@@ -903,11 +903,6 @@ a.card:hover img {
 .hcard img {
   object-position: center;
 }
-.hphone img.hphone__chat {
-  object-fit: contain;
-  object-position: center;
-  background: linear-gradient(#f8fdfe 0%, #f4fbfd 62%, #ccedf6 78%, #ccedf6 100%);
-}
 .hphone img.on,
 .hcard img.on {
   opacity: 1;
@@ -957,15 +952,19 @@ a.card:hover img {
   object-fit: cover;
   object-position: top;
 }
-.mshot--chat {
-  background: linear-gradient(#f8fdfe 0%, #f4fbfd 62%, #ccedf6 78%, #ccedf6 100%);
-}
-.mshot--chat img {
-  object-fit: contain;
-  object-position: center;
-}
 .mshot--light {
   background: #f7f7f8;
+}
+/* Screens a little wider than the frame (LIA symptoms): shown whole, the gap filled
+   with the screen's own background so nothing is cropped */
+.hphone img.is-fit,
+.mshot--fit img {
+  object-fit: contain;
+  object-position: center;
+  background: #f9f9f9;
+}
+.mshot--fit {
+  background: #f9f9f9;
 }
 
 /* ---------- Featured checks ---------- */

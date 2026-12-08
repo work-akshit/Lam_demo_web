@@ -25,6 +25,8 @@ const fr: Dictionary = {
   links: {
     home: "Accueil",
     app: "L'application",
+    lia: "LIA, clavardage de triage",
+    trackers: "Outils de suivi",
     checks: "Vérifications",
     throatCheck: "Vérification de la gorge",
     headCheck: "Vérification de la tête",
@@ -105,7 +107,7 @@ const fr: Dictionary = {
       {
         title: "Dites à LIA ce qui se passe.",
         body: "Répondez à quelques questions rapides sur les symptômes, comme si vous textiez une infirmière en pédiatrie.",
-        screenAlt: "Application LAM : conversation avec LIA au sujet des symptômes d'un enfant",
+        screenAlt: "Application LAM : LIA demande quels symptômes vous remarquez, avec Toux et Vomissements sélectionnés",
         photoAlt: "Une mère réconfortant son tout-petit malade sur le canapé",
       },
       {
@@ -256,6 +258,85 @@ const fr: Dictionary = {
           note: "",
         },
       ],
+    },
+  },
+
+  // LIA, clavardage de triage (document de contenu 3g ; la conversation dans le téléphone est un exemple).
+  liaPage: {
+    meta: {
+      title: "LIA, clavardage de triage pour parents | LAM",
+      description:
+        "LIA pose les questions qu'une infirmière de triage poserait, selon l'âge et les antécédents de votre enfant, et vous indique une prochaine étape claire.",
+    },
+    hero: {
+      eyebrow: "LIA, clavardage de triage",
+      title: { text: "Comme texter une infirmière en pédiatrie, ", hl: "en tout temps." },
+      lead: "LIA pose les questions qu'une infirmière de triage poserait, selon l'âge et les antécédents de votre enfant, et vous indique une prochaine étape claire.",
+      note: "LIA ne pose pas de diagnostic. En cas d'urgence, composez le 911.",
+    },
+    chat: {
+      aria: "Exemple de conversation avec LIA",
+      name: "LIA",
+      messages: [
+        { from: "lia", text: "Bonjour, je suis LIA. Comment va Olivia aujourd'hui?" },
+        { from: "parent", text: "Pas très bien…" },
+        { from: "lia", text: "D'accord. Dites-moi ce que vous avez remarqué." },
+        { from: "parent", text: "Elle fait de la fièvre et a mal à la gorge." },
+        { from: "lia", text: "Merci. Une vérification de la gorge pourrait vous aider à choisir la prochaine étape." },
+      ],
+      action: "Commencer la vérification",
+      input: "Demandez quelque chose à LIA",
+    },
+    checks: {
+      title: "Elle fonctionne avec chaque vérification pour préciser le résultat.",
+    },
+  },
+
+  // Outils de suivi (document de contenu 3h ; les quatre écrans de suivi sont de vraies captures de l'application).
+  trackersPage: {
+    meta: {
+      title: "Suivi de la croissance et des médicaments | LAM",
+      description:
+        "Suivi de la croissance, des étapes de développement, du temps sur le ventre et des médicaments. Chaque vérification est enregistrée automatiquement.",
+    },
+    hero: {
+      eyebrow: "Outils de suivi",
+      title: { text: "Tout ", hl: "au même endroit." },
+      lead: "Suivi de la croissance, des étapes de développement, du temps sur le ventre et des médicaments. Chaque vérification est enregistrée automatiquement pour montrer à votre médecin comment les choses ont évolué.",
+    },
+    chips: {
+      milestones: "Premiers pas",
+      tummy: "15 min aujourd'hui",
+      medication: "Prochaine dose à 20 h",
+    },
+    trackers: {
+      title: "Croissance, étapes de développement, temps sur le ventre, médicaments.",
+      growth: {
+        name: "Croissance",
+        caption: "Courbes de taille, de poids et de tour de tête, avec un journal de chaque mesure.",
+        screenAlt: "Suivi de la croissance dans l'application LAM : courbe de taille depuis la naissance avec les percentiles, et journal des mesures",
+      },
+      milestones: {
+        name: "Étapes de développement",
+        caption: "Les étapes de chaque âge, cochées à mesure que votre enfant les atteint.",
+        screenAlt: "Suivi des étapes de développement dans l'application LAM : progression pour chaque âge, avec les habiletés cognitives cochées",
+      },
+      tummy: {
+        name: "Temps sur le ventre",
+        caption: "Une minuterie de séance et un graphique quotidien des minutes sur le ventre.",
+        screenAlt: "Suivi du temps sur le ventre dans l'application LAM : minuterie de séance et graphique quotidien des minutes",
+      },
+      medication: {
+        name: "Médicaments",
+        caption: "Les doses et les heures de chaque jour, cochées une fois données.",
+        screenAlt: "Suivi des médicaments dans l'application LAM : les doses du jour avec leurs heures, cochées une fois données, et un calendrier mensuel",
+      },
+    },
+    share: {
+      eyebrow: "Historique de santé",
+      title: "Envoyez un résumé à votre médecin en un seul geste.",
+      body: "Chaque épisode de maladie est consigné dans l'historique de santé personnalisé de votre enfant, pour revenir en arrière et repérer les tendances facilement.",
+      sent: "Résumé envoyé",
     },
   },
 

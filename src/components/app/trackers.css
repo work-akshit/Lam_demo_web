@@ -1,0 +1,621 @@
+/* "Trackers" page (/app/trackers/). Builds on home.css (hero, cards, app-screen, motion); only what's new here. */
+
+/* ---------- Shared bits ---------- */
+.tk-label {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lam-muted);
+}
+.tk-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--lam-blue-soft);
+  color: var(--lam-navy);
+}
+.tk-icon--pink {
+  background: var(--lam-pink-soft);
+}
+
+/* ---------- Hero art: real home screen + floating tracker chips ---------- */
+.tk-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+.tk-art__phone {
+  position: relative;
+  z-index: 1;
+  width: 270px;
+  height: auto;
+  filter: drop-shadow(0 30px 40px rgba(0, 25, 79, 0.18));
+}
+.tk-float {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid rgba(232, 229, 225, 0.9);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(0, 25, 79, 0.12);
+}
+.tk-float__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tk-float__text strong {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--lam-navy);
+  white-space: nowrap;
+}
+.tk-float--1 {
+  left: 0;
+  top: 96px;
+}
+.tk-float--2 {
+  right: 0;
+  top: 250px;
+}
+.tk-float--3 {
+  left: 4%;
+  top: 545px;
+}
+
+/* ---------- The four trackers: tabs + phone showcase ---------- */
+.tk-list-bg {
+  background: var(--lam-sand);
+}
+.tk-list .eyebrow.rv {
+  margin-bottom: 12px;
+}
+.tk-list .h2 {
+  max-width: 780px;
+}
+.tk-show {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 56px;
+  margin-top: 40px;
+}
+
+/* Tabs: name always, caption opens on the active one */
+.tk-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tk-tab {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 22px 20px 18px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background-color 0.35s ease-out,
+    border-color 0.35s ease-out,
+    box-shadow 0.35s ease-out;
+}
+.tk-tab:focus-visible {
+  outline: 2px solid var(--lam-navy);
+  outline-offset: 2px;
+}
+.tk-tab .tk-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  transition:
+    background-color 0.35s ease-out,
+    color 0.35s ease-out,
+    rotate 0.45s var(--ease-out);
+}
+.tk-tab__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 2px;
+}
+.tk-tab__name {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  color: var(--lam-navy);
+  opacity: 0.6;
+  transition: opacity 0.35s ease-out;
+}
+.tk-tab__caption {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--lam-ink);
+  transition:
+    max-height 0.45s var(--ease-out),
+    opacity 0.35s ease-out,
+    margin-top 0.45s var(--ease-out);
+}
+.tk-tab.on {
+  border-color: rgba(232, 229, 225, 0.9);
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0, 25, 79, 0.1);
+}
+.tk-tab.on .tk-icon {
+  background: var(--lam-navy);
+  color: #fff;
+}
+.tk-tab.on .tk-tab__name {
+  opacity: 1;
+}
+.tk-tab.on .tk-tab__caption {
+  max-height: 96px;
+  margin-top: 4px;
+  opacity: 1;
+}
+/* Auto-play timer along the bottom of the active tab (motion only) */
+.tk-tab__timer {
+  display: none;
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(0, 25, 79, 0.06);
+  overflow: hidden;
+}
+.tk-tab__timer span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lam-blue), var(--lam-pink));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.tk-show__caption,
+.tk-show__title {
+  display: none;
+}
+/* Pinned mode (set by TrackerShowcase when it fits the window): sticks while the
+   page scrolls through the trackers; the bar follows the scroll (--tk-p, 0–1). */
+.tk-track.is-pinned .tk-show {
+  position: sticky;
+}
+.tk-track.is-pinned .tk-tab__timer {
+  display: block;
+}
+.tk-track.is-pinned .tk-tab__timer span {
+  animation: none;
+  transform: scaleX(var(--tk-p, 0));
+}
+.tk-track.is-pinned .tk-show__caption {
+  display: none;
+}
+
+/* Stage: the active screen in a big phone, its neighbours fanned out behind */
+.tk-stage {
+  position: relative;
+  height: 640px;
+  isolation: isolate;
+}
+.tk-stage__blob--pink {
+  top: 4%;
+  right: 2%;
+  width: 62%;
+  height: 50%;
+  border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+  background: var(--lam-pink-soft);
+}
+.tk-stage__blob--blue {
+  bottom: 2%;
+  left: 2%;
+  width: 58%;
+  height: 46%;
+  border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%;
+  background: var(--lam-blue-soft);
+}
+.tk-phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 600 / 1300;
+  border: 9px solid var(--lam-phone-frame);
+  border-radius: 44px;
+  overflow: hidden;
+  background: #f7f7f8;
+  box-sizing: content-box;
+  transition: transform 0.7s var(--ease-out);
+}
+.tk-phone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.tk-phone img.on {
+  opacity: 1;
+}
+.tk-phone--main {
+  z-index: 2;
+  width: 270px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 40px 80px rgba(0, 25, 79, 0.24);
+}
+.tk-phone--back {
+  z-index: 1;
+  width: 196px;
+  border-width: 7px;
+  border-radius: 34px;
+  box-shadow: 0 24px 50px rgba(0, 25, 79, 0.14);
+}
+/* soften the screens behind */
+.tk-phone--back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(246, 244, 241, 0.35);
+}
+.tk-phone--left {
+  transform: translate(calc(-50% - 168px), -50%) rotate(-9deg);
+}
+.tk-phone--right {
+  transform: translate(calc(-50% + 168px), -50%) rotate(9deg);
+}
+
+/* ---------- Health timeline + share ---------- */
+.tk-share .why-media {
+  position: relative;
+}
+.tk-frame {
+  position: relative;
+  z-index: 1;
+  width: 260px;
+  border: 9px solid var(--lam-phone-frame);
+  border-radius: 42px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 60px rgba(0, 25, 79, 0.16);
+  box-sizing: content-box;
+}
+.tk-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tk-sent {
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  bottom: 18%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid rgba(232, 229, 225, 0.9);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(0, 25, 79, 0.14);
+  font-size: 14px;
+  color: var(--lam-navy);
+}
+.tk-sent__doc {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--lam-pink-soft);
+}
+.tk-sent__ok {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--lam-navy);
+  color: #fff;
+}
+.tk-share .why-copy {
+  gap: 20px;
+}
+
+/* ---------- Hover (mouse only) ---------- */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tk-tab:not(.on):hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .tk-tab:not(.on):hover .tk-tab__name {
+    opacity: 0.9;
+  }
+  .tk-tab:hover .tk-icon {
+    rotate: -8deg;
+  }
+  /* The fanned-out screens spread a little while the showcase is hovered */
+  .tk-show:hover .tk-phone--left {
+    transform: translate(calc(-50% - 188px), -50%) rotate(-12deg);
+  }
+  .tk-show:hover .tk-phone--right {
+    transform: translate(calc(-50% + 188px), -50%) rotate(12deg);
+  }
+  /* Floating chips drift with the pointer (vars from PointerEffects) */
+  .tk-float,
+  .tk-art__phone {
+    transition: transform 0.9s var(--ease-out);
+  }
+  .tk-art__phone {
+    transform: translate3d(calc(var(--hx) * 16px), calc(var(--hy) * 12px), 0);
+  }
+  .tk-float--1,
+  .tk-float--3 {
+    transform: translate3d(calc(var(--hx) * 34px), calc(var(--hy) * 26px), 0);
+  }
+  .tk-float--2 {
+    transform: translate3d(calc(var(--hx) * -34px), calc(var(--hy) * -26px), 0);
+  }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .tk-art__phone {
+    animation: lamRise 0.8s var(--ease-out) 0.25s both;
+  }
+  .tk-float {
+    animation:
+      lamRise 0.7s var(--ease-out) both,
+      lamFloat 6s ease-in-out infinite;
+  }
+  .tk-float--1 {
+    animation-delay: 0.6s, 1.3s;
+  }
+  .tk-float--2 {
+    animation-delay: 0.8s, 0s;
+  }
+  .tk-float--3 {
+    animation-delay: 1s, 2.4s;
+  }
+  .tk-sent {
+    animation: lamFloat 6s ease-in-out -2s infinite;
+  }
+
+  /* Showcase: the timer runs (then opens the next tab); screens rise as they swap */
+  .tk-tab__timer {
+    display: block;
+  }
+  .tk-tab__timer span {
+    animation: tkTimer 5s linear forwards;
+  }
+  .tk-show.is-paused .tk-tab__timer span {
+    animation-play-state: paused;
+  }
+  .tk-phone img {
+    translate: 0 16px;
+    transition:
+      opacity 0.5s ease-out,
+      translate 0.7s var(--ease-out);
+  }
+  .tk-phone img.on {
+    translate: none;
+  }
+  .tk-phone--back {
+    animation: lamFloat 7s ease-in-out infinite;
+  }
+  .tk-phone--right {
+    animation-delay: -3.5s;
+  }
+}
+@keyframes tkTimer {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .tk-show {
+    gap: 32px;
+  }
+  .tk-stage {
+    height: 580px;
+  }
+  .tk-phone--main {
+    width: 240px;
+  }
+  .tk-phone--back {
+    width: 172px;
+  }
+  .tk-phone--left {
+    transform: translate(calc(-50% - 140px), -50%) rotate(-9deg);
+  }
+  .tk-phone--right {
+    transform: translate(calc(-50% + 140px), -50%) rotate(9deg);
+  }
+}
+@media (max-width: 900px) {
+  /* Health timeline: text first, then the phone */
+  .tk-share .why-copy {
+    order: -1;
+  }
+  /* Phones and tablets: tabs as one row above the phone; the phone stage is sized
+     to the screen by TrackerShowcase (--tk-stage-h) and the phones scale with it. */
+  .tk-show {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .tk-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid rgba(232, 229, 225, 0.9);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .tk-tab {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 6px 10px;
+    border-radius: 13px;
+    text-align: center;
+  }
+  .tk-tab.on {
+    box-shadow: 0 8px 20px rgba(0, 25, 79, 0.1);
+  }
+  .tk-tab .tk-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .tk-tab__text {
+    padding-top: 0;
+  }
+  .tk-tab__name {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .tk-tab__caption {
+    display: none;
+  }
+  .tk-tab__timer {
+    left: 10px;
+    right: 10px;
+  }
+  /* Runs to the screen edges, so the tilted back phones slide off-screen naturally
+     (not cut in a straight line at the page margin) */
+  .tk-stage {
+    --tk-h: var(--tk-stage-h, 450px);
+    height: var(--tk-h);
+    margin-left: -16px;
+    margin-right: -16px;
+    overflow-x: clip;
+  }
+  /* Phone sizes follow the stage height (450px stage = 196px-wide main phone) */
+  .tk-phone--main {
+    width: auto;
+    height: calc(var(--tk-h) - 26px);
+    border-width: 8px;
+    border-radius: 36px;
+  }
+  .tk-phone--back {
+    width: auto;
+    height: calc(var(--tk-h) * 0.7);
+    border-width: 6px;
+    border-radius: 28px;
+  }
+  .tk-phone--left {
+    transform: translate(calc(-50% - var(--tk-h) * 0.24), -50%) rotate(-9deg);
+  }
+  .tk-phone--right {
+    transform: translate(calc(-50% + var(--tk-h) * 0.24), -50%) rotate(9deg);
+  }
+  /* The back-to-top button would sit on the phones while the showcase is pinned */
+  html[data-tk-pinned] .to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .tk-show__caption {
+    display: block;
+    min-height: 48px;
+    padding-bottom: 4px;
+    margin: 0 auto;
+    max-width: 420px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--lam-ink);
+  }
+  .tk-art {
+    height: 520px;
+  }
+  .tk-art__phone {
+    width: 230px;
+  }
+  .tk-float {
+    padding: 8px 12px 8px 8px;
+    gap: 10px;
+  }
+  .tk-float .tk-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .tk-float--1 {
+    top: 60px;
+  }
+  .tk-float--2 {
+    top: 230px;
+  }
+  .tk-float--3 {
+    left: 0;
+    top: 400px;
+  }
+  .tk-frame {
+    width: 230px;
+  }
+}
+@media (max-width: 640px) {
+  /* Small phones: icon-only tabs (names stay for screen readers), the active name under them */
+  .tk-tab {
+    padding: 8px 4px 11px;
+  }
+  .tk-tab__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tk-tab .tk-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .tk-show__title {
+    display: block;
+    font-family: var(--font-montserrat), sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--lam-navy);
+  }
+  .tk-float__text strong {
+    font-size: 13px;
+  }
+  .tk-float .tk-label {
+    font-size: 10px;
+    line-height: 14px;
+  }
+  .tk-sent {
+    right: 0;
+  }
+}

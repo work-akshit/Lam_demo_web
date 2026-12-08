@@ -22,6 +22,8 @@ const en = {
   links: {
     home: "Home",
     app: "The App",
+    lia: "LIA, triage chat",
+    trackers: "Trackers",
     checks: "Checks",
     throatCheck: "Throat Check",
     headCheck: "Head Check",
@@ -103,7 +105,7 @@ const en = {
       {
         title: "Tell LIA what's going on.",
         body: "Answer a few quick questions about symptoms, like texting a pediatric nurse.",
-        screenAlt: "LAM app: chatting with LIA about a child's symptoms",
+        screenAlt: "LAM app: LIA asking which symptoms you are noticing, with Cough and Vomiting selected",
         photoAlt: "Mother comforting her sick toddler on the sofa",
       },
       {
@@ -257,6 +259,85 @@ const en = {
           note: "",
         },
       ],
+    },
+  },
+
+  // LIA, triage chat (copy doc 3g, word for word; the chat in the phone is a demo conversation).
+  liaPage: {
+    meta: {
+      title: "LIA Triage Chat for Parents | LAM",
+      description:
+        "LIA asks the questions a triage nurse would ask, based on your child's age and history, and gives you a clear next step.",
+    },
+    hero: {
+      eyebrow: "LIA, triage chat",
+      title: { text: "Like texting a pediatric nurse, ", hl: "any time." },
+      lead: "LIA asks the questions a triage nurse would ask, based on your child's age and history, and gives you a clear next step.",
+      note: "LIA does not diagnose. In an emergency, call 911.",
+    },
+    chat: {
+      aria: "Example of a chat with LIA",
+      name: "LIA",
+      messages: [
+        { from: "lia", text: "Hi, I'm LIA. How's Olivia feeling today?" },
+        { from: "parent", text: "Not feeling too well…" },
+        { from: "lia", text: "Got it. Tell me what you've noticed." },
+        { from: "parent", text: "She has a fever and a sore throat." },
+        { from: "lia", text: "Thanks. A Throat Check could help guide your next step." },
+      ],
+      action: "Start Throat Check",
+      input: "Ask LIA something",
+    },
+    checks: {
+      title: "It works with every check to make the result more specific.",
+    },
+  },
+
+  // Trackers (copy doc 3h; the four tracker screens are real app captures).
+  trackersPage: {
+    meta: {
+      title: "Growth, Milestone and Medication Trackers | LAM",
+      description:
+        "Growth, Milestones, Tummy Time and Medication trackers. Every check is saved automatically, so you can show your doctor how things changed.",
+    },
+    hero: {
+      eyebrow: "Trackers",
+      title: { text: "Everything ", hl: "in one place." },
+      lead: "Growth, Milestones, Tummy Time and Medication trackers. Every check is saved automatically, so you can show your doctor how things changed.",
+    },
+    chips: {
+      milestones: "First steps",
+      tummy: "15 min today",
+      medication: "Next dose 8:00 PM",
+    },
+    trackers: {
+      title: "Growth, Milestones, Tummy Time, Medication.",
+      growth: {
+        name: "Growth",
+        caption: "Height, weight and head size charts, with a log of every measurement.",
+        screenAlt: "LAM app Growth tracker: a height chart from birth with percentile curves, and the height growth log",
+      },
+      milestones: {
+        name: "Milestones",
+        caption: "Milestones for each age, checked off as your child reaches them.",
+        screenAlt: "LAM app Milestones tracker: progress for each age, with cognitive skills checked off",
+      },
+      tummy: {
+        name: "Tummy Time",
+        caption: "A session timer and a daily chart of tummy time minutes.",
+        screenAlt: "LAM app Tummy Time tracker: a session timer and a daily chart of tummy time minutes",
+      },
+      medication: {
+        name: "Medication",
+        caption: "Each day's doses and times, checked off when given.",
+        screenAlt: "LAM app Med Tracker: the day's doses with their times, checked off when given, and a monthly calendar",
+      },
+    },
+    share: {
+      eyebrow: "Health timeline",
+      title: "Send a summary to your doctor in one tap.",
+      body: "Every sick episode is logged in your child's personalized health timeline, so it's simple to look back and spot trends.",
+      sent: "Summary sent",
     },
   },
 

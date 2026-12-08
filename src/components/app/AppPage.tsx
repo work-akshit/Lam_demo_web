@@ -47,6 +47,8 @@ const checks: { key: CheckKey; link: LinkKey; photo: StaticImageData; focus: str
 
 // One icon per "Also included" item, in dictionary order.
 const includedIcons: ComponentType<SVGProps<SVGSVGElement>>[] = [ChatIcon, ChartIcon, TimelineIcon];
+// Items with a page of their own (LIA, Trackers), in dictionary order.
+const includedLinks: (LinkKey | null)[] = ["lia", "trackers", null];
 
 /** Age range + one-line benefit per check (Throat/Head from the home page copy). */
 const checkCopy = (t: Dictionary, key: CheckKey) =>
@@ -164,6 +166,11 @@ export default function AppPage({ locale }: { locale: Locale }) {
                       <h3 className="h3">{item.title}</h3>
                       <p>{item.body}</p>
                       {item.note && <p className="small app-feature__note">{item.note}</p>}
+                      {includedLinks[i] && (
+                        <a className="tlink app-feature__link" href={hrefFor(includedLinks[i], locale)}>
+                          {t.checks.learnMore}
+                        </a>
+                      )}
                     </div>
                   </div>
                 );

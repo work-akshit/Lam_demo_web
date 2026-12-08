@@ -1,0 +1,489 @@
+/* "LIA, triage chat" page (/app/lia/). Builds on home.css (hero, cards, motion); only what's new here. */
+
+/* ---------- LIA avatar (wings + halo from the LAM logo) ---------- */
+.lia-avatar {
+  flex: none;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 25, 79, 0.12);
+  align-items: center;
+  justify-content: center;
+}
+.lia-avatar img {
+  width: 100%;
+  height: auto;
+}
+.lia-avatar--xs {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- Hero copy ---------- */
+.lia-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  color: var(--lam-navy);
+}
+.lia-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 8px 16px 8px 12px;
+  border: 1px solid var(--lam-pink-soft);
+  border-radius: 999px;
+  background: var(--lam-pink-wash);
+  color: var(--lam-navy);
+  font-weight: 500;
+}
+.lia-note svg {
+  flex: none;
+}
+
+/* ---------- Hero art: the chat phone, checks floating around it ---------- */
+.lia-art {
+  isolation: isolate;
+}
+.lia-phone {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 10px;
+  width: 300px;
+  height: 570px;
+  margin: 0 0 0 -150px;
+  display: flex;
+  flex-direction: column;
+  border: 10px solid var(--lam-phone-frame);
+  border-radius: 46px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #f5fbfd 55%, var(--lam-blue-soft) 100%);
+  box-shadow: 0 34px 70px rgba(0, 25, 79, 0.2);
+}
+/* Notch */
+.lia-phone::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  translate: -50% 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--lam-phone-frame);
+}
+.lia-phone__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 34px 18px 12px;
+  border-bottom: 1px solid rgba(232, 229, 225, 0.8);
+  background: rgba(255, 255, 255, 0.9);
+}
+.lia-phone__head .lia-avatar {
+  width: 36px;
+  height: 36px;
+}
+.lia-phone__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lam-navy);
+}
+.lia-phone__thread {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Newest messages sit at the bottom (like a real chat); older ones slide under the header */
+  justify-content: flex-end;
+  padding: 16px 14px;
+  overflow: hidden;
+}
+.lia-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.lia-msg p {
+  max-width: 82%;
+  padding: 9px 13px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--lam-navy);
+}
+.lia-msg--lia p {
+  border: 1px solid rgba(232, 229, 225, 0.9);
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 25, 79, 0.06);
+}
+.lia-msg--parent {
+  justify-content: flex-end;
+}
+.lia-msg--parent p {
+  border-radius: 16px 16px 4px 16px;
+  background: #d9f1f8;
+}
+.lia-msg--action {
+  padding-left: 36px;
+}
+.lia-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: var(--lam-navy);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.lia-action img {
+  width: 26px;
+  height: 26px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #fff;
+}
+.lia-phone__input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 12px 14px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid rgba(232, 229, 225, 0.9);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 25, 79, 0.08);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--lam-muted);
+}
+.lia-phone__send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--lam-navy);
+  color: #fff;
+}
+
+/* The five checks, as 3D icons on white tiles */
+.lia-float {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(0, 25, 79, 0.12);
+}
+.lia-float img {
+  width: 100%;
+  height: auto;
+}
+.lia-float--1 {
+  left: 2%;
+  top: 70px;
+}
+.lia-float--2 {
+  right: 4%;
+  top: 34px;
+}
+.lia-float--3 {
+  left: 0;
+  top: 330px;
+}
+.lia-float--4 {
+  right: 0;
+  top: 250px;
+}
+.lia-float--5 {
+  right: 9%;
+  top: 470px;
+}
+
+/* ---------- Works with every check ---------- */
+.lia-checks-bg {
+  background: var(--lam-sand);
+}
+.lia-checks .eyebrow.rv {
+  margin-bottom: 12px;
+}
+.lia-checks .h2 {
+  max-width: 760px;
+}
+.lia-checks__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lia-checks__list > li {
+  display: flex;
+  flex: 0 1 calc((100% - 48px) / 3);
+  min-width: 0;
+}
+.lia-check {
+  position: relative;
+  width: 100%;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid rgba(232, 229, 225, 0.9);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 25, 79, 0.06);
+  transition:
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.3s ease-out;
+}
+.lia-check__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lia-check__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: var(--lam-pink-soft);
+}
+.lia-check--blue .lia-check__icon {
+  background: var(--lam-blue-soft);
+}
+.lia-check__icon img {
+  width: 100%;
+  height: auto;
+}
+.lia-check .h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+.lia-check__quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.lia-check__quote .lia-avatar {
+  width: 32px;
+  height: 32px;
+}
+.lia-check__quote p {
+  padding: 12px 14px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--lam-pink-wash);
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--lam-ink);
+}
+.lia-check--blue .lia-check__quote p {
+  background: var(--lam-blue-soft);
+}
+.lia-check .tlink {
+  margin-top: auto;
+  align-self: flex-start;
+  font-weight: 600;
+  text-decoration-color: transparent;
+  transition:
+    translate 0.35s var(--ease-out),
+    text-decoration-color 0.2s ease-out;
+}
+
+/* ---------- Hover (mouse only) ---------- */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lia-check:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0, 25, 79, 0.12);
+    border-color: rgba(132, 210, 229, 0.6);
+  }
+  .lia-check .lia-check__icon {
+    transition: rotate 0.45s var(--ease-out), scale 0.45s var(--ease-out);
+  }
+  .lia-check:hover .lia-check__icon {
+    rotate: -6deg;
+    scale: 1.08;
+  }
+  .lia-check:hover .tlink {
+    translate: 4px 0;
+    text-decoration-color: var(--lam-navy);
+  }
+  /* Floating checks drift with the pointer (vars from PointerEffects) */
+  .lia-float {
+    transition: transform 0.9s var(--ease-out);
+  }
+  .lia-float--1,
+  .lia-float--3 {
+    transform: translate3d(calc(var(--hx) * 30px), calc(var(--hy) * 24px), 0);
+  }
+  .lia-float--2,
+  .lia-float--4,
+  .lia-float--5 {
+    transform: translate3d(calc(var(--hx) * -30px), calc(var(--hy) * -24px), 0);
+  }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .lia-phone {
+    animation: lamRise 0.8s var(--ease-out) 0.25s both;
+  }
+  /* The chat plays out one message at a time */
+  .lia-msg {
+    animation: liaMsgIn 0.5s var(--ease-out) both;
+    animation-delay: calc(0.9s + var(--i) * 0.85s);
+  }
+  .lia-msg {
+    transform-origin: 0 100%;
+  }
+  .lia-msg--parent {
+    transform-origin: 100% 100%;
+  }
+  /* Then the suggested check gently pulses */
+  .lia-action {
+    animation: liaPing 2.4s ease-out 6.2s infinite;
+  }
+  .lia-float {
+    animation:
+      lamFade 0.8s var(--ease-out) both,
+      lamFloat 6s ease-in-out infinite;
+  }
+  .lia-float--1 {
+    animation-delay: 0.3s, 0s;
+  }
+  .lia-float--2 {
+    animation-delay: 0.45s, -1.2s;
+  }
+  .lia-float--3 {
+    animation-delay: 0.6s, -2.4s;
+  }
+  .lia-float--4 {
+    animation-delay: 0.75s, -3.6s;
+  }
+  .lia-float--5 {
+    animation-delay: 0.9s, -4.8s;
+  }
+  /* Check cards fade up one after another */
+  .lia-checks__list > .rv:nth-child(2) {
+    --rv-delay: 80ms;
+  }
+  .lia-checks__list > .rv:nth-child(3) {
+    --rv-delay: 160ms;
+  }
+  .lia-checks__list > .rv:nth-child(4) {
+    --rv-delay: 240ms;
+  }
+  .lia-checks__list > .rv:nth-child(5) {
+    --rv-delay: 320ms;
+  }
+}
+@keyframes liaMsgIn {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+@keyframes liaPing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(132, 210, 229, 0.7);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(132, 210, 229, 0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .lia-float {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+  }
+  .lia-float--1 {
+    left: 0;
+  }
+  .lia-float--2 {
+    right: 0;
+  }
+  .lia-float--5 {
+    right: 2%;
+  }
+}
+@media (max-width: 900px) {
+  .lia-art {
+    height: 520px;
+  }
+  .lia-phone {
+    top: 0;
+    scale: 0.88;
+    transform-origin: top center;
+  }
+  .lia-float--3 {
+    top: 300px;
+  }
+  .lia-float--5 {
+    top: 420px;
+  }
+  .lia-checks__list > li {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+@media (max-width: 640px) {
+  .lia-checks__list {
+    gap: 16px;
+  }
+  .lia-checks__list > li {
+    flex-basis: 100%;
+  }
+  .lia-check {
+    padding: 20px;
+  }
+  .lia-note {
+    border-radius: 16px;
+  }
+  .lia-float {
+    width: 48px;
+    height: 48px;
+    padding: 6px;
+    border-radius: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .lia-art {
+    height: 480px;
+  }
+  .lia-phone {
+    scale: 0.8;
+  }
+}

@@ -201,6 +201,11 @@
 .app-feature__note {
   margin-top: 4px;
 }
+.app-feature__link {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-weight: 600;
+}
 @media (min-width: 901px) {
   .app-included {
     align-items: center;
