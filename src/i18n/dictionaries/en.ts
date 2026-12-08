@@ -341,6 +341,23 @@ const en = {
     },
   },
 
+  // Privacy Notice + Terms of Use: the page around the legal text (the text itself is in src/data/legal, word for word).
+  legalPages: {
+    eyebrow: "Legal",
+    toc: "On this page",
+    englishOnly: "",
+    seeAlso: "See also",
+    privacy: {
+      title: "Privacy Notice | Little Angel Medical",
+      description:
+        "How Little Angel Medical collects, uses, shares and protects personal information when you use the LAM app and website.",
+    },
+    terms: {
+      title: "Terms of Use | Little Angel Medical",
+      description: "The terms that apply when you download, access or use the LAM app by Little Angel Medical.",
+    },
+  },
+
   // Check pages (copy doc 3b–3f: Dr. Lee's text, word for word; SEO from the design spec).
   // Shared labels first, then one entry per check, all with the same shape.
   checkPage: {

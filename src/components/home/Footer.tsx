@@ -55,7 +55,7 @@ export default function Footer({ locale, t, path = "/" }: { locale: Locale; t: D
                 const Icon = socialIcons[s.id];
                 return (
                   <li key={s.id}>
-                    <a href={s.href} aria-label={s.label} title={s.label}>
+                    <a href={s.href} aria-label={s.label} title={s.label} target="_blank" rel="noopener noreferrer">
                       <Icon width={20} height={20} />
                     </a>
                   </li>

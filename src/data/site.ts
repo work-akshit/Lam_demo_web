@@ -4,14 +4,14 @@
 
 import { localePath, type Locale } from "@/i18n/config";
 
-export const APP_STORE_URL = "#"; // TODO: real App Store listing URL
+export const APP_STORE_URL = "https://apps.apple.com/us/app/lam-child-health-monitoring/id1599803301";
 
 export const links = {
   home: "/",
   app: "/app/",
   lia: "/app/lia/",
   trackers: "/app/trackers/",
-  checks: "#",
+  checks: "/app/#checks", // the five checks on The App page (the menu item itself is a dropdown)
   throatCheck: "/checks/throat/",
   headCheck: "/checks/head/",
   coughCheck: "/checks/cough/",
@@ -20,7 +20,7 @@ export const links = {
   about: "/about/mission/",
   aboutMission: "/about/mission/",
   aboutTeam: "/about/team/",
-  blog: "#",
+  blog: "https://littleangelmedical.com/our-blog/", // unchanged live blog (copy doc 8a)
   faq: "/faq/",
   ambassadors: "https://ambassadors.littleangelmedical.com/",
   contact: "/contact/",
@@ -32,8 +32,8 @@ export const links = {
   partnersHow: "/partners/how-it-works/",
   bookPilot: "/partners/book-a-pilot/",
   investors: "/investors/",
-  privacy: "#",
-  terms: "#",
+  privacy: "/privacy/",
+  terms: "/terms/",
 } as const;
 
 export type LinkKey = keyof typeof links;
@@ -85,10 +85,10 @@ export const supportHref = ""; // TODO: "mailto:<support email>" (copy doc 7b: "
 export const formEndpoints = { contact: "", investors: "", pilot: "" } as const;
 export const privacyApproachHref = "#";
 
-// TODO: real profile URLs. The icon for each network is picked in Footer.tsx by `id`.
+// The icon for each network is picked in Footer.tsx by `id`.
 export const socialLinks = [
-  { id: "x", label: "X", href: "#" },
-  { id: "facebook", label: "Facebook", href: "#" },
-  { id: "instagram", label: "Instagram", href: "#" },
-  { id: "linkedin", label: "LinkedIn", href: "#" },
+  { id: "x", label: "X", href: "https://x.com/littleangelmed" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/LittleAngelMedical/" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/littleangelmedical/" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/little-angel-medical" },
 ] as const;

@@ -340,6 +340,23 @@ const fr: Dictionary = {
     },
   },
 
+  // Avis de confidentialité + conditions d'utilisation : la page autour du texte juridique (le texte est dans src/data/legal, mot pour mot, en anglais).
+  legalPages: {
+    eyebrow: "Juridique",
+    toc: "Sur cette page",
+    englishOnly: "Ce document est offert en anglais seulement pour le moment.",
+    seeAlso: "Voir aussi",
+    privacy: {
+      title: "Avis de confidentialité | Little Angel Medical",
+      description:
+        "Comment Little Angel Medical recueille, utilise, communique et protège les renseignements personnels lorsque vous utilisez l'application et le site LAM.",
+    },
+    terms: {
+      title: "Conditions d'utilisation | Little Angel Medical",
+      description: "Les conditions qui s'appliquent lorsque vous téléchargez, consultez ou utilisez l'application LAM de Little Angel Medical.",
+    },
+  },
+
   // Pages des vérifications : ébauche de traduction (texte anglais du D' Lee), à faire réviser.
   checkPage: {
     howLink: "Voir comment ça fonctionne",
