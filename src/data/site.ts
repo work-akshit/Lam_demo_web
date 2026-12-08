@@ -20,10 +20,16 @@ export const links = {
   aboutTeam: "/about/team/",
   blog: "#",
   faq: "/faq/",
-  ambassadors: "#",
-  contact: "#",
-  partners: "#",
-  investors: "#",
+  ambassadors: "https://ambassadors.littleangelmedical.com/",
+  contact: "/contact/",
+  partners: "/partners/",
+  partnersSolutions: "/partners/#solutions",
+  partnersNurse: "/partners/nurse-lines/",
+  partnersVirtual: "/partners/virtual-care/",
+  partnersApi: "/partners/triage-api/",
+  partnersHow: "/partners/how-it-works/",
+  bookPilot: "/partners/book-a-pilot/",
+  investors: "/investors/",
   privacy: "#",
   terms: "#",
 } as const;
@@ -49,6 +55,13 @@ export const mainNav: { key: LinkKey; children?: LinkKey[] }[] = [
   { key: "contact" },
 ];
 
+/** For Partners tab: its own sub-nav (spec: Solutions · How it works · Book a pilot, plus "Back to parents"). */
+export const partnerNav: { key: LinkKey; children?: LinkKey[] }[] = [
+  { key: "partnersSolutions", children: ["partnersNurse", "partnersVirtual", "partnersApi"] },
+  { key: "partnersHow" },
+  { key: "bookPilot" },
+];
+
 /** Footer columns; the Company column also ends with a link to the other language. */
 export const footerColumns: { title: "explore" | "company"; links: LinkKey[] }[] = [
   { title: "explore", links: ["app", "checks", "ambassadors", "blog", "faq"] },
@@ -57,6 +70,17 @@ export const footerColumns: { title: "explore" | "company"; links: LinkKey[] }[]
 
 export const transcriptHref = "#";
 export const careersHref = "#"; // TODO: careers email (copy doc 5c: "Join our team [careers email]")
+
+// Contact + Investors (copy doc 7a/7b).
+export const infoEmail = "info@littleangelmedical.com"; // investors and media
+export const pilotEmail = infoEmail; // TODO: the BD lead address (copy doc 6f: "Routes to: [BD lead email]")
+export const supportHref = ""; // TODO: "mailto:<support email>" (copy doc 7b: "[support email]"); empty = send parents to the contact form
+/**
+ * Where each form posts (a form service URL that accepts JSON, e.g. Formspree, Basin, Netlify).
+ * TODO: the spec routes these to separate inboxes [emails to confirm]. While empty, the form opens
+ * the visitor's email app with the message filled in, addressed to `infoEmail`.
+ */
+export const formEndpoints = { contact: "", investors: "", pilot: "" } as const;
 export const privacyApproachHref = "#";
 
 // TODO: real profile URLs. The icon for each network is picked in Footer.tsx by `id`.

@@ -1512,24 +1512,7 @@
 }
 
 /* A monitor-style trace that scrolls endlessly (VitalTrace) */
-.vital-trace {
-  display: block;
-  overflow: hidden;
-  /* fade in and out at the edges, like a monitor */
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-}
-.vital-trace path {
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.vital-trace--heart path {
-  stroke: #e8667a;
-}
-.vital-trace--breath path {
-  stroke: #3fa9c7;
-}
+/* .vital-trace: shared, in home.css */
 
 /* ---------- Vitals tracking card: heart and breathing trends ---------- */
 .vitals-track {
@@ -1589,12 +1572,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .vital-trace--heart .vital-trace__move {
-    animation: lamTrace 1.6s linear infinite;
-  }
-  .vital-trace--breath .vital-trace__move {
-    animation: lamTrace 4.2s linear infinite;
-  }
   /* the two measures slide in one after the other */
   .reveal-ready .check-measures.rv .check-measures__item {
     opacity: 0;
@@ -1620,10 +1597,5 @@
   .reveal-ready .track-art.is-visible .vitals-track__dot {
     animation: lamPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
     animation-delay: calc(0.5s + var(--i) * 170ms);
-  }
-}
-@keyframes lamTrace {
-  to {
-    translate: -60px 0;
   }
 }

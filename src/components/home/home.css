@@ -115,6 +115,51 @@ a.card:hover img {
   opacity: 0.92;
 }
 
+/* Primary button (spec: navy fill, white Inter 500 15px, 52px tall, 0 28px, pill on parent pages) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lam-navy);
+  color: #fff;
+  font: 500 15px/20px var(--font-inter), system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease-out,
+    scale 0.15s ease-out;
+}
+.btn:hover {
+  background: var(--lam-navy-dark);
+  color: #fff;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--lam-navy);
+  outline-offset: 3px;
+}
+/* Compact button for the header (Partners: "Book a pilot" in place of the App Store badge) */
+.btn--sm {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+@media (hover: none) {
+  .btn:active {
+    scale: 0.97;
+  }
+}
+
 .badge {
   display: inline-flex;
   -webkit-tap-highlight-color: transparent;
@@ -191,6 +236,28 @@ a.card:hover img {
   height: 32px;
   width: auto;
   display: block;
+}
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+/* Partners tab: "For Partners" in Inter 14px after a thin divider (spec, Logo) */
+.site-header__tab {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding-left: 14px;
+  border-left: 1px solid var(--lam-line);
+  color: var(--lam-navy);
+  font: 500 14px/20px var(--font-inter), system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header__tab:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .site-header__actions {
   display: flex;
@@ -965,6 +1032,39 @@ a.card:hover img {
 .why-copy .h3 {
   font-size: 20px;
   line-height: 26px;
+}
+
+/* ---------- Live heart / breathing trace (VitalTrace: Vitals Check, partner mockups) ---------- */
+.vital-trace {
+  display: block;
+  overflow: hidden;
+  /* fade in and out at the edges, like a monitor */
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.vital-trace path {
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.vital-trace--heart path {
+  stroke: #e8667a;
+}
+.vital-trace--breath path {
+  stroke: #3fa9c7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vital-trace--heart .vital-trace__move {
+    animation: lamTrace 1.6s linear infinite;
+  }
+  .vital-trace--breath .vital-trace__move {
+    animation: lamTrace 4.2s linear infinite;
+  }
+}
+@keyframes lamTrace {
+  to {
+    translate: -60px 0;
+  }
 }
 
 /* ---------- Emergency box (check pages, FAQ): spec "Emergency box" ---------- */

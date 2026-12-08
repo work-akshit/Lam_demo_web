@@ -175,3 +175,67 @@ export const MapPinIcon = (p: SVGProps<SVGSVGElement>) => (
     <circle cx="12" cy="10" r="2.5" />
   </Stroke>
 );
+
+// Contact + Investors: email, and triage engines (an API).
+export const MailIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <rect x="3" y="5.5" width="18" height="13" rx="2" />
+    <path d="M3.5 7l8.5 6 8.5-6" />
+  </Stroke>
+);
+
+export const CodeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14" />
+  </Stroke>
+);
+
+// For Partners: hosted exam link, the summary document, cough capture, AI analysis, ticks.
+export const LinkIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" />
+    <path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" />
+  </Stroke>
+);
+
+export const FileTextIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M6 3h8l4 4v14H6z" />
+    <path d="M14 3v4h4M9 12h6M9 16h4" />
+  </Stroke>
+);
+
+export const MicIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" />
+  </Stroke>
+);
+
+export const SparkleIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9z" />
+    <path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
+  </Stroke>
+);
+
+export const CheckIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Stroke>
+);
+
+// Partner benefits: time saved per call, care that stays at home.
+export const ClockIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5V12l3 2" />
+  </Stroke>
+);
+
+export const HomeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M4 10.5L12 4l8 6.5V20H4z" />
+    <path d="M10 20v-5.5h4V20" />
+  </Stroke>
+);

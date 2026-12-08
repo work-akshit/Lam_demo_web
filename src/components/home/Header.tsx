@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import AppStoreBadge from "@/components/AppStoreBadge";
 import LangSwitch from "@/components/LangSwitch";
 import { ChevronDownIcon } from "@/components/icons";
-import { hrefFor, mainNav, type LinkKey } from "@/data/site";
+import { hrefFor, mainNav, partnerNav, type LinkKey } from "@/data/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import logo from "@/assets/lam-logo.png";
@@ -15,8 +15,8 @@ type NavLink = { label: string; href: string; key?: LinkKey };
 type NavItem = NavLink & { key: LinkKey; children?: NavLink[] };
 
 /** Main nav with translated labels and language-aware hrefs. */
-const buildNav = (locale: Locale, t: Dictionary): NavItem[] =>
-  mainNav.map(({ key, children }) => ({
+const buildNav = (locale: Locale, t: Dictionary, items = mainNav): NavItem[] =>
+  items.map(({ key, children }) => ({
     key,
     label: t.links[key],
     href: hrefFor(key, locale),
@@ -83,12 +83,15 @@ type MobileMenuProps = {
   open: boolean;
   onClose: () => void;
   nav: NavItem[];
-  partners: NavLink;
+  /** Last link: "For Partners →" (parents) or "← Back to parents" (partners) */
+  endLink: NavLink;
+  /** Pinned at the bottom: App Store badge (parents) or Book a pilot (partners) */
+  cta: ReactNode;
   current: LinkKey;
   t: Dictionary;
 };
 
-function MobileMenu({ open, onClose, nav, partners, current, t }: MobileMenuProps) {
+function MobileMenu({ open, onClose, nav, endLink, cta, current, t }: MobileMenuProps) {
   // which sub-list is expanded (one at a time)
   const [openSub, setOpenSub] = useState<LinkKey | null>(null);
   let i = 0;
@@ -140,12 +143,12 @@ function MobileMenu({ open, onClose, nav, partners, current, t }: MobileMenuProp
           ),
         )}
         <div className="mobile-menu__item" style={stagger()}>
-          <a className="mobile-menu__link" href={partners.href} onClick={onClose}>
-            {partners.label} →
+          <a className="mobile-menu__link" href={endLink.href} onClick={onClose}>
+            {endLink.label}
           </a>
         </div>
         <div className="mobile-menu__item mobile-menu__cta" style={stagger()}>
-          <AppStoreBadge t={t.common} />
+          {cta}
         </div>
       </nav>
     </div>
@@ -159,12 +162,18 @@ type HeaderProps = {
   current?: LinkKey;
   /** This page's path without the language prefix, so EN | FR stays on the same page. */
   path?: string;
+  /** "partners": the For Partners tab (own sub-nav, Book a pilot instead of the App Store badge). */
+  theme?: "partners";
 };
 
-export default function Header({ locale, t, current = "home", path = "/" }: HeaderProps) {
+export default function Header({ locale, t, current = "home", path = "/", theme }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const nav = buildNav(locale, t);
-  const partners = { label: t.links.partners, href: hrefFor("partners", locale) };
+  const isPartners = theme === "partners";
+  const nav = buildNav(locale, t, isPartners ? partnerNav : mainNav);
+  const endLink = isPartners
+    ? { label: `← ${t.header.backToParents}`, href: localePath(locale) }
+    : { label: `${t.links.partners} →`, href: hrefFor("partners", locale) };
+  const pilotHref = hrefFor("bookPilot", locale);
 
   // While the menu is open: lock page scroll, close on Escape or when resized to desktop.
   useEffect(() => {
@@ -189,11 +198,19 @@ export default function Header({ locale, t, current = "home", path = "/" }: Head
   return (
     <header className="site-header">
       <div className="wrap site-header__bar">
-        <Link href={localePath(locale)} aria-label={t.common.homeAria} className="site-header__logo">
-          <Image src={logo} alt={t.common.logoAlt} preload />
-        </Link>
+        <div className="site-header__brand">
+          <Link href={localePath(locale)} aria-label={t.common.homeAria} className="site-header__logo">
+            <Image src={logo} alt={t.common.logoAlt} preload />
+          </Link>
+          {/* Spec: on the Partners tab, "For Partners" in Inter 14px after a thin divider */}
+          {isPartners && (
+            <a className="site-header__tab" href={hrefFor("partners", locale)} aria-current={current === "partners" ? "page" : undefined}>
+              {t.links.partners}
+            </a>
+          )}
+        </div>
 
-        <nav className="nav" aria-label={t.header.mainNavAria}>
+        <nav className="nav" aria-label={isPartners ? t.header.partnersNavAria : t.header.mainNavAria}>
           {nav.map((item) =>
             item.children ? (
               <DropMenu
@@ -209,14 +226,20 @@ export default function Header({ locale, t, current = "home", path = "/" }: Head
               </a>
             ),
           )}
-          <a className="nav__partners" href={partners.href}>
-            {partners.label} →
+          <a className="nav__partners" href={endLink.href}>
+            {endLink.label}
           </a>
         </nav>
 
         <div className="site-header__actions">
           <LangSwitch locale={locale} label={t.common.languageAria} path={path} />
-          <AppStoreBadge t={t.common} size="sm" className="hdr-badge" />
+          {isPartners ? (
+            <a className="btn btn--sm hdr-badge" href={pilotHref}>
+              {t.links.bookPilot}
+            </a>
+          ) : (
+            <AppStoreBadge t={t.common} size="sm" className="hdr-badge" />
+          )}
           <button
             className="burger"
             type="button"
@@ -238,7 +261,16 @@ export default function Header({ locale, t, current = "home", path = "/" }: Head
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         nav={nav}
-        partners={partners}
+        endLink={endLink}
+        cta={
+          isPartners ? (
+            <a className="btn" href={pilotHref}>
+              {t.links.bookPilot}
+            </a>
+          ) : (
+            <AppStoreBadge t={t.common} />
+          )
+        }
         current={current}
         t={t}
       />

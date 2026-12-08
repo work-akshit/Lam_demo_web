@@ -36,6 +36,12 @@ const en = {
     ambassadors: "Ambassadors",
     contact: "Contact",
     partners: "For Partners",
+    partnersSolutions: "Solutions",
+    partnersNurse: "Nurse triage lines",
+    partnersVirtual: "Virtual care platforms",
+    partnersApi: "Triage engines & API",
+    partnersHow: "How it works",
+    bookPilot: "Book a pilot",
     investors: "Investors",
     privacy: "Privacy Notice",
     terms: "Terms of Use",
@@ -46,6 +52,8 @@ const en = {
     mobileNavAria: "Mobile",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    partnersNavAria: "For Partners",
+    backToParents: "Back to parents",
   },
 
   hero: {
@@ -951,6 +959,265 @@ const en = {
     cta: {
       join: "Join our team",
       partner: "Partner with us",
+    },
+  },
+
+  // Shared form text (Contact, Investors). Our wording: the copy doc has none for these.
+  forms: {
+    required: "Please fill in this field.",
+    invalidEmail: "Please enter a valid email address.",
+    sending: "Sending…",
+    privacy: "We only use these details to reply to you. See our",
+    privacyLink: "Privacy Notice",
+    successTitle: "Thank you",
+    successBody: "Your message is on its way. We'll get back to you soon.",
+    mailtoTitle: "Almost there",
+    mailtoBody: "Your email app should now open with your message filled in. Press send there to reach us.",
+    errorBody: "Something went wrong. Please try again, or email us at",
+    again: "Send another message",
+  },
+
+  // Contact (copy doc 7b; SEO from the design spec).
+  contactPage: {
+    meta: {
+      title: "Contact Little Angel Medical",
+      description: "Questions about the app, partnerships, investing or media.",
+    },
+    hero: {
+      eyebrow: "Contact",
+      title: { text: "How can we ", hl: "help?" },
+      // the spec's Contact description, used as the lead (the copy doc has none)
+      lead: "Questions about the app, partnerships, investing or media.",
+    },
+    routesLabel: "Who to contact",
+    routes: [
+      { who: "Parents", what: "Questions about the app or your subscription", action: "Contact support" },
+      { who: "Partners", what: "Pilots and integration", action: "Book a pilot" },
+      { who: "Investors and media", what: "", action: "info@littleangelmedical.com" },
+    ],
+    form: {
+      title: "Send us a message", // our wording
+      subject: "Message from the LAM website",
+      fields: {
+        name: "Name",
+        email: "Email",
+        topic: "Topic",
+        topicPlaceholder: "Choose a topic",
+        message: "Message",
+      },
+      topics: ["App support", "Partnerships", "Investors", "Media", "Other"],
+      submit: "Send message", // our wording
+    },
+    officesTitle: "Offices",
+    offices: [
+      { city: "Montréal", address: "1155 Rue Metcalfe, Suite 1588, Montréal, QC H3B 2V6" },
+      { city: "Miami", address: "1395 Brickell Ave., Suite 800, Miami, FL 33131" },
+    ],
+    directions: "Get directions",
+    photoAlt: "Smiling mother carrying her young daughter on her back",
+  },
+
+  // Investors (copy doc 7a). Never show traction metrics, patents, round size, valuation or amounts.
+  investorsPage: {
+    meta: {
+      title: "Investors | Little Angel Medical",
+      description: "Request the Little Angel Medical investor deck.",
+    },
+    hero: {
+      eyebrow: "Investors",
+      title: { text: "Building the physical exam layer for ", hl: "pediatric remote care." },
+      cta: "Request our investor deck",
+      photoAlt: "Baby lying on the floor, smiling and reaching up toward the camera",
+    },
+    body: "Little Angel Medical turns a smartphone into a guided pediatric exam. Parents use the LAM app directly, and nurse lines, virtual care platforms and triage engines can add the same guided checks to their own services.",
+    hub: {
+      label: "The same guided checks: used by parents in the LAM app, and added by nurse lines, virtual care platforms and triage engines",
+      stops: ["Parents, in the LAM app", "Nurse lines", "Virtual care platforms", "Triage engines"],
+    },
+    form: {
+      title: "Request our investor deck",
+      subject: "Investor deck request",
+      fields: { name: "Name", email: "Email", firm: "Firm", message: "Message" },
+      submit: "Request our investor deck",
+    },
+    mediaNote: "Investors and media:",
+  },
+
+  // For Partners tab (copy doc 6a–6f). Own look: data-theme="partners".
+  // Never publish per-exam prices. Mockup text (`mock`) is demo data for the drawn product screens.
+  partnersPages: {
+    learnMore: "Learn more",
+    benefitsTitle: "Benefits",
+    closing: {
+      // 6f headline + copy, reused as the closing band on every partner page
+      title: "Start with a focused pilot.",
+      body: "Most pilots start with one check, one team and a clear goal set together, such as nurse time saved per call.",
+    },
+    mock: {
+      summaryTitle: "Clinician summary",
+      demo: "Sample · demo data",
+      child: "Demo child · 4 years",
+      heartRate: "Heart rate",
+      breathingRate: "Breathing rate",
+      bpm: "bpm",
+      perMin: "/min",
+      cough: "Cough recording",
+      throat: "Throat image",
+      symptoms: "Symptom summary",
+      symptomList: ["Fever since yesterday", "Sore throat", "Drinking less than usual"],
+      captured: "Captured by parent",
+      smsFrom: "Nurse line",
+      smsText: "Your nurse sent a short guided check for your child. It takes a few minutes.",
+      smsButton: "Start the check",
+      stepOf: "Step 2 of 3",
+      coughTitle: "Record a cough",
+      coughHint: "Hold the phone near your child",
+      record: "Recording",
+      nurseScreen: "Nurse screen",
+      onCall: "On call",
+      videoVisit: "Video visit",
+      live: "Live",
+      examPanel: "Exam",
+      throatCapture: "Throat capture",
+      sdkTitle: "Throat capture",
+      sdkHint: "Open wide and say “ahh”",
+      quality: "Image quality checked",
+      json: "Structured JSON",
+    },
+    home: {
+      meta: {
+        title: "Pediatric Exam Layer for Remote Care | LAM for Partners",
+        description:
+          "Add vital signs, cough recordings and throat images to nurse triage, virtual care and triage engines, with a symptom summary.",
+      },
+      hero: {
+        eyebrow: "For Partners",
+        title: { text: "The pediatric physical exam layer ", hl: "for remote care." },
+        sub: "Add a guided, phone-based exam to every pediatric call or visit. Parents capture vital signs, a cough recording and a throat image from a link; your clinicians get structured findings and a symptom summary before they decide.",
+        book: "Book a pilot",
+        how: "See how it works",
+      },
+      video: {
+        playAria: "Play the LAM partner video",
+        title: "See the exam layer in action",
+        sub: "From a nurse's text link to a clinician summary, in under two minutes.",
+        caption: "Captions available in English and French.",
+      },
+      problem: {
+        title: "The problem",
+        body: "Remote pediatric triage runs on what the parent says. Nobody can count the child's breathing, hear the cough or look in the throat, so calls run longer and more children are sent in “to be safe.”",
+      },
+      adds: {
+        title: "What LAM adds",
+        body: "Vital signs (heart rate and breathing rate), a cough recording and a clinically useful throat image, captured by the parent with guidance and delivered to the point of care with a summary of symptoms.",
+        items: ["Heart rate", "Breathing rate", "Cough recording", "Throat image", "Symptom summary"],
+      },
+      who: {
+        title: "Who we work with",
+      },
+    },
+    nurse: {
+      meta: {
+        title: "Nurse Triage Lines | LAM for Partners",
+        description:
+          "Send a text link while the parent waits: vital signs, a cough recording and a throat image arrive as a structured summary for your nurse.",
+      },
+      title: { text: "Give your nurses ", hl: "eyes and ears on the child." },
+      body: "While the parent waits, send a text link. The parent completes a symptom intake, then captures vital signs, a cough recording and a throat image with guided steps. Your nurse opens the call with a structured summary already on screen.",
+      benefits: [
+        "Less time on intake per call",
+        "Objective findings (heart rate, breathing rate, cough, throat), not just reported symptoms",
+        "No app download for the parent",
+        "Works with voice-only lines",
+      ],
+      note: {
+        title: "Info for nurses only",
+        body: "LAM gives no advice to parents in this setup. The nurse makes every decision.",
+      },
+      cta: "Book a nurse-line pilot",
+      flowLabel: "A text link on the parent's phone, the guided capture, then the summary on the nurse's screen",
+    },
+    virtual: {
+      meta: {
+        title: "Virtual Care Platforms | LAM for Partners",
+        description:
+          "Guide parents through vital signs, a cough recording and a throat capture before or during a video visit, with structured findings for your physician.",
+      },
+      title: { text: "Turn a video visit ", hl: "into an exam." },
+      body: "A video visit can't measure a child's breathing rate, capture a clear cough or show the tonsils properly. LAM guides the parent through vital signs, a cough recording and a throat capture before or during the visit, and returns structured findings your physician can use.",
+      benefits: [
+        "More information for decisions such as strep testing",
+        "Fewer “come in to be seen” referrals made only for lack of an exam",
+        "Embed in your app (SDK) or send a hosted link",
+      ],
+      cta: "Talk to us about integration",
+      visualLabel: "A video visit with an exam panel showing vital signs and a throat capture",
+    },
+    api: {
+      meta: {
+        title: "Triage Engines & API | LAM for Partners",
+        description:
+          "Add capture and AI analysis for vital signs, cough and throat to your triage engine through an API, with structured findings your logic can use.",
+      },
+      title: { text: "Add physical exam inputs ", hl: "to your triage engine." },
+      body: "Your engine already handles symptoms. LAM adds capture and AI analysis for vital signs, cough and throat through an API, returning structured findings your logic can use.",
+      includesTitle: "Includes",
+      includes: [
+        "Guided capture screens (SDK or web)",
+        "Capture quality checks",
+        "AI analysis",
+        "Structured JSON output",
+        "Developer documentation (on request)",
+      ],
+      cta: "Request API access",
+      visualLabel: "A guided capture screen from the SDK and a structured JSON response",
+    },
+    how: {
+      meta: {
+        title: "How It Works & Integration | LAM for Partners",
+        description:
+          "Trigger, capture, analyze, deliver: a hosted exam link, an iOS/Android SDK or a REST API. Pilot pricing on request.",
+      },
+      // the copy doc gives no headline for 6e: its section name
+      title: { text: "How it works ", hl: "& integration" },
+      stepsLabel: "Four steps",
+      steps: [
+        { title: "Trigger", body: "Your nurse, physician or system sends a link, or your app opens the LAM SDK." },
+        { title: "Capture", body: "The parent follows guided steps. LAM checks image quality and asks for a retake if needed." },
+        { title: "Analyze", body: "LAM's AI produces findings, combined with symptom intake." },
+        { title: "Deliver", body: "A short clinician summary, by secure web view, PDF or API." },
+      ],
+      formatsTitle: "Formats",
+      formats: [
+        { title: "Hosted exam link", body: "No integration needed" },
+        { title: "iOS/Android SDK", body: "" },
+        { title: "REST API", body: "" },
+      ],
+      sampleTitle: "Sample clinician summary",
+      pricing: "Pilot pricing on request.",
+    },
+    pilot: {
+      meta: {
+        title: "Book a Pilot | LAM for Partners",
+        description:
+          "Most pilots start with one check, one team and a clear goal set together, such as nurse time saved per call.",
+      },
+      title: { text: "Start with a ", hl: "focused pilot." },
+      body: "Most pilots start with one check, one team and a clear goal set together, such as nurse time saved per call.",
+      formTitle: "Book a pilot",
+      subject: "Pilot request",
+      fields: {
+        name: "Name",
+        email: "Work email",
+        organization: "Organization",
+        type: "Type",
+        typePlaceholder: "Choose a type",
+        country: "Country",
+        volume: "Monthly pediatric calls or visits",
+        message: "Message",
+      },
+      types: ["Nurse line", "Virtual care", "Triage engine", "Other"],
+      submit: "Request a pilot",
     },
   },
 

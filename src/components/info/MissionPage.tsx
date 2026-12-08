@@ -18,6 +18,7 @@ import { checkLinks, hrefFor } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import AboutTabs from "./AboutTabs";
+import ChecksHub from "./ChecksHub";
 import heroPhoto from "@/assets/about/mission-hero.webp";
 import storyPhoto from "@/assets/about/mission-story.webp";
 import liaChat from "@/assets/home/step-1-lia-chat.webp";
@@ -187,28 +188,10 @@ export default function MissionPage({ locale }: { locale: Locale }) {
           </h2>
           <p className="lead rv">{m.going.body}</p>
         </div>
-        {/* Hub: the same five checks branch out to each service at once (no order between them) */}
-        <div className="mission-hub rv" role="group" aria-label={m.going.pathLabel}>
-          <span className="mission-hub__checks" aria-hidden="true">
-            {checkLinks.map((key) => (
-              <CheckBadge key={key} check={key} inline />
-            ))}
-          </span>
-          <span className="mission-hub__trunk" aria-hidden="true" />
-          <ul className="mission-hub__stops" role="list">
-            {m.going.stops.map((label, i) => {
-              const StopIcon = hubIcons[i];
-              return (
-                <li key={label} className="mission-hub__stop" style={{ "--i": i } as CSSProperties}>
-                  <span className="mission-hub__icon" aria-hidden="true">
-                    <StopIcon />
-                  </span>
-                  <span className="mission-hub__label">{label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <ChecksHub
+          label={m.going.pathLabel}
+          stops={m.going.stops.map((label, i) => ({ label, Icon: hubIcons[i] }))}
+        />
         <p className="mission-going__link rv">
           <a className="tlink" href={hrefFor("partners", locale)}>
             {m.going.partnerLink} →

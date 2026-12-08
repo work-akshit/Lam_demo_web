@@ -39,6 +39,12 @@ const fr: Dictionary = {
     ambassadors: "Ambassadeurs",
     contact: "Nous joindre",
     partners: "Partenaires",
+    partnersSolutions: "Solutions",
+    partnersNurse: "Lignes de triage infirmier",
+    partnersVirtual: "Plateformes de soins virtuels",
+    partnersApi: "Moteurs de triage et API",
+    partnersHow: "Fonctionnement",
+    bookPilot: "Réserver un projet pilote",
     investors: "Investisseurs",
     privacy: "Avis de confidentialité",
     terms: "Conditions d'utilisation",
@@ -49,6 +55,8 @@ const fr: Dictionary = {
     mobileNavAria: "Mobile",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
+    partnersNavAria: "Partenaires",
+    backToParents: "Retour aux parents",
   },
 
   hero: {
@@ -933,6 +941,257 @@ const fr: Dictionary = {
     cta: {
       join: "Joignez-vous à notre équipe",
       partner: "Devenez partenaire",
+    },
+  },
+
+  forms: {
+    required: "Veuillez remplir ce champ.",
+    invalidEmail: "Veuillez entrer une adresse courriel valide.",
+    sending: "Envoi…",
+    privacy: "Nous utilisons ces renseignements uniquement pour vous répondre. Consultez notre",
+    privacyLink: "Avis de confidentialité",
+    successTitle: "Merci",
+    successBody: "Votre message est en route. Nous vous répondrons bientôt.",
+    mailtoTitle: "Presque terminé",
+    mailtoBody: "Votre application de courriel devrait s'ouvrir avec votre message déjà rempli. Appuyez sur Envoyer pour nous le transmettre.",
+    errorBody: "Une erreur s'est produite. Veuillez réessayer, ou écrivez-nous à",
+    again: "Envoyer un autre message",
+  },
+
+  contactPage: {
+    meta: {
+      title: "Nous joindre | Little Angel Medical",
+      description: "Questions sur l'application, les partenariats, les investissements ou les médias.",
+    },
+    hero: {
+      eyebrow: "Nous joindre",
+      title: { text: "Comment pouvons-nous ", hl: "vous aider?" },
+      lead: "Questions sur l'application, les partenariats, les investissements ou les médias.",
+    },
+    routesLabel: "Qui joindre",
+    routes: [
+      { who: "Parents", what: "Questions sur l'application ou votre abonnement", action: "Joindre le soutien" },
+      { who: "Partenaires", what: "Projets pilotes et intégration", action: "Réserver un projet pilote" },
+      { who: "Investisseurs et médias", what: "", action: "info@littleangelmedical.com" },
+    ],
+    form: {
+      title: "Écrivez-nous",
+      subject: "Message du site Web de LAM",
+      fields: {
+        name: "Nom",
+        email: "Courriel",
+        topic: "Sujet",
+        topicPlaceholder: "Choisissez un sujet",
+        message: "Message",
+      },
+      topics: ["Soutien de l'application", "Partenariats", "Investisseurs", "Médias", "Autre"],
+      submit: "Envoyer le message",
+    },
+    officesTitle: "Bureaux",
+    offices: [
+      { city: "Montréal", address: "1155, rue Metcalfe, bureau 1588, Montréal (Québec) H3B 2V6" },
+      { city: "Miami", address: "1395 Brickell Ave., Suite 800, Miami, FL 33131" },
+    ],
+    directions: "Itinéraire",
+    photoAlt: "Mère souriante portant sa jeune fille sur son dos",
+  },
+
+  investorsPage: {
+    meta: {
+      title: "Investisseurs | Little Angel Medical",
+      description: "Demandez la présentation aux investisseurs de Little Angel Medical.",
+    },
+    hero: {
+      eyebrow: "Investisseurs",
+      title: { text: "Bâtir la couche d'examen physique des ", hl: "soins pédiatriques à distance." },
+      cta: "Demander notre présentation aux investisseurs",
+      photoAlt: "Bébé couché au sol, souriant et tendant la main vers l'appareil photo",
+    },
+    body: "Little Angel Medical transforme un téléphone intelligent en examen pédiatrique guidé. Les parents utilisent directement l'application LAM, et les lignes infirmières, les plateformes de soins virtuels et les moteurs de triage peuvent ajouter les mêmes vérifications guidées à leurs propres services.",
+    hub: {
+      label: "Les mêmes vérifications guidées : utilisées par les parents dans l'application LAM, et ajoutées par les lignes infirmières, les plateformes de soins virtuels et les moteurs de triage",
+      stops: ["Parents, dans l'application LAM", "Lignes infirmières", "Plateformes de soins virtuels", "Moteurs de triage"],
+    },
+    form: {
+      title: "Demander notre présentation aux investisseurs",
+      subject: "Demande de présentation aux investisseurs",
+      fields: { name: "Nom", email: "Courriel", firm: "Société", message: "Message" },
+      submit: "Demander la présentation",
+    },
+    mediaNote: "Investisseurs et médias :",
+  },
+
+  partnersPages: {
+    learnMore: "En savoir plus",
+    benefitsTitle: "Avantages",
+    closing: {
+      title: "Commencez par un projet pilote ciblé.",
+      body: "La plupart des projets pilotes commencent avec une vérification, une équipe et un objectif clair fixé ensemble, comme le temps infirmier économisé par appel.",
+    },
+    mock: {
+      summaryTitle: "Sommaire clinique",
+      demo: "Exemple · données fictives",
+      child: "Enfant fictif · 4 ans",
+      heartRate: "Fréquence cardiaque",
+      breathingRate: "Fréquence respiratoire",
+      bpm: "bpm",
+      perMin: "/min",
+      cough: "Enregistrement de la toux",
+      throat: "Image de la gorge",
+      symptoms: "Sommaire des symptômes",
+      symptomList: ["Fièvre depuis hier", "Mal de gorge", "Boit moins que d'habitude"],
+      captured: "Capté par le parent",
+      smsFrom: "Ligne infirmière",
+      smsText: "Votre infirmière vous a envoyé une courte vérification guidée pour votre enfant. Elle prend quelques minutes.",
+      smsButton: "Commencer la vérification",
+      stepOf: "Étape 2 de 3",
+      coughTitle: "Enregistrer une toux",
+      coughHint: "Tenez le téléphone près de votre enfant",
+      record: "Enregistrement",
+      nurseScreen: "Écran de l'infirmière",
+      onCall: "En appel",
+      videoVisit: "Visite vidéo",
+      live: "En direct",
+      examPanel: "Examen",
+      throatCapture: "Capture de la gorge",
+      sdkTitle: "Capture de la gorge",
+      sdkHint: "Ouvre grand et dis « ahh »",
+      quality: "Qualité de l'image vérifiée",
+      json: "JSON structuré",
+    },
+    home: {
+      meta: {
+        title: "Couche d'examen pédiatrique à distance | LAM Partenaires",
+        description:
+          "Ajoutez signes vitaux, enregistrements de toux et images de la gorge au triage infirmier, aux soins virtuels et aux moteurs de triage, avec un sommaire des symptômes.",
+      },
+      hero: {
+        eyebrow: "Partenaires",
+        title: { text: "La couche d'examen physique pédiatrique ", hl: "pour les soins à distance." },
+        sub: "Ajoutez un examen guidé, fait au téléphone, à chaque appel ou visite pédiatrique. Les parents captent les signes vitaux, un enregistrement de la toux et une image de la gorge à partir d'un lien; vos cliniciens reçoivent des constats structurés et un sommaire des symptômes avant de décider.",
+        book: "Réserver un projet pilote",
+        how: "Voir le fonctionnement",
+      },
+      video: {
+        playAria: "Lire la vidéo LAM pour les partenaires",
+        title: "Voyez la couche d'examen en action",
+        sub: "Du lien texto de l'infirmière au sommaire clinique, en moins de deux minutes.",
+        caption: "Sous-titres offerts en anglais et en français.",
+      },
+      problem: {
+        title: "Le problème",
+        body: "Le triage pédiatrique à distance repose sur ce que dit le parent. Personne ne peut compter la respiration de l'enfant, entendre la toux ou regarder la gorge, alors les appels s'allongent et plus d'enfants sont dirigés vers une consultation « par précaution ».",
+      },
+      adds: {
+        title: "Ce que LAM ajoute",
+        body: "Les signes vitaux (fréquence cardiaque et respiratoire), un enregistrement de la toux et une image de la gorge utile cliniquement, captés par le parent avec des consignes et transmis au point de service avec un sommaire des symptômes.",
+        items: ["Fréquence cardiaque", "Fréquence respiratoire", "Enregistrement de la toux", "Image de la gorge", "Sommaire des symptômes"],
+      },
+      who: {
+        title: "Avec qui nous travaillons",
+      },
+    },
+    nurse: {
+      meta: {
+        title: "Lignes de triage infirmier | LAM Partenaires",
+        description:
+          "Envoyez un lien texto pendant que le parent attend : signes vitaux, toux et image de la gorge arrivent en sommaire structuré pour votre infirmière.",
+      },
+      title: { text: "Donnez à vos infirmières ", hl: "des yeux et des oreilles sur l'enfant." },
+      body: "Pendant que le parent attend, envoyez un lien par texto. Le parent remplit un questionnaire sur les symptômes, puis capte les signes vitaux, un enregistrement de la toux et une image de la gorge en suivant des étapes guidées. Votre infirmière commence l'appel avec un sommaire structuré déjà à l'écran.",
+      benefits: [
+        "Moins de temps de collecte d'information par appel",
+        "Des constats objectifs (fréquence cardiaque, fréquence respiratoire, toux, gorge), pas seulement des symptômes rapportés",
+        "Aucune application à télécharger pour le parent",
+        "Fonctionne avec les lignes vocales seulement",
+      ],
+      note: {
+        title: "Information pour les infirmières seulement",
+        body: "Dans ce mode, LAM ne donne aucun conseil aux parents. L'infirmière prend toutes les décisions.",
+      },
+      cta: "Réserver un projet pilote de ligne infirmière",
+      flowLabel: "Un lien texto sur le téléphone du parent, la capture guidée, puis le sommaire à l'écran de l'infirmière",
+    },
+    virtual: {
+      meta: {
+        title: "Plateformes de soins virtuels | LAM Partenaires",
+        description:
+          "Guidez les parents pour capter signes vitaux, toux et gorge avant ou pendant une visite vidéo, avec des constats structurés pour votre médecin.",
+      },
+      title: { text: "Faites d'une visite vidéo ", hl: "un examen." },
+      body: "Une visite vidéo ne permet pas de mesurer la fréquence respiratoire d'un enfant, de capter une toux claire ni de bien montrer les amygdales. LAM guide le parent pour capter les signes vitaux, un enregistrement de la toux et la gorge avant ou pendant la visite, et transmet des constats structurés utiles à votre médecin.",
+      benefits: [
+        "Plus d'information pour des décisions comme le test de streptocoque",
+        "Moins de demandes de « venir en personne » faites seulement faute d'examen",
+        "Intégrez-le à votre application (SDK) ou envoyez un lien hébergé",
+      ],
+      cta: "Parlons d'intégration",
+      visualLabel: "Une visite vidéo avec un panneau d'examen affichant les signes vitaux et une capture de la gorge",
+    },
+    api: {
+      meta: {
+        title: "Moteurs de triage et API | LAM Partenaires",
+        description:
+          "Ajoutez la capture et l'analyse par IA des signes vitaux, de la toux et de la gorge à votre moteur de triage par API, avec des constats structurés.",
+      },
+      title: { text: "Ajoutez des données d'examen physique ", hl: "à votre moteur de triage." },
+      body: "Votre moteur gère déjà les symptômes. LAM ajoute la capture et l'analyse par IA des signes vitaux, de la toux et de la gorge par API, et transmet des constats structurés que votre logique peut utiliser.",
+      includesTitle: "Comprend",
+      includes: [
+        "Écrans de capture guidée (SDK ou Web)",
+        "Contrôles de qualité de la capture",
+        "Analyse par IA",
+        "Sortie JSON structurée",
+        "Documentation pour développeurs (sur demande)",
+      ],
+      cta: "Demander l'accès à l'API",
+      visualLabel: "Un écran de capture guidée du SDK et une réponse JSON structurée",
+    },
+    how: {
+      meta: {
+        title: "Fonctionnement et intégration | LAM Partenaires",
+        description:
+          "Déclencher, capter, analyser, transmettre : un lien d'examen hébergé, un SDK iOS/Android ou une API REST. Prix des projets pilotes sur demande.",
+      },
+      title: { text: "Fonctionnement ", hl: "et intégration" },
+      stepsLabel: "Quatre étapes",
+      steps: [
+        { title: "Déclencher", body: "Votre infirmière, votre médecin ou votre système envoie un lien, ou votre application ouvre le SDK de LAM." },
+        { title: "Capter", body: "Le parent suit des étapes guidées. LAM vérifie la qualité de l'image et demande une reprise au besoin." },
+        { title: "Analyser", body: "L'IA de LAM produit des constats, combinés au questionnaire sur les symptômes." },
+        { title: "Transmettre", body: "Un court sommaire clinique, par vue Web sécurisée, PDF ou API." },
+      ],
+      formatsTitle: "Formats",
+      formats: [
+        { title: "Lien d'examen hébergé", body: "Aucune intégration requise" },
+        { title: "SDK iOS/Android", body: "" },
+        { title: "API REST", body: "" },
+      ],
+      sampleTitle: "Exemple de sommaire clinique",
+      pricing: "Prix des projets pilotes sur demande.",
+    },
+    pilot: {
+      meta: {
+        title: "Réserver un projet pilote | LAM Partenaires",
+        description:
+          "La plupart des projets pilotes commencent avec une vérification, une équipe et un objectif clair fixé ensemble.",
+      },
+      title: { text: "Commencez par un projet pilote ", hl: "ciblé." },
+      body: "La plupart des projets pilotes commencent avec une vérification, une équipe et un objectif clair fixé ensemble, comme le temps infirmier économisé par appel.",
+      formTitle: "Réserver un projet pilote",
+      subject: "Demande de projet pilote",
+      fields: {
+        name: "Nom",
+        email: "Courriel professionnel",
+        organization: "Organisation",
+        type: "Type",
+        typePlaceholder: "Choisissez un type",
+        country: "Pays",
+        volume: "Appels ou visites pédiatriques par mois",
+        message: "Message",
+      },
+      types: ["Ligne infirmière", "Soins virtuels", "Moteur de triage", "Autre"],
+      submit: "Demander un projet pilote",
     },
   },
 
