@@ -470,6 +470,110 @@ const en = {
       },
       closingPhotoAlt: "Mother and baby giggling together on the sofa",
     },
+    cough: {
+      meta: {
+        title: "Cough Check for Children | LAM",
+        description: "Record your child's cough and get guidance on whether it may need a doctor's attention.",
+      },
+      hero: {
+        ages: "Ages 0–9",
+        title: { text: "Baby AI ", hl: "Cough Checker" },
+        lead: "Use our AI Cough Check for infants and children to gain valuable insights, right from your phone. Assess the type of cough your baby or child has and make an informed decision on whether to visit your doctor.",
+        note: "For children 0–9. Available on iPhone.",
+        photoAlt: "Mother resting her hand on her sleeping toddler's forehead on the sofa",
+        screenAlt:
+          "LAM app: Cough Check recording, with a timer and the prompt “Try to get 3 good coughs in a single recording”",
+      },
+      created: {
+        title: "We created Cough Check for children of all ages, from infants to children age 9",
+        body: [
+          "Use the LAM Child Health App to access personalized answers about your child’s cough, to help guide what to do next.",
+          "We created Cough Check to provide parents with a quick and simple way to get real, child-specific health information when your child is sick with a cough.",
+        ],
+        // From the "Detect cough risks" paragraph below. Drawn as a week dial with days 3–5 lit.
+        stat: {
+          value: "3–5",
+          label: "days: when most pediatric respiratory infections peak",
+          ring: { from: 28.6, len: 42.8 },
+          ticks: 7,
+        },
+      },
+      how: {
+        title: "How Cough Check Works",
+        body: [
+          "Simply record a short audio clip of your child’s cough and our technology will analyze the cough and provide in-depth personalized assessment, in seconds.",
+          "When children are sick, they have a constellation of symptoms; qualifying each one helps put the pieces together to get child-specific guidance.",
+        ],
+        lia: "Cough Check, with the help of our pediatric chatbot LIA, helps you identify defining symptoms (such as wheezing, rattling, hacking or barking) and provides recommendations on what can be done.",
+      },
+      monitor: {
+        title: "Assess and monitor baby and child cough symptoms",
+        body: "Baby’s respiratory health can change quickly, especially during cold and flu seasons. Parents can use the Cough Check to analyze the sound and frequency of their child’s cough. This tool is perfect for a quick assessment before a doctor’s visit, after a nap, or whenever you notice a change in your little one’s breathing!",
+        steps: [
+          {
+            title: "Detect cough risks by analyzing cough patterns instantly",
+            body: "During periods of illness or seasonal transitions, we recommend using Cough Check as soon as symptoms appear. While you can record a cough at any time, we suggest checking morning and night patterns common in conditions like croup or asthma. Monitoring beyond the first few days of a cold is vital, as most pediatric respiratory infections peak between days 3 and 5.",
+          },
+          {
+            title: "Personalized feedback: get guidance based on your child’s specific needs",
+            body: "Depending on the acoustic analysis and the symptoms you’ve logged, the app may provide immediate at-home comfort measures, such as steam therapy or hydration tips, or prompt you to consult a healthcare professional.",
+          },
+          {
+            title: "Soothe the cough as recommended by qualified health professionals",
+            body: "Implement supportive care at home as directed, or use the Medication Tracker to follow the precise dosing schedules recommended by your pediatrician.",
+          },
+        ],
+      },
+      track: {
+        title: "Track your progress with simple monitoring",
+        body: "Advanced acoustic AI technology allows you to monitor your child’s respiratory health directly from your phone. Track cough patterns and symptom recovery over time with precision and ease.",
+        list: [],
+        action: null,
+        // Drawn chart beside the text: morning and night cough over a week (decorative).
+        chart: {
+          label:
+            "Illustration: a week of morning and night cough recordings that rise to a peak around days 3 to 5, then ease",
+          title: "Cough patterns over time",
+          morning: "Morning",
+          night: "Night",
+          peak: "Peak",
+          days: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"],
+        },
+      },
+      features: {
+        title: "LAM Cough Check App Features",
+        items: [
+          "Instant cough analysis",
+          "Personalized guidance",
+          "Recommended actions",
+          "Communicate results with a local health care professional",
+        ],
+      },
+      conditions: {
+        title: "Quick cough assessments for multiple common cough types",
+        intro:
+          "Parents have an intuition when their child’s cough sounds concerning and Cough Check is here to help them decide how serious their child’s cough might be.",
+        items: [
+          {
+            name: "Dry Cough",
+            body: "This is a hacking, non-productive sound that typically results from a tickle in the throat caused by upper respiratory infections (like the common cold) or environmental irritants.",
+          },
+          {
+            name: "Wet (Productive) Cough",
+            body: "This sounds heavy or phlegmy because the body is physically pushing mucus out of the lower airways, which is common with viral infections, bronchitis, or pneumonia.",
+          },
+          {
+            name: "Barking Cough",
+            body: "Often compared to the sound of a barking seal, this harsh, brassy noise is a hallmark of croup, caused by swelling around the vocal cords and windpipe.",
+          },
+          {
+            name: "Wheezing Cough",
+            body: "This is a high-pitched whistling sound that occurs primarily when breathing out, usually indicating that the small airways in the lungs are narrowed or inflamed (as seen in asthma or bronchiolitis).",
+          },
+        ],
+      },
+      closingPhotoAlt: "Grandmother and granddaughter making a heart shape with their hands",
+    },
   },
 
   footer: {

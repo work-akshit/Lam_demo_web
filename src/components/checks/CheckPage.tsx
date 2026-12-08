@@ -18,6 +18,8 @@ import {
 import { links, type LinkKey } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
+import { coughShapes } from "./CoughShapes";
+import CoughTrackCard from "./CoughTrackCard";
 import { headShapes } from "./HeadShapes";
 import HeadTrackCard from "./HeadTrackCard";
 import { throatShapes } from "./ThroatShapes";
@@ -28,6 +30,9 @@ import throatHero from "@/assets/checks/throat/hero.webp";
 import throatScreen from "@/assets/checks/throat/screen-capture.webp";
 import throatClosing from "@/assets/checks/throat/closing.webp";
 import throatIcon from "@/assets/icons/circle-throat.png";
+import coughHero from "@/assets/checks/cough/hero.webp";
+import coughScreen from "@/assets/checks/cough/screen-capture.webp";
+import coughClosing from "@/assets/checks/cough/closing.webp";
 import "./checks.css";
 
 export type CheckSlug = keyof Dictionary["checkPages"];
@@ -38,8 +43,13 @@ type CheckConfig = {
   /** object-position for the hero photo's 4:5 crop */
   heroFocus: string;
   screen: StaticImageData;
-  /** Where the scan line sweeps on `screen`: the capture template, in % of the image. */
-  scan: { top: string; height: string; side: string };
+  /**
+   * Motion over `screen`, in % of the image. Camera checks: a scan line sweeping the capture
+   * template. Audio checks: rings pulsing out from the record button.
+   */
+  capture:
+    | { kind: "scan"; top: string; height: string; side: string }
+    | { kind: "pulse"; x: string; y: string; size: string };
   closing: StaticImageData;
   /** one small illustration per condition card, in dictionary order */
   conditionArt?: ComponentType<SVGProps<SVGSVGElement>>[];
@@ -52,7 +62,7 @@ const config: Record<CheckSlug, CheckConfig> = {
     hero: headHero,
     heroFocus: "42% 50%",
     screen: headScreen,
-    scan: { top: "29%", height: "49%", side: "8%" },
+    capture: { kind: "scan", top: "29%", height: "49%", side: "8%" },
     closing: headClosing,
     conditionArt: headShapes,
   },
@@ -61,13 +71,31 @@ const config: Record<CheckSlug, CheckConfig> = {
     hero: throatHero,
     heroFocus: "38% 50%",
     screen: throatScreen,
-    scan: { top: "30%", height: "41%", side: "6%" },
+    capture: { kind: "scan", top: "30%", height: "41%", side: "6%" },
     closing: throatClosing,
     conditionArt: throatShapes,
+  },
+  cough: {
+    link: "coughCheck",
+    hero: coughHero,
+    heroFocus: "55% 50%",
+    screen: coughScreen,
+    capture: { kind: "pulse", x: "50%", y: "80.6%", size: "27%" },
+    closing: coughClosing,
+    conditionArt: coughShapes,
   },
 };
 
 const pathOf = (check: CheckSlug) => links[config[check].link];
+
+/**
+ * The stat ring's arc, in % of the circle: from 0 to the stat's number by default (50%, 90%),
+ * or a segment (`ring`), e.g. days 3–5 of a week.
+ */
+function ringVars(stat: { value: string; ring?: { from: number; len: number } }) {
+  const { from, len } = stat.ring ?? { from: 0, len: parseInt(stat.value, 10) };
+  return { "--from": from, "--len": len } as CSSProperties;
+}
 
 // Care path (Throat): the check, a doctor, treatment, then the Medication Tracker.
 const carePathIcons = [
@@ -91,8 +119,9 @@ export function checkMetadata(check: CheckSlug, locale: Locale): Metadata {
 }
 
 /**
- * A check's app screen with a soft scanning line sweeping over its capture template, as if
- * the check is analyzing. `className` positions the frame (hero phone slot or section phone).
+ * A check's app screen with motion over it: a soft scanning line sweeping its capture template,
+ * or rings pulsing from the record button. `className` positions the frame (hero phone slot or
+ * section phone).
  */
 function ScanPhone({
   src,
@@ -100,20 +129,23 @@ function ScanPhone({
   sizes,
   className,
   preload = false,
-  scan,
+  capture,
 }: {
   src: StaticImageData;
   alt: string;
   sizes: string;
   className: string;
   preload?: boolean;
-  scan: CheckConfig["scan"];
+  capture: CheckConfig["capture"];
 }) {
-  const scanVars = { "--scan-top": scan.top, "--scan-h": scan.height, "--scan-side": scan.side } as CSSProperties;
+  const vars =
+    capture.kind === "scan"
+      ? { "--scan-top": capture.top, "--scan-h": capture.height, "--scan-side": capture.side }
+      : { "--pulse-x": capture.x, "--pulse-y": capture.y, "--pulse-size": capture.size };
   return (
-    <div className={`scan-phone ${className}`} style={scanVars}>
+    <div className={`scan-phone ${className}`} style={vars as CSSProperties}>
       <Image className="scan-phone__img" src={src} alt={alt} sizes={sizes} preload={preload} />
-      <span className="scan-phone__scan" aria-hidden="true" />
+      <span className={capture.kind === "scan" ? "scan-phone__scan" : "scan-phone__pulse"} aria-hidden="true" />
     </div>
   );
 }
@@ -123,6 +155,8 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
   const shared = t.checkPage;
   const c = t.checkPages[check];
   const cfg = config[check];
+  // tick marks around the stat ring (e.g. the 7 days of a week)
+  const ticks = "ticks" in c.created.stat ? c.created.stat.ticks : 0;
 
   return (
     <SiteShell locale={locale} t={t} current={cfg.link} path={pathOf(check)}>
@@ -164,7 +198,7 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
               alt={c.hero.screenAlt}
               sizes="(max-width: 900px) 200px, 250px"
               preload
-              scan={cfg.scan}
+              capture={cfg.capture}
             />
           </div>
         </div>
@@ -199,8 +233,15 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
                 cy="60"
                 r="52"
                 pathLength={100}
-                style={{ "--to": 100 - parseInt(c.created.stat.value, 10) } as CSSProperties}
+                style={ringVars(c.created.stat)}
               />
+              {ticks > 0 && (
+                <g className="check-stat__ticks">
+                  {Array.from({ length: ticks }, (_, i) => (
+                    <line key={i} x1="105" y1="60" x2="119" y2="60" transform={`rotate(${(360 / ticks) * i} 60 60)`} />
+                  ))}
+                </g>
+              )}
             </svg>
             <p className="check-stat__value">
               <CountUpText text={c.created.stat.value} />
@@ -223,7 +264,7 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
               src={cfg.screen}
               alt={c.hero.screenAlt}
               sizes="(max-width: 900px) 240px, 300px"
-              scan={cfg.scan}
+              capture={cfg.capture}
             />
           </div>
           <div className="why-copy">
@@ -334,6 +375,13 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
                 </ul>
               )}
             </div>
+            {"chart" in c.track && (
+              <div className="why-media track-art rv" data-parallax>
+                <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
+                <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
+                <CoughTrackCard labels={c.track.chart} />
+              </div>
+            )}
             {"visual" in c.track && (
               <div className="why-media track-art rv" data-parallax>
                 <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />

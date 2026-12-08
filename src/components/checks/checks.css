@@ -89,11 +89,17 @@
 .check-stat__track {
   stroke: var(--lam-blue-soft);
 }
+/* arc from --from to --from + --len (% of the circle), starting at the top */
 .check-stat__arc {
   stroke: url(#statRing);
   stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: var(--to, 10);
+  stroke-dasharray: calc(var(--len, 90) * 1px) 100px;
+  stroke-dashoffset: calc(var(--from, 0) * -1px);
+}
+/* white gaps that split the ring into days */
+.check-stat__ticks line {
+  stroke: #fff;
+  stroke-width: 3;
 }
 .check-stat__ring .check-stat__value {
   position: absolute;
@@ -379,18 +385,18 @@
   flex-direction: column;
   gap: 22px;
 }
-.head-track__head {
+.track-card__head {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.head-track__head strong,
+.track-card__head strong,
 .head-track__tile strong {
   font-family: var(--font-montserrat), sans-serif;
   font-weight: 600;
   color: var(--lam-navy);
 }
-.head-track__head strong {
+.track-card__head strong {
   font-size: 16px;
   line-height: 22px;
 }
@@ -833,6 +839,25 @@
   width: 100%;
   height: auto;
 }
+/* Audio checks: rings pulsing out from the record button */
+.scan-phone__pulse {
+  position: absolute;
+  left: var(--pulse-x);
+  top: var(--pulse-y);
+  width: var(--pulse-size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.scan-phone__pulse::before,
+.scan-phone__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 159, 170, 0.95);
+  opacity: 0;
+}
 /* Clipped to the head template on the screen (oval, ~29%–78% of the height) */
 .scan-phone__scan {
   position: absolute;
@@ -929,14 +954,20 @@
   .scan-phone__scan::before {
     animation: lamHeadScan 3.2s ease-in-out 1.2s infinite;
   }
+  .scan-phone__pulse::before {
+    animation: lamRecordPulse 2.4s ease-out 1s infinite;
+  }
+  .scan-phone__pulse::after {
+    animation: lamRecordPulse 2.4s ease-out 2.2s infinite;
+  }
 
   /* 90% ring draws as the number counts up */
   .reveal-ready .check-stat.rv .check-stat__arc {
-    stroke-dashoffset: 100;
-    transition: stroke-dashoffset 1.9s var(--ease-out) 0.25s;
+    stroke-dasharray: 0px 100px;
+    transition: stroke-dasharray 1.9s var(--ease-out) 0.25s;
   }
   .reveal-ready .check-stat.rv.is-visible .check-stat__arc {
-    stroke-dashoffset: var(--to, 10);
+    stroke-dasharray: calc(var(--len, 90) * 1px) 100px;
   }
 
   /* LIA: avatar pops, then the bubble grows from its tail */
@@ -1259,5 +1290,134 @@
     animation:
       lamPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.4s + var(--t) * 140ms) backwards,
       lamDoseToday 2s ease-out 2.5s infinite;
+  }
+}
+@keyframes lamRecordPulse {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.1;
+  }
+}
+
+/* ---------- Cough tracking card ---------- */
+.cough-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cough-track__legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--lam-muted);
+}
+.cough-track__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cough-track__key::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.cough-track__key--morning::before,
+.cough-track__bar--morning {
+  background: var(--lam-blue);
+}
+.cough-track__key--night::before,
+.cough-track__bar--night {
+  background: var(--lam-navy);
+}
+.cough-track__chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 4px;
+  padding-top: 18px;
+}
+.cough-track__peak {
+  grid-row: 1;
+  position: relative;
+  margin: -18px -2px 22px;
+  border-radius: 12px;
+  background: var(--lam-pink-soft);
+}
+.cough-track__peak em {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 10px;
+  line-height: 14px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c2566a;
+}
+.cough-track__day {
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.cough-track__bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 120px;
+}
+.cough-track__bar {
+  width: min(12px, 40%);
+  height: calc(var(--h) * 1%);
+  border-radius: 6px 6px 3px 3px;
+  transform-origin: bottom;
+}
+.cough-track__label {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--lam-muted);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .cough-track__bars {
+    height: 100px;
+  }
+  .cough-track__label {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* bars grow day by day, then the peak band fades in behind them */
+  .reveal-ready .track-art .cough-track__bar {
+    scale: 1 0;
+    transition: scale 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+    transition-delay: calc(300ms + var(--i) * 110ms);
+  }
+  .reveal-ready .track-art .cough-track__bar--night {
+    transition-delay: calc(380ms + var(--i) * 110ms);
+  }
+  .reveal-ready .track-art.is-visible .cough-track__bar {
+    scale: 1 1;
+  }
+  .reveal-ready .track-art .cough-track__peak {
+    opacity: 0;
+    transition: opacity 0.6s ease-out 1.2s;
+  }
+  .reveal-ready .track-art.is-visible .cough-track__peak {
+    opacity: 1;
+  }
+  .reveal-ready .track-art.is-visible .cough-track__peak em {
+    animation: lamPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s backwards;
   }
 }

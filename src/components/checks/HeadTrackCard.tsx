@@ -56,7 +56,7 @@ export default function HeadTrackCard({ labels }: { labels: Labels }) {
   const last = FLATS.length - 1;
   return (
     <div className="track-card head-track" role="img" aria-label={labels.label}>
-      <div className="head-track__head">
+      <div className="track-card__head">
         <Image src={headIcon} alt="" width={40} height={40} />
         <strong>{labels.title}</strong>
       </div>

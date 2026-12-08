@@ -462,6 +462,109 @@ const fr: Dictionary = {
       },
       closingPhotoAlt: "Une mère et son bébé qui rient ensemble sur le canapé",
     },
+    cough: {
+      meta: {
+        title: "Vérification de la toux pour les enfants | LAM",
+        description:
+          "Enregistrez la toux de votre enfant et obtenez des conseils pour savoir si elle pourrait nécessiter l'attention d'un médecin.",
+      },
+      hero: {
+        ages: "0 à 9 ans",
+        title: { text: "Vérificateur de toux par IA ", hl: "pour bébés" },
+        lead: "Utilisez notre vérification de la toux par IA pour les nourrissons et les enfants afin d'obtenir des informations précieuses, directement depuis votre téléphone. Évaluez le type de toux de votre bébé ou de votre enfant et prenez une décision éclairée sur la nécessité de consulter votre médecin.",
+        note: "Pour les enfants de 0 à 9 ans. Offert sur iPhone.",
+        photoAlt: "Mère posant la main sur le front de son tout-petit endormi sur le canapé",
+        screenAlt:
+          "Application LAM : enregistrement de la vérification de la toux, avec une minuterie et la consigne «\u00a0Essayez d'obtenir 3 bonnes toux en un seul enregistrement\u00a0»",
+      },
+      created: {
+        title: "Nous avons créé la vérification de la toux pour les enfants de tous âges, des nourrissons jusqu'à 9 ans",
+        body: [
+          "Utilisez l'application LAM Child Health pour obtenir des réponses personnalisées sur la toux de votre enfant, afin de vous aider à décider quoi faire ensuite.",
+          "Nous avons créé la vérification de la toux pour offrir aux parents un moyen simple et rapide d'obtenir de l'information de santé réelle et propre à leur enfant lorsqu'il est malade et qu'il tousse.",
+        ],
+        stat: {
+          value: "3–5",
+          label: "jours : le moment où la plupart des infections respiratoires chez l'enfant atteignent leur sommet",
+          ring: { from: 28.6, len: 42.8 },
+          ticks: 7,
+        },
+      },
+      how: {
+        title: "Comment fonctionne la vérification de la toux",
+        body: [
+          "Il suffit d'enregistrer un court extrait audio de la toux de votre enfant : notre technologie analyse la toux et fournit une évaluation approfondie et personnalisée, en quelques secondes.",
+          "Lorsque les enfants sont malades, ils présentent un ensemble de symptômes; préciser chacun d'eux aide à assembler les morceaux pour obtenir des conseils adaptés à votre enfant.",
+        ],
+        lia: "La vérification de la toux, avec l'aide de notre robot conversationnel pédiatrique LIA, vous aide à repérer les symptômes déterminants (comme une respiration sifflante, des râles, une toux sèche ou une toux aboyante) et propose des recommandations sur ce qui peut être fait.",
+      },
+      monitor: {
+        title: "Évaluer et surveiller les symptômes de toux chez le bébé et l'enfant",
+        body: "La santé respiratoire d'un bébé peut changer rapidement, surtout pendant la saison du rhume et de la grippe. Les parents peuvent utiliser la vérification de la toux pour analyser le son et la fréquence de la toux de leur enfant. Cet outil est idéal pour une évaluation rapide avant une visite chez le médecin, après une sieste ou chaque fois que vous remarquez un changement dans la respiration de votre petit!",
+        steps: [
+          {
+            title: "Repérez les risques en analysant instantanément les profils de toux",
+            body: "Pendant les périodes de maladie ou les changements de saison, nous recommandons d'utiliser la vérification de la toux dès l'apparition des symptômes. Même si vous pouvez enregistrer une toux à tout moment, nous suggérons de vérifier les profils du matin et du soir, fréquents dans des affections comme le croup ou l'asthme. Il est essentiel de poursuivre la surveillance au-delà des premiers jours d'un rhume, car la plupart des infections respiratoires chez l'enfant atteignent leur sommet entre le 3e et le 5e jour.",
+          },
+          {
+            title: "Rétroaction personnalisée : des conseils adaptés aux besoins de votre enfant",
+            body: "Selon l'analyse acoustique et les symptômes que vous avez notés, l'application peut proposer des mesures de confort immédiates à la maison, comme l'inhalation de vapeur ou des conseils d'hydratation, ou vous inviter à consulter un professionnel de la santé.",
+          },
+          {
+            title: "Apaisez la toux selon les recommandations de professionnels de la santé qualifiés",
+            body: "Appliquez les soins de soutien à la maison selon les directives, ou utilisez le suivi des médicaments pour respecter les horaires de doses précis recommandés par votre pédiatre.",
+          },
+        ],
+      },
+      track: {
+        title: "Suivez les progrès grâce à un suivi simple",
+        body: "Une technologie d'IA acoustique avancée vous permet de suivre la santé respiratoire de votre enfant directement depuis votre téléphone. Suivez l'évolution de la toux et le rétablissement des symptômes au fil du temps, avec précision et facilité.",
+        list: [],
+        action: null,
+        chart: {
+          label:
+            "Illustration : une semaine d'enregistrements de toux, le matin et le soir, qui atteint un sommet vers le 3e au 5e jour, puis diminue",
+          title: "L'évolution de la toux au fil du temps",
+          morning: "Matin",
+          night: "Soir",
+          peak: "Sommet",
+          days: ["Jour 1", "Jour 2", "Jour 3", "Jour 4", "Jour 5", "Jour 6", "Jour 7"],
+        },
+      },
+      features: {
+        title: "Fonctionnalités de la vérification de la toux de LAM",
+        items: [
+          "Analyse instantanée de la toux",
+          "Conseils personnalisés",
+          "Actions recommandées",
+          "Communiquez les résultats à un professionnel de la santé de votre région",
+        ],
+      },
+      conditions: {
+        title: "Des évaluations rapides pour plusieurs types de toux courants",
+        intro:
+          "Les parents sentent quand la toux de leur enfant est inquiétante, et la vérification de la toux est là pour les aider à juger à quel point elle pourrait être sérieuse.",
+        items: [
+          {
+            name: "Toux sèche",
+            body: "Un son saccadé et non productif, qui résulte généralement d'un chatouillement dans la gorge causé par une infection des voies respiratoires supérieures (comme le rhume) ou par des irritants de l'environnement.",
+          },
+          {
+            name: "Toux grasse (productive)",
+            body: "Elle semble lourde ou chargée parce que le corps expulse le mucus des voies respiratoires inférieures, ce qui est fréquent avec les infections virales, la bronchite ou la pneumonie.",
+          },
+          {
+            name: "Toux aboyante",
+            body: "Souvent comparé à l'aboiement d'un phoque, ce son rauque et métallique est typique du croup, causé par l'enflure autour des cordes vocales et de la trachée.",
+          },
+          {
+            name: "Toux sifflante",
+            body: "Un sifflement aigu qui se produit surtout à l'expiration et indique généralement que les petites voies respiratoires des poumons sont rétrécies ou enflammées (comme dans l'asthme ou la bronchiolite).",
+          },
+        ],
+      },
+      closingPhotoAlt: "Grand-mère et petite-fille formant un cœur avec leurs mains",
+    },
   },
 
   footer: {
