@@ -644,7 +644,7 @@
 }
 .check-conditions__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   gap: 20px;
   margin-top: 40px;
 }
@@ -880,7 +880,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid rgba(255, 159, 170, 0.95);
+  border: 2px solid var(--pulse-color, rgba(255, 159, 170, 0.95));
   opacity: 0;
 }
 /* Clipped to the head template on the screen (oval, ~29%–78% of the height) */
@@ -984,6 +984,13 @@
   }
   .scan-phone__pulse::after {
     animation: lamRecordPulse 2.4s ease-out 2.2s infinite;
+  }
+  /* heartbeat: two quick rings ("lub-dub"), then a pause */
+  .scan-phone__pulse--beat::before {
+    animation: lamRecordPulse 1.5s ease-out 1s infinite;
+  }
+  .scan-phone__pulse--beat::after {
+    animation: lamRecordPulse 1.5s ease-out 1.22s infinite;
   }
 
   /* 90% ring draws as the number counts up */
@@ -1331,7 +1338,7 @@
   }
   100% {
     opacity: 0;
-    scale: 2.1;
+    scale: var(--pulse-scale, 2.1);
   }
 }
 
@@ -1341,29 +1348,29 @@
   flex-direction: column;
   gap: 16px;
 }
-.cough-track__legend {
+.track-card__legend {
   display: flex;
   gap: 16px;
   font-size: 12px;
   line-height: 16px;
   color: var(--lam-muted);
 }
-.cough-track__key {
+.track-card__key {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
-.cough-track__key::before {
+.track-card__key::before {
   content: "";
   width: 10px;
   height: 10px;
   border-radius: 3px;
 }
-.cough-track__key--morning::before,
+.track-card__key--morning::before,
 .cough-track__bar--morning {
   background: var(--lam-blue);
 }
-.cough-track__key--night::before,
+.track-card__key--night::before,
 .cough-track__bar--night {
   background: var(--lam-navy);
 }
@@ -1477,5 +1484,178 @@
   .track-card__tick {
     width: 15px;
     height: 15px;
+  }
+}
+
+/* ---------- Vitals: what it measures (card beside "We created…") ---------- */
+.check-measures__list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.check-measures__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 8px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--lam-pink-wash);
+}
+.check-measures__item:nth-child(2) {
+  background: var(--lam-blue-soft);
+}
+.check-measures__icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+}
+.check-measures__icon svg {
+  width: 24px;
+  height: 24px;
+}
+.check-measures__icon--heart {
+  color: #e8667a;
+}
+.check-measures__icon--breath {
+  color: var(--lam-navy);
+}
+.check-measures__name {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--lam-navy);
+}
+.check-measures__trace {
+  width: 100%;
+  height: 30px;
+}
+
+/* A monitor-style trace that scrolls endlessly (VitalTrace) */
+.vital-trace {
+  display: block;
+  overflow: hidden;
+  /* fade in and out at the edges, like a monitor */
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.vital-trace path {
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.vital-trace--heart path {
+  stroke: #e8667a;
+}
+.vital-trace--breath path {
+  stroke: #3fa9c7;
+}
+
+/* ---------- Vitals tracking card: heart and breathing trends ---------- */
+.vitals-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.track-card__key--heart::before {
+  background: #e8667a;
+}
+.track-card__key--breath::before {
+  background: #3fa9c7;
+}
+.vitals-track__chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.vitals-track__grid {
+  stroke: var(--lam-line);
+  stroke-dasharray: 3 4;
+}
+.vitals-track__line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.vitals-track__line--heart,
+.vitals-track__dot--heart {
+  stroke: #e8667a;
+}
+.vitals-track__line--breath,
+.vitals-track__dot--breath {
+  stroke: #3fa9c7;
+}
+.vitals-track__dot {
+  fill: #fff;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vitals-track__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+  color: var(--lam-muted);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .vitals-track__days {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vital-trace--heart .vital-trace__move {
+    animation: lamTrace 1.6s linear infinite;
+  }
+  .vital-trace--breath .vital-trace__move {
+    animation: lamTrace 4.2s linear infinite;
+  }
+  /* the two measures slide in one after the other */
+  .reveal-ready .check-measures.rv .check-measures__item {
+    opacity: 0;
+    translate: -14px 0;
+    transition:
+      opacity 0.5s var(--ease-out),
+      translate 0.5s var(--ease-out);
+    transition-delay: calc(250ms + var(--i) * 180ms);
+  }
+  .reveal-ready .check-measures.rv.is-visible .check-measures__item {
+    opacity: 1;
+    translate: none;
+  }
+  .reveal-ready .check-measures.rv.is-visible .check-measures__icon {
+    animation: lamPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(350ms + var(--i) * 180ms);
+  }
+  /* trend lines draw across, then the points pop in */
+  .reveal-ready .track-art .vitals-track__line {
+    transition-duration: 1.6s;
+    transition-delay: 0.3s;
+  }
+  .reveal-ready .track-art.is-visible .vitals-track__dot {
+    animation: lamPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(0.5s + var(--i) * 170ms);
+  }
+}
+@keyframes lamTrace {
+  to {
+    translate: -60px 0;
   }
 }

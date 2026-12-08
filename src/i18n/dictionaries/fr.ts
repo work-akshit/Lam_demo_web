@@ -671,6 +671,100 @@ const fr: Dictionary = {
       },
       closingPhotoAlt: "Une mère et un père qui sourient à leur bébé qui rit sur le canapé",
     },
+    vitals: {
+      meta: {
+        title: "Signes vitaux : fréquence cardiaque et respiratoire | LAM",
+        description:
+          "Mesurez la fréquence cardiaque et la fréquence respiratoire de votre enfant avec l'appareil photo et la lampe de votre téléphone. Pour les enfants de 1 an et plus.",
+      },
+      hero: {
+        ages: "12 mois et plus",
+        title: { text: "Vérification des signes vitaux par IA ", hl: "pour les enfants" },
+        lead: "La vérification des signes vitaux mesure les signes vitaux de votre enfant (12 mois et plus) directement depuis votre téléphone, sans appareil à porter. Grâce à la lecture des principaux signes vitaux, cet outil aide à mieux comprendre la santé de votre enfant.",
+        note: "Pour les enfants de 1 an et plus. Offert sur iPhone.",
+        photoAlt: "Mère touchant le front de sa fille et tenant un thermomètre sur le canapé",
+        screenAlt:
+          "Application LAM : vérification des signes vitaux en cours, un doigt sur l'appareil photo, un anneau de décompte et la consigne «\u00a0Ne bougez pas\u00a0»",
+      },
+      created: {
+        title: "Nous avons créé la vérification des signes vitaux pour les enfants de 1 an et plus",
+        body: [
+          "Utilisez l'application LAM Child Health pour obtenir des informations précieuses sur la santé globale de votre enfant, afin de vous aider à décider quoi faire ensuite.",
+          "La vérification des signes vitaux est un moyen simple pour les parents d'obtenir des mesures des signes vitaux en temps réel avec un simple téléphone intelligent. Notre technologie d'IA avancée analyse :",
+        ],
+        measures: ["Pouls/fréquence cardiaque", "Fréquence respiratoire/respiration"],
+      },
+      how: {
+        title: "Comment fonctionne la vérification des signes vitaux",
+        body: [
+          "Il suffit de placer le doigt de votre enfant sur l'appareil photo et la lampe du téléphone. La vérification des signes vitaux obtient en temps réel la fréquence cardiaque et la fréquence respiratoire, sans appareil externe!",
+          "Lorsque les enfants sont malades, ils peuvent présenter plusieurs symptômes et manifestations, ce qui rend les réponses difficiles à obtenir pour les parents. La vérification des signes vitaux peut vous rassurer lorsque les mesures se situent dans une plage habituelle, et vous indiquer quand il pourrait être utile de consulter.",
+        ],
+        lia: "Les parents peuvent aussi préciser les résultats en donnant des renseignements détaillés à notre robot conversationnel pédiatrique, LIA. C'est comme parler à une infirmière de triage pédiatrique.",
+      },
+      monitor: {
+        title: "Évaluer et surveiller les signes vitaux et les symptômes de fièvre chez le tout-petit",
+        body: "La lecture des signes vitaux donne un aperçu précieux de la santé globale d'un enfant et devient de plus en plus importante lorsqu'il est malade, pour aider à guider les prochaines étapes. Cet outil est idéal pour une évaluation rapide avant une visite chez le médecin, après une dose d'antipyrétique ou chaque fois que votre petit semble inhabituellement léthargique ou rouge.",
+        steps: [
+          {
+            title: "Suivez l'évolution des signes vitaux au fil du temps",
+            body: "Nous recommandons d'utiliser la vérification des signes vitaux dès l'apparition de symptômes comme la léthargie, les rougeurs ou une respiration rapide. Même si vous pouvez noter les signes vitaux à tout moment, nous suggérons de vérifier le matin et le soir afin d'établir une base de référence et de surveiller la baisse de fièvre fréquente dans les infections virales. Il est essentiel de suivre l'évolution au-delà des 24 premières heures de fièvre, car la fréquence cardiaque et la fréquence respiratoire d'un enfant donnent les premiers signes indiquant si une maladie se stabilise ou nécessite une intervention clinique.",
+          },
+          {
+            title: "Obtenez des conseils personnalisés selon les besoins de votre enfant",
+            body: "Selon l'évolution des mesures enregistrées et les symptômes que vous avez notés, la vérification des signes vitaux peut recommander des mesures de confort immédiates à la maison (comme des stratégies d'hydratation adaptées à l'âge ou des techniques pour rafraîchir l'enfant en cas de fièvre) ou vous inviter à consulter votre pédiatre pour une évaluation clinique plus détaillée.",
+          },
+          {
+            title: "Décidez quoi faire ensuite, selon les recommandations de professionnels de la santé qualifiés",
+            body: "Parfois, un enfant malade a besoin de repos plutôt que d'une longue attente à l'urgence. Les parents peuvent utiliser l'information fournie par la vérification des signes vitaux pour les aider à décider s'il faut consulter un médecin.",
+          },
+        ],
+      },
+      track: {
+        title: "Suivez l'évolution de la santé de votre enfant grâce à un suivi simple",
+        body: "La vérification des signes vitaux conserve un historique de toutes les mesures précédentes, avec la date et l'heure, pour aider à suivre les tendances et faciliter le partage de l'information avec les professionnels de la santé. Elle comprend aussi un suivi des médicaments pour noter et planifier facilement les doses au besoin.",
+        list: [],
+        action: null,
+        trends: {
+          label:
+            "Illustration : les mesures de fréquence cardiaque et respiratoire sur une semaine, qui augmentent avec la fièvre puis se stabilisent, avec l'historique des mesures, le suivi des médicaments et le partage",
+          title: "Tendances des signes vitaux",
+          heart: "Fréquence cardiaque",
+          breathing: "Fréquence respiratoire",
+          days: ["Jour 1", "Jour 2", "Jour 3", "Jour 4", "Jour 5", "Jour 6", "Jour 7"],
+          log: "Historique",
+          logSub: "Date et heure",
+          medication: "Médicaments",
+          share: "Partager",
+          shareSub: "Avec votre médecin",
+        },
+      },
+      features: {
+        title: "Fonctionnalités de la vérification des signes vitaux de LAM",
+        items: [
+          "Analyse instantanée du pouls/de la fréquence cardiaque et de la fréquence respiratoire",
+          "Conseils personnalisés",
+          "Actions recommandées",
+          "Communiquez les résultats à un professionnel de la santé de votre région",
+        ],
+      },
+      conditions: {
+        title: "Des évaluations rapides des signes vitaux pour les enfants",
+        intro:
+          "Nous avons créé la vérification des signes vitaux pour les enfants de 1 an et plus. Elle devrait être faite chaque fois que votre enfant ne se sent pas bien; les signes vitaux peuvent aider à mieux comprendre la cause. Vous pouvez aussi l'utiliser chaque semaine, même lorsque votre enfant va bien, pour suivre les tendances, établir une base de référence et repérer tout écart par rapport à la normale.",
+        items: [
+          {
+            name: "Pouls/fréquence cardiaque",
+            body: "Une fréquence cardiaque élevée est souvent le premier signal interne d'un stress physique, comme la déshydratation, une forte fièvre ou une détresse respiratoire, avant même l'apparition de symptômes plus évidents.",
+          },
+          {
+            name: "Fréquence respiratoire/respiration",
+            body: "La fréquence respiratoire est l'indicateur le plus sensible de la santé pulmonaire d'un enfant : une augmentation du nombre de respirations par minute est souvent la première réponse compensatoire du corps à une inflammation localisée, à un rétrécissement des voies respiratoires ou à une infection en développement comme la pneumonie.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Un père qui serre dans ses bras sa fille souriante dans la cuisine",
+    },
   },
 
   footer: {

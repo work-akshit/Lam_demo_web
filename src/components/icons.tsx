@@ -98,6 +98,15 @@ export const PillIcon = (p: SVGProps<SVGSVGElement>) => (
   </Stroke>
 );
 
+// Vitals Check: breathing rate.
+export const LungsIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M12 3.5v8M12 9.5l-2 2M12 9.5l2 2" />
+    <path d="M9.5 8C7 8 4 11.5 4 16.5c0 2 1 3.5 3 3.5s3-1.5 3-3.5V9.5c0-.9-.2-1.5-.5-1.5z" />
+    <path d="M14.5 8C17 8 20 11.5 20 16.5c0 2-1 3.5-3 3.5s-3-1.5-3-3.5V9.5c0-.9.2-1.5.5-1.5z" />
+  </Stroke>
+);
+
 export const ChevronRightIcon = (p: SVGProps<SVGSVGElement>) => (
   <Stroke {...p}>
     <path d="M9 6l6 6-6 6" />

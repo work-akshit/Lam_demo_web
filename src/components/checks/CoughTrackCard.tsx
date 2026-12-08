@@ -22,9 +22,9 @@ export default function CoughTrackCard({ labels }: { labels: Labels }) {
         <strong>{labels.title}</strong>
       </div>
 
-      <div className="cough-track__legend">
-        <span className="cough-track__key cough-track__key--morning">{labels.morning}</span>
-        <span className="cough-track__key cough-track__key--night">{labels.night}</span>
+      <div className="track-card__legend">
+        <span className="track-card__key track-card__key--morning">{labels.morning}</span>
+        <span className="track-card__key track-card__key--night">{labels.night}</span>
       </div>
 
       <div className="cough-track__chart">

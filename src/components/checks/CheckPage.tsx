@@ -11,6 +11,8 @@ import {
   AlertIcon,
   ChatIcon,
   CheckCircleIcon,
+  HeartIcon,
+  LungsIcon,
   PillIcon,
   StethoscopeIcon,
   TimelineIcon,
@@ -22,6 +24,9 @@ import { coughShapes } from "./CoughShapes";
 import CoughTrackCard from "./CoughTrackCard";
 import { headShapes } from "./HeadShapes";
 import { skinShapes } from "./SkinShapes";
+import VitalTrace from "./VitalTrace";
+import { vitalsShapes } from "./VitalsShapes";
+import VitalsTrackCard from "./VitalsTrackCard";
 import SkinTrackCard from "./SkinTrackCard";
 import HeadTrackCard from "./HeadTrackCard";
 import { throatShapes } from "./ThroatShapes";
@@ -39,6 +44,9 @@ import skinHero from "@/assets/checks/skin/hero.webp";
 import skinScreen from "@/assets/checks/skin/screen-capture.webp";
 import skinRashScreen from "@/assets/checks/skin/screen-rash.webp";
 import skinClosing from "@/assets/checks/skin/closing.webp";
+import vitalsHero from "@/assets/checks/vitals/hero.webp";
+import vitalsScreen from "@/assets/checks/vitals/screen-capture.webp";
+import vitalsClosing from "@/assets/checks/vitals/closing.webp";
 import "./checks.css";
 
 export type CheckSlug = keyof Dictionary["checkPages"];
@@ -55,7 +63,17 @@ type CheckConfig = {
    */
   capture:
     | { kind: "scan"; top: string; height: string; side: string; radius?: string }
-    | { kind: "pulse"; x: string; y: string; size: string };
+    | {
+        kind: "pulse";
+        x: string;
+        y: string;
+        size: string;
+        /** how far the rings grow (default 2.1×) */
+        scale?: number;
+        /** heartbeat rhythm: two quick rings, "lub-dub" */
+        beat?: boolean;
+        color?: string;
+      };
   /** A different screen for "How it works" (e.g. a later step), with its own capture area. */
   howScreen?: { src: StaticImageData; capture: CheckConfig["capture"] };
   closing: StaticImageData;
@@ -105,6 +123,16 @@ const config: Record<CheckSlug, CheckConfig> = {
     },
     closing: skinClosing,
     conditionArt: skinShapes,
+  },
+  vitals: {
+    link: "vitalsCheck",
+    hero: vitalsHero,
+    heroFocus: "72% 50%",
+    screen: vitalsScreen,
+    // heartbeat rings around the measuring circle
+    capture: { kind: "pulse", x: "50.1%", y: "45.6%", size: "61%", scale: 1.22, beat: true, color: "rgba(95, 214, 251, 0.9)" },
+    closing: vitalsClosing,
+    conditionArt: vitalsShapes,
   },
 };
 
@@ -168,11 +196,23 @@ function ScanPhone({
           "--scan-side": capture.side,
           "--scan-radius": capture.radius,
         }
-      : { "--pulse-x": capture.x, "--pulse-y": capture.y, "--pulse-size": capture.size };
+      : {
+          "--pulse-x": capture.x,
+          "--pulse-y": capture.y,
+          "--pulse-size": capture.size,
+          "--pulse-scale": capture.scale,
+          "--pulse-color": capture.color,
+        };
+  const effect =
+    capture.kind === "scan"
+      ? "scan-phone__scan"
+      : capture.beat
+        ? "scan-phone__pulse scan-phone__pulse--beat"
+        : "scan-phone__pulse";
   return (
     <div className={`scan-phone ${className}`} style={vars as CSSProperties}>
       <Image className="scan-phone__img" src={src} alt={alt} sizes={sizes} preload={preload} />
-      <span className={capture.kind === "scan" ? "scan-phone__scan" : "scan-phone__pulse"} aria-hidden="true" />
+      <span className={effect} aria-hidden="true" />
     </div>
   );
 }
@@ -183,7 +223,8 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
   const c = t.checkPages[check];
   const cfg = config[check];
   // tick marks around the stat ring (e.g. the 7 days of a week)
-  const ticks = "ticks" in c.created.stat ? c.created.stat.ticks : 0;
+  const stat = "stat" in c.created ? c.created.stat : null;
+  const ticks = (stat as { ticks?: number } | null)?.ticks ?? 0;
 
   return (
     <SiteShell locale={locale} t={t} current={cfg.link} path={pathOf(check)}>
@@ -243,41 +284,64 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
             </p>
           ))}
         </div>
-        <div className="check-stat rv" aria-label={`${c.created.stat.value} ${c.created.stat.label}`}>
-          <div className="blob check-stat__blob" aria-hidden="true" />
-          <div className="check-stat__ring" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs>
-                <linearGradient id="statRing" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#FF9FAA" />
-                  <stop offset="1" stopColor="#84D2E5" />
-                </linearGradient>
-              </defs>
-              <circle className="check-stat__track" cx="60" cy="60" r="52" />
-              <circle
-                className="check-stat__arc"
-                cx="60"
-                cy="60"
-                r="52"
-                pathLength={100}
-                style={ringVars(c.created.stat)}
-              />
-              {ticks > 0 && (
-                <g className="check-stat__ticks">
-                  {Array.from({ length: ticks }, (_, i) => (
-                    <line key={i} x1="105" y1="60" x2="119" y2="60" transform={`rotate(${(360 / ticks) * i} 60 60)`} />
-                  ))}
-                </g>
-              )}
-            </svg>
-            <p className="check-stat__value">
-              <CountUpText text={c.created.stat.value} />
+        {stat ? (
+          <div className="check-stat rv" aria-label={`${stat.value} ${stat.label}`}>
+            <div className="blob check-stat__blob" aria-hidden="true" />
+            <div className="check-stat__ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="statRing" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#FF9FAA" />
+                    <stop offset="1" stopColor="#84D2E5" />
+                  </linearGradient>
+                </defs>
+                <circle className="check-stat__track" cx="60" cy="60" r="52" />
+                <circle
+                  className="check-stat__arc"
+                  cx="60"
+                  cy="60"
+                  r="52"
+                  pathLength={100}
+                  style={ringVars(stat)}
+                />
+                {ticks > 0 && (
+                  <g className="check-stat__ticks">
+                    {Array.from({ length: ticks }, (_, i) => (
+                      <line key={i} x1="105" y1="60" x2="119" y2="60" transform={`rotate(${(360 / ticks) * i} 60 60)`} />
+                    ))}
+                  </g>
+                )}
+              </svg>
+              <p className="check-stat__value">
+                <CountUpText text={stat.value} />
+              </p>
+            </div>
+            <p className="check-stat__label" aria-hidden="true">
+              {stat.label}
             </p>
           </div>
-          <p className="check-stat__label" aria-hidden="true">
-            {c.created.stat.label}
-          </p>
-        </div>
+        ) : (
+          "measures" in c.created && (
+            // What the check measures (Vitals): each with a live trace, no numbers.
+            <div className="check-stat check-measures rv">
+              <div className="blob check-stat__blob" aria-hidden="true" />
+              <ul className="check-measures__list" role="list">
+                {c.created.measures.map((m, i) => (
+                  <li key={m} className="check-measures__item" style={{ "--i": i } as CSSProperties}>
+                    <span
+                      className={`check-measures__icon check-measures__icon--${i === 0 ? "heart" : "breath"}`}
+                      aria-hidden="true"
+                    >
+                      {i === 0 ? <HeartIcon /> : <LungsIcon />}
+                    </span>
+                    <span className="check-measures__name">{m}</span>
+                    <VitalTrace kind={i === 0 ? "heart" : "breath"} className="check-measures__trace" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        )}
       </section>
 
       {/* How it works: the app screen + the explanation */}
@@ -409,6 +473,13 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
                 <CoughTrackCard labels={c.track.chart} />
               </div>
             )}
+            {"trends" in c.track && (
+              <div className="why-media track-art rv" data-parallax>
+                <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
+                <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
+                <VitalsTrackCard labels={c.track.trends} />
+              </div>
+            )}
             {"rash" in c.track && (
               <div className="why-media track-art rv" data-parallax>
                 <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
@@ -457,7 +528,10 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
             <SplitTitle text={c.conditions.title} />
           </h2>
           <p className="check-conditions__intro rv">{c.conditions.intro}</p>
-          <div className="check-conditions__grid">
+          <div
+            className="check-conditions__grid"
+            style={{ "--cols": Math.min(c.conditions.items.length, 4) } as CSSProperties}
+          >
             {c.conditions.items.map((item, i) => {
               const Art = cfg.conditionArt?.[i];
               return (

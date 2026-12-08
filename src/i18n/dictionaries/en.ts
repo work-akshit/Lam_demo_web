@@ -681,6 +681,102 @@ const en = {
       },
       closingPhotoAlt: "Mother and father smiling at their laughing baby on the sofa",
     },
+    vitals: {
+      meta: {
+        title: "Vitals Check: Heart and Breathing Rate | LAM",
+        description:
+          "Measure your child's heart rate and breathing rate with your phone's camera and light. For children 1 year and older.",
+      },
+      hero: {
+        ages: "12 months and up",
+        title: { text: "AI Vitals Check ", hl: "For Children" },
+        lead: "Vitals Check provides vital sign measurements for your child (12 months and up) straight from your phone—without the wearables. With readings of key vital signs, this tool helps shed light on your child’s health.",
+        note: "For children 1 year and older. Available on iPhone.",
+        photoAlt: "Mother feeling her daughter's forehead and holding a thermometer on the sofa",
+        screenAlt:
+          "LAM app: Vitals Check recording with a fingertip over the camera, a countdown ring and the prompt “Hold still”",
+      },
+      created: {
+        title: "We created Vitals Check for children 1 year old and older",
+        body: [
+          "Use the LAM Child Health App to access valuable insights into your child’s overall health, to help guide what to do next.",
+          "Vitals Check is a simple way that parents can get real-time vital sign measurements using just a smartphone. Our advanced AI technology analyzes:",
+        ],
+        // The two measurements the copy lists, shown as a card with live traces (no numbers).
+        measures: ["Pulse/heart rate", "Respiratory rate/Breathing"],
+      },
+      how: {
+        title: "How Vitals Check Works",
+        body: [
+          "Simply place your child’s finger over the phone camera and light. Vitals Check will get real-time readings of heart rate and breathing rate, without the need for external devices!",
+          "When children are sick, they can have multiple symptoms and presentations, making it difficult for parents to get answers. Vitals Check can help reassure you when readings are within a typical range, and let you know when it may be worth seeking medical attention.",
+        ],
+        lia: "Parents can also refine results by providing detailed information to our pediatric chatbot, LIA. It’s just like talking to a pediatric triage nurse.",
+      },
+      monitor: {
+        title: "Assess and monitor toddler vital signs and fever symptoms",
+        body: "Vitals signs readings provide valuable insight into a child’s overall health and become increasingly important when a child is sick to help guide next steps. This tool is perfect for a quick assessment before a doctor’s visit, after a dose of fever-reducer, or whenever you notice your little one seems unusually lethargic or flushed.",
+        steps: [
+          {
+            title: "Track vital sign patterns over time",
+            body: "We recommend using Vitals Check as soon as symptoms like lethargy, flushing, or rapid breathing appear. While you can log vitals at any time, we suggest checking morning and night to establish a baseline and monitor the fever dip common in viral infections. Monitoring trends beyond the first 24 hours of a fever is vital, as a child’s heart and respiratory rates provide the earliest signals of whether an illness is stabilizing or requiring clinical intervention.",
+          },
+          {
+            title: "Get personalized guidance based on your child’s specific needs",
+            body: "Depending on the trend of the recorded measurements and the symptoms you’ve logged, Vitals Check may recommend immediate at-home comfort measures—such as age-appropriate hydration strategies or cooling techniques for a fever— and/or prompt you to consult your pediatrician for a more detailed clinical evaluation.",
+          },
+          {
+            title: "Decide what to do next, as recommended by qualified health professionals",
+            body: "Sometimes, a sick child needs rest, rather than a long wait in the emergency room. Parents can use the information provided by Vitals Check to help decide whether to consult a doctor.",
+          },
+        ],
+      },
+      track: {
+        title: "Track your child’s health progress with simple monitoring",
+        body: "Vitals Check keeps a log of all previous readings, including time and date, to help track trends and allow easy sharing of information with health care professionals. It also includes a Medication Tracker so you can easily log and schedule doses if needed.",
+        list: [],
+        action: null,
+        // Drawn card beside the text: heart and breathing trends over a week, plus the log (decorative).
+        trends: {
+          label:
+            "Illustration: heart rate and breathing rate readings over a week that rise with a fever and then settle, with the readings log, Medication Tracker and sharing",
+          title: "Vital sign trends",
+          heart: "Heart rate",
+          breathing: "Breathing rate",
+          days: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"],
+          log: "Log",
+          logSub: "Time and date",
+          medication: "Medication",
+          share: "Share",
+          shareSub: "With your doctor",
+        },
+      },
+      features: {
+        title: "LAM Vitals Check App Features",
+        items: [
+          "Instant analysis of pulse/heart rate and respiratory rate/breathing",
+          "Personalized guidance",
+          "Recommended actions",
+          "Communicate results with a local health care professional",
+        ],
+      },
+      conditions: {
+        title: "Quick vitals assessments for children",
+        intro:
+          "We created Vitals Check for children 1 year and older. Vitals Check should be performed whenever your child is feeling unwell; vital signs can help provide insights into determining the root cause. You can also use Vitals Check weekly, even when your child is well, to view trends, create a baseline, and detect any variations from the norm.",
+        items: [
+          {
+            name: "Pulse/Heart Rate",
+            body: "An elevated heart rate is often the body’s earliest internal signal of physical stress, such as dehydration, high fever, or respiratory distress, even before more obvious symptoms appear.",
+          },
+          {
+            name: "Respiratory Rate/Breathing",
+            body: "Measuring the respiratory rate is the most sensitive indicator of a child’s lung health, as an increased number of breaths per minute is often the body’s first compensatory response to localized inflammation, airway narrowing, or a developing infection like pneumonia.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Father hugging his smiling daughter in the kitchen",
+    },
   },
 
   footer: {

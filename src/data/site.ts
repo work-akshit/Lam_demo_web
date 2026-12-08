@@ -14,7 +14,7 @@ export const links = {
   headCheck: "/checks/head/",
   coughCheck: "/checks/cough/",
   skinCheck: "/checks/skin/",
-  vitalsCheck: "#",
+  vitalsCheck: "/checks/vitals/",
   about: "#",
   blog: "#",
   faq: "#",
