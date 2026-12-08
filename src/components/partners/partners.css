@@ -745,16 +745,20 @@
   border-radius: 6px;
 }
 .p-video__poster {
-  display: grid;
-  place-items: center;
+  position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--p-soft);
 }
+/* The mockup is laid out at a fixed 600 px and shrunk with a transform (--zoom per breakpoint).
+   Not CSS zoom: iPhone Safari enlarges tiny zoomed text, so the lines overlapped. */
 .p-video__stage {
-  position: relative;
+  --zoom: 0.8;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 600px;
-  zoom: 0.8;
+  transform: translate(-50%, -50%) scale(var(--zoom));
 }
 .p-video__phone {
   position: absolute;
@@ -1769,7 +1773,7 @@
     --cols: 2;
   }
   .p-video__stage {
-    zoom: 0.66;
+    --zoom: 0.66;
   }
   .p-steps {
     padding-bottom: 64px;
@@ -1961,7 +1965,7 @@
     line-height: 15px;
   }
   .p-video__stage {
-    zoom: 0.42;
+    --zoom: 0.42;
   }
 
   /* stacked steps: one line segment (and one moving dot) from each node to the next,
@@ -2084,7 +2088,7 @@
 }
 @media (max-width: 380px) {
   .p-video__stage {
-    zoom: 0.36;
+    --zoom: 0.36;
   }
   .p-visual--nurse {
     grid-template-columns: 148px minmax(0, 1fr);
