@@ -574,6 +574,113 @@ const en = {
       },
       closingPhotoAlt: "Grandmother and granddaughter making a heart shape with their hands",
     },
+    skin: {
+      meta: {
+        title: "Skin and Rash Check for Children | LAM",
+        description: "Take a photo of a rash and get guidance on whether it may be worth having it looked at.",
+      },
+      hero: {
+        ages: "Ages 0–9",
+        title: { text: "", hl: "Skin Check" },
+        lead: "Use our AI rash checker for infants and children to get quick answers, right from your phone. In seconds, you can get a personalized assessment of the type of rash your baby or child has and make an informed decision on whether to visit your doctor.",
+        note: "For children 0–9. Available on iPhone.",
+        photoAlt: "Smiling toddler girl crawling on the floor, her mother behind her",
+        screenAlt:
+          "LAM app: Skin Check, photo 1 of 3 of a baby's right hand, lined up in a square frame",
+      },
+      created: {
+        title: "We created Skin Check for children of all ages",
+        body: [
+          "Use the LAM Child Health App to access personalized answers about your child’s skin rash.",
+          "Skin Check can be used for children of all ages, from infants to children age 9. The LAM Child Health App gives parents guidance for a specific rash based on its characteristics, duration and location on the body.",
+        ],
+        // From the "Detect rash risks" paragraph below. Drawn as a full clock dial.
+        stat: {
+          value: "24h",
+          label: "Monitoring a rash beyond the first 24 hours is vital",
+          ring: { from: 0, len: 100 },
+          ticks: 12,
+        },
+      },
+      how: {
+        title: "How Skin Check Works",
+        body: [
+          "It can be tricky for parents to decide whether their little one’ spots or patches need medical attention, especially since a child’s skin can change in an afternoon. Now, you can take a simple photo of your child’s skin lesion, and Skin Check will analyse the image of the rash and provide guidance on what to do next, taking some of the guesswork out. A picture is worth a thousand words.",
+          "Skin Check helps you distinguish between common childhood irritations and viral breakouts using advanced algorithms.",
+        ],
+        lia: "You can even add details via our pediatric chatbot LIA, and obtain an advanced assessment that is more specific than could be offered by a list of symptoms alone.",
+        screenAlt: "LAM app: Skin Check, photo 2 of 3 of a red, spotty rash on a child's back, lined up in a square frame",
+      },
+      monitor: {
+        title: "Assess and monitor baby and child skin rash symptoms",
+        body: "Parents can use Skin Check to analyze the texture, color, and spread of a new rash or bump. This tool is perfect for a quick assessment before a doctor’s visit, after a bath, or whenever you notice a sudden change in your little one’s complexion!",
+        steps: [
+          {
+            title: "Detect rash risks by analyzing rashes instantly",
+            body: "We recommend using Skin Check as soon as a new mark, bump, or patch appears. While you can assess skin at any time, we suggest checking during diaper changes and bath time to identify patterns common in conditions like eczema or heat rash. Monitoring a rash beyond the first 24 hours is vital, as viral eruptions often evolve or spread quickly, and tracking these changes helps determine if a reaction is localized to an irritant or a sign of an infection.",
+          },
+          {
+            title: "Get personalized feedback based on your child’s specific age and symptoms",
+            body: "Depending on the visual analysis and the symptoms you’ve logged, the app will provide child-specific guidance.",
+          },
+          {
+            title: "Soothe or treat the rash according to established healthcare practices",
+            body: "Skin Check may recommend immediate at-home comfort measures—such as using a cool compress or hypoallergenic moisturizer—or prompt you to consult a healthcare professional for a clinical evaluation.",
+          },
+        ],
+      },
+      track: {
+        title: "Track your progress with simple monitoring",
+        body: "The app also includes trackers so you can keep track of medication, milestones and more. Information is secure and can be shared with your pediatrician until your child’s rash is gone.",
+        list: [],
+        action: null,
+        // Drawn card beside the text: a rash photographed over a few days, plus trackers (decorative).
+        rash: {
+          label:
+            "Illustration: a rash checked on four days as it fades, with medication and milestone trackers and secure sharing with your pediatrician",
+          title: "Rash over time",
+          points: ["Day 1", "Day 2", "Day 3", "Day 4"],
+          latest: "Latest",
+          medication: "Medication",
+          milestones: "Milestones",
+          share: "Share",
+          shareSub: "With your pediatrician",
+        },
+      },
+      features: {
+        title: "LAM Skin Check App Features",
+        items: [
+          "Instant rash analysis",
+          "Personalized guidance",
+          "Recommended actions",
+          "Communicate results with a local health care professional",
+        ],
+      },
+      conditions: {
+        title: "Quick skin assessments for multiple common rash types",
+        intro:
+          "Many rashes can look similar, but exploring the specific details of a skin rash by analyzing a photo helps parents figure out what might be the cause and what to do about it.",
+        items: [
+          {
+            name: "Diaper Dermatitis (Diaper Rash)",
+            body: "This is the most common skin condition in infants. It is typically caused by prolonged contact with moisture, urine, or stool, which irritates the baby’s sensitive skin.",
+          },
+          {
+            name: "Atopic Dermatitis (Eczema)",
+            body: "Eczema often appears in the first six months of life and is related to a leaky skin barrier that lets moisture out and irritants in.",
+          },
+          {
+            name: "Contact Dermatitis (Allergic Reaction)",
+            body: "This occurs when the skin reacts to something it has touched. Common culprits include new laundry detergents, bubble baths, nickel (in snaps/zippers), or even saliva (drool rash).",
+          },
+          {
+            name: "Viral Exanthems (Viral Rashes)",
+            body: "Many common childhood viruses (like Roseola, Fifth Disease, or Hand, Foot, and Mouth) cause a widespread rash as the body fights the infection.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Mother and father smiling at their laughing baby on the sofa",
+    },
   },
 
   footer: {

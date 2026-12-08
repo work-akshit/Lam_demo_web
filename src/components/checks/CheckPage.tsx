@@ -21,6 +21,8 @@ import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
 import { coughShapes } from "./CoughShapes";
 import CoughTrackCard from "./CoughTrackCard";
 import { headShapes } from "./HeadShapes";
+import { skinShapes } from "./SkinShapes";
+import SkinTrackCard from "./SkinTrackCard";
 import HeadTrackCard from "./HeadTrackCard";
 import { throatShapes } from "./ThroatShapes";
 import headHero from "@/assets/checks/head/hero.webp";
@@ -33,6 +35,10 @@ import throatIcon from "@/assets/icons/circle-throat.png";
 import coughHero from "@/assets/checks/cough/hero.webp";
 import coughScreen from "@/assets/checks/cough/screen-capture.webp";
 import coughClosing from "@/assets/checks/cough/closing.webp";
+import skinHero from "@/assets/checks/skin/hero.webp";
+import skinScreen from "@/assets/checks/skin/screen-capture.webp";
+import skinRashScreen from "@/assets/checks/skin/screen-rash.webp";
+import skinClosing from "@/assets/checks/skin/closing.webp";
 import "./checks.css";
 
 export type CheckSlug = keyof Dictionary["checkPages"];
@@ -48,8 +54,10 @@ type CheckConfig = {
    * template. Audio checks: rings pulsing out from the record button.
    */
   capture:
-    | { kind: "scan"; top: string; height: string; side: string }
+    | { kind: "scan"; top: string; height: string; side: string; radius?: string }
     | { kind: "pulse"; x: string; y: string; size: string };
+  /** A different screen for "How it works" (e.g. a later step), with its own capture area. */
+  howScreen?: { src: StaticImageData; capture: CheckConfig["capture"] };
   closing: StaticImageData;
   /** one small illustration per condition card, in dictionary order */
   conditionArt?: ComponentType<SVGProps<SVGSVGElement>>[];
@@ -83,6 +91,20 @@ const config: Record<CheckSlug, CheckConfig> = {
     capture: { kind: "pulse", x: "50%", y: "80.6%", size: "27%" },
     closing: coughClosing,
     conditionArt: coughShapes,
+  },
+  skin: {
+    link: "skinCheck",
+    hero: skinHero,
+    heroFocus: "48% 50%",
+    screen: skinScreen,
+    // the square photo frame: baby's hand (step 1/3) in the hero, a rash on the back (2/3) below
+    capture: { kind: "scan", top: "27.4%", height: "38.2%", side: "13.8%", radius: "10%" },
+    howScreen: {
+      src: skinRashScreen,
+      capture: { kind: "scan", top: "32.4%", height: "38.3%", side: "13.8%", radius: "10%" },
+    },
+    closing: skinClosing,
+    conditionArt: skinShapes,
   },
 };
 
@@ -140,7 +162,12 @@ function ScanPhone({
 }) {
   const vars =
     capture.kind === "scan"
-      ? { "--scan-top": capture.top, "--scan-h": capture.height, "--scan-side": capture.side }
+      ? {
+          "--scan-top": capture.top,
+          "--scan-h": capture.height,
+          "--scan-side": capture.side,
+          "--scan-radius": capture.radius,
+        }
       : { "--pulse-x": capture.x, "--pulse-y": capture.y, "--pulse-size": capture.size };
   return (
     <div className={`scan-phone ${className}`} style={vars as CSSProperties}>
@@ -261,10 +288,10 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
             <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
             <ScanPhone
               className="app-screen__phone"
-              src={cfg.screen}
-              alt={c.hero.screenAlt}
+              src={cfg.howScreen?.src ?? cfg.screen}
+              alt={"screenAlt" in c.how ? c.how.screenAlt : c.hero.screenAlt}
               sizes="(max-width: 900px) 240px, 300px"
-              capture={cfg.capture}
+              capture={cfg.howScreen?.capture ?? cfg.capture}
             />
           </div>
           <div className="why-copy">
@@ -380,6 +407,13 @@ export default function CheckPage({ check, locale }: { check: CheckSlug; locale:
                 <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
                 <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
                 <CoughTrackCard labels={c.track.chart} />
+              </div>
+            )}
+            {"rash" in c.track && (
+              <div className="why-media track-art rv" data-parallax>
+                <div className="blob app-screen__blob app-screen__blob--pink" aria-hidden="true" />
+                <div className="blob app-screen__blob app-screen__blob--blue" aria-hidden="true" />
+                <SkinTrackCard labels={c.track.rash} />
               </div>
             )}
             {"visual" in c.track && (

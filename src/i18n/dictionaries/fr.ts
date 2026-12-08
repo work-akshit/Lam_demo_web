@@ -565,6 +565,112 @@ const fr: Dictionary = {
       },
       closingPhotoAlt: "Grand-mère et petite-fille formant un cœur avec leurs mains",
     },
+    skin: {
+      meta: {
+        title: "Vérification de la peau et des éruptions pour enfants | LAM",
+        description:
+          "Prenez une photo d'une éruption et obtenez des conseils pour savoir s'il pourrait être utile de la faire examiner.",
+      },
+      hero: {
+        ages: "0 à 9 ans",
+        title: { text: "", hl: "Vérification de la peau" },
+        lead: "Utilisez notre vérificateur d'éruptions cutanées par IA pour les nourrissons et les enfants afin d'obtenir des réponses rapides, directement depuis votre téléphone. En quelques secondes, obtenez une évaluation personnalisée du type d'éruption de votre bébé ou de votre enfant et prenez une décision éclairée sur la nécessité de consulter votre médecin.",
+        note: "Pour les enfants de 0 à 9 ans. Offert sur iPhone.",
+        photoAlt: "Petite fille souriante qui marche à quatre pattes, sa mère derrière elle",
+        screenAlt:
+          "Application LAM : vérification de la peau, photo 1 sur 3 de la main droite d'un bébé, centrée dans un cadre carré",
+      },
+      created: {
+        title: "Nous avons créé la vérification de la peau pour les enfants de tous âges",
+        body: [
+          "Utilisez l'application LAM Child Health pour obtenir des réponses personnalisées sur l'éruption cutanée de votre enfant.",
+          "La vérification de la peau peut être utilisée pour les enfants de tous âges, des nourrissons jusqu'à 9 ans. L'application LAM Child Health donne aux parents des conseils propres à une éruption selon ses caractéristiques, sa durée et son emplacement sur le corps.",
+        ],
+        stat: {
+          value: "24 h",
+          label: "Il est essentiel de surveiller une éruption au-delà des 24 premières heures",
+          ring: { from: 0, len: 100 },
+          ticks: 12,
+        },
+      },
+      how: {
+        title: "Comment fonctionne la vérification de la peau",
+        body: [
+          "Il peut être difficile pour les parents de savoir si les boutons ou les plaques de leur petit nécessitent des soins médicaux, d'autant plus que la peau d'un enfant peut changer en un après-midi. Vous pouvez maintenant prendre une simple photo de la lésion cutanée de votre enfant : la vérification de la peau analyse l'image de l'éruption et vous indique quoi faire ensuite, ce qui enlève une part de l'incertitude. Une image vaut mille mots.",
+          "La vérification de la peau vous aide à distinguer les irritations courantes de l'enfance des éruptions virales grâce à des algorithmes avancés.",
+        ],
+        lia: "Vous pouvez même ajouter des détails avec notre robot conversationnel pédiatrique LIA et obtenir une évaluation plus poussée, plus précise que ce qu'une simple liste de symptômes pourrait offrir.",
+        screenAlt: "Application LAM : vérification de la peau, photo 2 sur 3 d'une éruption rouge en petits points sur le dos d'un enfant, centrée dans un cadre carré",
+      },
+      monitor: {
+        title: "Évaluer et surveiller les symptômes d'éruption cutanée chez le bébé et l'enfant",
+        body: "Les parents peuvent utiliser la vérification de la peau pour analyser la texture, la couleur et l'étendue d'une nouvelle éruption ou d'une bosse. Cet outil est idéal pour une évaluation rapide avant une visite chez le médecin, après le bain ou chaque fois que vous remarquez un changement soudain dans le teint de votre petit!",
+        steps: [
+          {
+            title: "Repérez les risques en analysant instantanément les éruptions",
+            body: "Nous recommandons d'utiliser la vérification de la peau dès qu'une nouvelle marque, bosse ou plaque apparaît. Même si vous pouvez examiner la peau à tout moment, nous suggérons de vérifier pendant le changement de couche et l'heure du bain afin de repérer les profils fréquents dans des affections comme l'eczéma ou la miliaire (bourbouille). Il est essentiel de surveiller une éruption au-delà des 24 premières heures, car les éruptions virales évoluent ou s'étendent souvent rapidement, et le suivi de ces changements aide à déterminer si une réaction est localisée à un irritant ou si elle est le signe d'une infection.",
+          },
+          {
+            title: "Obtenez une rétroaction personnalisée selon l'âge et les symptômes de votre enfant",
+            body: "Selon l'analyse visuelle et les symptômes que vous avez notés, l'application fournit des conseils adaptés à votre enfant.",
+          },
+          {
+            title: "Apaisez ou traitez l'éruption selon les pratiques de soins reconnues",
+            body: "La vérification de la peau peut recommander des mesures de confort immédiates à la maison (comme une compresse froide ou une crème hydratante hypoallergénique) ou vous inviter à consulter un professionnel de la santé pour une évaluation clinique.",
+          },
+        ],
+      },
+      track: {
+        title: "Suivez les progrès grâce à un suivi simple",
+        body: "L'application comprend aussi des outils de suivi pour noter les médicaments, les étapes de développement et plus encore. L'information est sécurisée et peut être partagée avec votre pédiatre jusqu'à ce que l'éruption de votre enfant ait disparu.",
+        list: [],
+        action: null,
+        rash: {
+          label:
+            "Illustration : une éruption vérifiée sur quatre jours pendant qu'elle s'estompe, avec le suivi des médicaments et des étapes, et un partage sécurisé avec votre pédiatre",
+          title: "L'éruption au fil du temps",
+          points: ["Jour 1", "Jour 2", "Jour 3", "Jour 4"],
+          latest: "Dernière",
+          medication: "Médicaments",
+          milestones: "Étapes",
+          share: "Partager",
+          shareSub: "Avec votre pédiatre",
+        },
+      },
+      features: {
+        title: "Fonctionnalités de la vérification de la peau de LAM",
+        items: [
+          "Analyse instantanée des éruptions",
+          "Conseils personnalisés",
+          "Actions recommandées",
+          "Communiquez les résultats à un professionnel de la santé de votre région",
+        ],
+      },
+      conditions: {
+        title: "Des évaluations rapides de la peau pour plusieurs types d'éruptions courants",
+        intro:
+          "Beaucoup d'éruptions se ressemblent, mais examiner les détails d'une éruption à partir d'une photo aide les parents à comprendre ce qui pourrait en être la cause et quoi faire.",
+        items: [
+          {
+            name: "Dermite du siège (érythème fessier)",
+            body: "C'est l'affection cutanée la plus fréquente chez les nourrissons. Elle est généralement causée par un contact prolongé avec l'humidité, l'urine ou les selles, qui irrite la peau sensible du bébé.",
+          },
+          {
+            name: "Dermatite atopique (eczéma)",
+            body: "L'eczéma apparaît souvent au cours des six premiers mois de vie et est lié à une barrière cutanée perméable qui laisse sortir l'humidité et entrer les irritants.",
+          },
+          {
+            name: "Dermatite de contact (réaction allergique)",
+            body: "Elle survient lorsque la peau réagit à quelque chose qu'elle a touché. Les causes courantes comprennent un nouveau détergent à lessive, les bains moussants, le nickel (dans les boutons-pression et les fermetures éclair) ou même la salive (éruption due à la bave).",
+          },
+          {
+            name: "Exanthèmes viraux (éruptions virales)",
+            body: "De nombreux virus courants de l'enfance (comme la roséole, la cinquième maladie ou le syndrome pieds-mains-bouche) causent une éruption étendue pendant que le corps combat l'infection.",
+          },
+        ],
+      },
+      closingPhotoAlt: "Une mère et un père qui sourient à leur bébé qui rit sur le canapé",
+    },
   },
 
   footer: {

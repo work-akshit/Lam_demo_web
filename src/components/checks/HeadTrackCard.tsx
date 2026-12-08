@@ -61,11 +61,11 @@ export default function HeadTrackCard({ labels }: { labels: Labels }) {
         <strong>{labels.title}</strong>
       </div>
 
-      <ol className="head-track__shapes">
+      <ol className="track-card__series">
         {FLATS.map((flat, i) => (
           <li
             key={labels.points[i]}
-            className={i === last ? "head-track__shape is-latest" : "head-track__shape"}
+            className={i === last ? "track-card__point is-latest" : "track-card__point"}
             style={{ "--i": i } as CSSProperties}
           >
             <svg viewBox="0 0 64 64" fill="none">
@@ -91,8 +91,8 @@ export default function HeadTrackCard({ labels }: { labels: Labels }) {
         ))}
       </ol>
 
-      <div className="head-track__tiles">
-        <div className="head-track__tile">
+      <div className="track-card__tiles">
+        <div className="track-card__tile">
           <svg className="head-track__ring" viewBox="0 0 40 40">
             <circle cx="20" cy="20" r="15" />
             <circle className="head-track__ring-fill" cx="20" cy="20" r="15" pathLength={100} />
@@ -100,15 +100,15 @@ export default function HeadTrackCard({ labels }: { labels: Labels }) {
           <strong>{labels.tummy}</strong>
           <span>{labels.today}</span>
         </div>
-        <div className="head-track__tile">
-          <span className="head-track__ticks">
+        <div className="track-card__tile">
+          <span className="track-card__ticks">
             {[0, 1, 2].map((t) => (
-              <span key={t} className="head-track__tick" style={{ "--t": t } as CSSProperties} />
+              <span key={t} className="track-card__tick" style={{ "--t": t } as CSSProperties} />
             ))}
           </span>
           <strong>{labels.milestones}</strong>
         </div>
-        <div className="head-track__tile">
+        <div className="track-card__tile">
           <svg className="head-track__spark" viewBox="0 0 64 32" fill="none">
             <path className="draw" pathLength={1} d="M3 27C16 24 26 17 36 13S54 6 61 4" stroke="var(--lam-navy)" />
             <path className="draw" pathLength={1} d="M3 29C18 27 28 23 38 20S54 15 61 12" stroke="var(--lam-pink)" />
