@@ -32,6 +32,8 @@ const fr: Dictionary = {
     skinCheck: "Vérification de la peau",
     vitalsCheck: "Vérification des signes vitaux",
     about: "À propos",
+    aboutMission: "Mission",
+    aboutTeam: "Équipe et conseillers",
     blog: "Blogue",
     faq: "FAQ",
     ambassadors: "Ambassadeurs",
@@ -764,6 +766,173 @@ const fr: Dictionary = {
         ],
       },
       closingPhotoAlt: "Un père qui serre dans ses bras sa fille souriante dans la cuisine",
+    },
+  },
+
+  faqPage: {
+    meta: {
+      title: "Questions sur l'application LAM | LAM",
+      description:
+        "Réponses sur le fonctionnement de LAM, les âges, la confidentialité et ce que l'application fait ou ne fait pas.",
+    },
+    hero: {
+      eyebrow: "FAQ",
+      title: { text: "Questions sur ", hl: "l'application LAM" },
+      lead: "Réponses sur le fonctionnement de LAM, les âges, la confidentialité et ce que l'application fait ou ne fait pas.",
+      photoAlt: "Mère tenant son bébé souriant sur ses genoux",
+    },
+    topicsLabel: "Sujets",
+    stillTitle: "Vous avez encore une question?",
+    groups: [
+      {
+        id: "about-the-app",
+        title: "À propos de l'application",
+        items: [
+          {
+            q: "Qu'est-ce que LAM?",
+            a: "Une application iPhone qui guide les parents d'enfants de 0 à 9 ans sur les prochaines étapes quand leur enfant est malade. Elle combine un clavardage sur les symptômes (LIA), des vérifications guidées par téléphone et des outils de suivi.",
+          },
+          {
+            q: "Est-ce que LAM remplace mon pédiatre?",
+            a: "Non. LAM donne de l'information pour aider à savoir ce qui pourrait être surveillé à la maison et ce qui pourrait nécessiter un médecin. Vous et votre médecin gardez le contrôle.",
+          },
+          {
+            q: "En quoi est-ce différent de Google ou de ChatGPT?",
+            a: "Ils ne peuvent lire que ce que vous écrivez. LAM examine la gorge, la toux, la peau et plus encore de votre enfant grâce à votre téléphone, combine le tout avec les symptômes et donne des conseils conçus pour les enfants.",
+          },
+          {
+            q: "Pour quels âges?",
+            a: "Les enfants de 0 à 9 ans. La vérification de la gorge est pour les 3 à 9 ans. La vérification de la tête est pour les 0 à 12 mois. La vérification des signes vitaux est pour les 12 mois et plus.",
+          },
+          {
+            q: "Et si je fais mal la vérification?",
+            a: "L'application guide chaque étape et vous indique quand une vidéo ou un enregistrement n'est pas assez clair pour être utilisé.",
+          },
+          {
+            q: "Est-ce offert sur Android?",
+            a: "Bientôt. LAM est offert sur iPhone dès aujourd'hui.",
+          },
+          {
+            q: "LAM est-il un dispositif médical?",
+            a: "Non. LAM n'est pas un dispositif médical réglementé et n'a pas été homologué par Santé Canada ni par la FDA. Il donne de l'information pour vous aider à choisir les prochaines étapes.",
+          },
+        ],
+      },
+      {
+        id: "privacy-and-data",
+        title: "Confidentialité et données",
+        items: [
+          {
+            q: "Qui peut voir les données de mon enfant?",
+            a: "Seulement vous, et les personnes avec qui vous choisissez de les partager. Vos données sont chiffrées, jamais vendues et jamais partagées avec des annonceurs.",
+          },
+          {
+            q: "Utilisez-vous les données de mon enfant pour entraîner votre IA?",
+            a: "Seulement avec votre permission. Vous pouvez choisir de nous laisser utiliser des vérifications dépersonnalisées pour améliorer la précision. Vous pouvez changer ce choix en tout temps dans les Réglages.",
+          },
+          {
+            q: "Puis-je supprimer mes données?",
+            a: "Oui, en tout temps, dans les réglages de l'application.",
+          },
+        ],
+      },
+    ],
+    safetyTitle: "Sécurité",
+  },
+
+  about: {
+    eyebrow: "À propos",
+    tabsLabel: "Pages À propos",
+  },
+  missionPage: {
+    meta: {
+      title: "À propos de Little Angel Medical",
+      description:
+        "Conçue par des médecins, des ingénieurs et des parents pour guider les familles quand un enfant est malade.",
+    },
+    hero: {
+      title: { text: "Chaque parent mérite un deuxième avis ", hl: "à 2 h du matin." },
+      lead: "Conçue par des médecins, des ingénieurs et des parents pour guider les familles quand un enfant est malade.",
+      photoAlt: "Petite fille enlaçant par derrière sa mère qui rit",
+      // phone status bar time + the real LIA chat screen
+      clock: "2:00",
+      screenAlt: "Application LAM à 2 h du matin : un parent clavarde avec LIA, qui lui demande ce qu'il a remarqué au sujet de la fièvre de sa fille",
+    },
+    problem: {
+      title: "Le problème",
+      body: "Les enfants tombent souvent malades, habituellement quand la clinique est fermée. Les parents attendent en s'inquiétant, ou passent des heures à l'urgence pour une réponse rassurante. Une recherche de symptômes ne peut pas examiner un enfant.",
+    },
+    what: {
+      title: "Ce que nous faisons",
+      body: "Little Angel Medical transforme le téléphone dans votre poche en examen physique guidé pour les enfants. Nous combinons l'IA au jugement clinique de médecins, pour que les parents reçoivent des conseils sur les prochaines étapes et que les médecins obtiennent une meilleure information.",
+      checksLabel: "L'examen guidé, sur votre téléphone",
+      checks: ["Gorge", "Tête", "Toux", "Peau", "Signes vitaux"],
+    },
+    story: {
+      title: "Notre histoire",
+      body: "Fondée à Montréal en 2018 par un chirurgien et des ingénieurs qui sont aussi parents.",
+      photoAlt: "Parents tenant leur bébé pendant qu'une médecin souriante la salue",
+      facts: [
+        { value: "2018", label: "Fondation" },
+        { value: "Montréal", label: "Là où tout a commencé" },
+      ],
+    },
+    going: {
+      title: "Où nous allons",
+      body: "Offrir les mêmes vérifications aux lignes infirmières, aux soins virtuels et aux cliniques, pour qu'un enfant reçoive les bons soins, au bon endroit, du premier coup.",
+      pathLabel: "Les mêmes vérifications LAM, offertes aux lignes infirmières, aux soins virtuels et aux cliniques",
+      stops: ["Lignes infirmières", "Soins virtuels", "Cliniques"],
+      partnerLink: "Devenez partenaire",
+    },
+  },
+  teamPage: {
+    meta: {
+      title: "Équipe et conseillers | Little Angel Medical",
+      description:
+        "Conçue par des médecins, des ingénieurs et des parents pour guider les familles quand un enfant est malade.",
+    },
+    hero: {
+      title: { text: "Notre ", hl: "équipe" },
+      lead: "Conçue par des médecins, des ingénieurs et des parents pour guider les familles quand un enfant est malade.",
+    },
+    teamTitle: "Équipe",
+    team: [
+      {
+        name: "Dr James Lee",
+        role: "PDG et directeur médical, cofondateur",
+        bio: "Chirurgien plasticien et reconstructeur; professeur adjoint de chirurgie, Université McGill; ingénieur électrique; M. Sc. en innovation chirurgicale",
+      },
+      {
+        name: "Chirag Rakholiya",
+        role: "Directeur de la technologie",
+        bio: "Ingénieur informatique; M. Sc. en sécurité des systèmes d'information; développe la plateforme de LAM depuis 2018",
+      },
+      {
+        name: "Matthew Toews, Ph. D.",
+        role: "Directeur de l'intelligence artificielle",
+        bio: "Professeur de génie à l'ÉTS; ancien chercheur à Harvard en analyse d'images médicales",
+      },
+      {
+        name: "Chad Bitar",
+        role: "Directeur des opérations et des produits",
+        bio: "Ingénieur électrique; direction des opérations et de projets chez KBR et Jacobs",
+      },
+      {
+        name: "Dominic Lalli",
+        role: "Directeur des ventes et du développement des affaires",
+        bio: "Ingénieur diplômé de McGill; M. Sc. en systèmes de commande; directeur des ventes, Amériques, chez Zebra Technologies",
+      },
+    ],
+    photoAlt: "Photo de",
+    advisorsTitle: "Conseillers",
+    advisors: [
+      { name: "Dr Youssef Tahiri", role: "Chirurgien craniofacial pédiatrique" },
+      { name: "Piotr Duma", role: "Orthésiste crânien" },
+      { name: "Dre Catherine Charpentier", role: "Médecin généraliste" },
+    ],
+    cta: {
+      join: "Joignez-vous à notre équipe",
+      partner: "Devenez partenaire",
     },
   },
 

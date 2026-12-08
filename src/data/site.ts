@@ -15,9 +15,11 @@ export const links = {
   coughCheck: "/checks/cough/",
   skinCheck: "/checks/skin/",
   vitalsCheck: "/checks/vitals/",
-  about: "#",
+  about: "/about/mission/",
+  aboutMission: "/about/mission/",
+  aboutTeam: "/about/team/",
   blog: "#",
-  faq: "#",
+  faq: "/faq/",
   ambassadors: "#",
   contact: "#",
   partners: "#",
@@ -40,7 +42,7 @@ export const mainNav: { key: LinkKey; children?: LinkKey[] }[] = [
   { key: "home" },
   { key: "app" },
   { key: "checks", children: checkLinks },
-  { key: "about" },
+  { key: "about", children: ["aboutMission", "aboutTeam"] },
   { key: "blog" },
   { key: "faq" },
   { key: "ambassadors" },
@@ -54,6 +56,7 @@ export const footerColumns: { title: "explore" | "company"; links: LinkKey[] }[]
 ];
 
 export const transcriptHref = "#";
+export const careersHref = "#"; // TODO: careers email (copy doc 5c: "Join our team [careers email]")
 export const privacyApproachHref = "#";
 
 // TODO: real profile URLs. The icon for each network is picked in Footer.tsx by `id`.

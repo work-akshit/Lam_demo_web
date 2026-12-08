@@ -137,3 +137,41 @@ export const ArrowUpIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" />
   </Stroke>
 );
+
+// About pages: where the checks are going (nurse lines, virtual care), joining the team.
+export const HeadsetIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M4.5 14v-2a7.5 7.5 0 0115 0v2" />
+    <rect x="3.5" y="13" width="4" height="6" rx="1.5" />
+    <rect x="16.5" y="13" width="4" height="6" rx="1.5" />
+    <path d="M18.5 19a3 3 0 01-3 2.5H13" />
+  </Stroke>
+);
+
+export const VideoIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <rect x="3" y="6" width="13" height="12" rx="2" />
+    <path d="M16 10.5l5-3v9l-5-3" />
+  </Stroke>
+);
+
+export const UsersIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <circle cx="9" cy="8.5" r="3.5" />
+    <path d="M2.5 19.5a6.5 6.5 0 0113 0" />
+    <path d="M15.5 5.2a3.5 3.5 0 010 6.6M18 13.6a6.5 6.5 0 013.5 5.9" />
+  </Stroke>
+);
+
+export const ArrowRightIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M4 12h16M14 6l6 6-6 6" />
+  </Stroke>
+);
+
+export const MapPinIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Stroke {...p}>
+    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </Stroke>
+);

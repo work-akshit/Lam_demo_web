@@ -522,7 +522,8 @@ a.card:hover img {
   position: absolute;
   left: 96px;
   top: 0;
-  width: 448px;
+  /* 448px, narrower when the column is (≈900–1150px windows) so it isn't cut off */
+  width: min(448px, calc(100% - 96px));
   aspect-ratio: 4 / 5;
 }
 
@@ -966,6 +967,34 @@ a.card:hover img {
   line-height: 26px;
 }
 
+/* ---------- Emergency box (check pages, FAQ): spec "Emergency box" ---------- */
+.check-emergency {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border-left: 4px solid #b42318;
+  border-radius: 4px;
+  background: #fdecea;
+  color: #5c1a14;
+}
+.check-emergency__icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  color: #b42318;
+}
+.check-emergency__title {
+  font-weight: 600;
+  color: #b42318;
+}
+@media (max-width: 900px) {
+  .check-emergency {
+    padding: 16px 18px;
+  }
+}
+
 /* ---------- Testimonials ---------- */
 .quote {
   margin: 0;
@@ -1312,6 +1341,17 @@ a.card:hover img {
 .card__badge img {
   width: 46px;
   height: 46px;
+}
+/* A static tile (beside a page title, in a row of checks) */
+.card__badge--inline {
+  position: static;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+.card__badge--inline img {
+  width: 38px;
+  height: 38px;
 }
 /* The five narrower cards on The App page */
 .five .card__visual {

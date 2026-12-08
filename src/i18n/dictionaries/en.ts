@@ -29,6 +29,8 @@ const en = {
     skinCheck: "Skin Check",
     vitalsCheck: "Vitals Check",
     about: "About",
+    aboutMission: "Mission",
+    aboutTeam: "Team & advisors",
     blog: "Blog",
     faq: "FAQ",
     ambassadors: "Ambassadors",
@@ -776,6 +778,179 @@ const en = {
         ],
       },
       closingPhotoAlt: "Father hugging his smiling daughter in the kitchen",
+    },
+  },
+
+  // FAQ page (copy doc 4b, word for word; SEO from the design spec).
+  faqPage: {
+    meta: {
+      title: "Questions About the LAM App | LAM",
+      description: "Answers about how LAM works, ages, privacy and what the app does and does not do.",
+    },
+    hero: {
+      eyebrow: "FAQ",
+      // Our wording (the copy doc has no FAQ headline); built from the spec's SEO title.
+      title: { text: "Questions about ", hl: "the LAM app" },
+      lead: "Answers about how LAM works, ages, privacy and what the app does and does not do.",
+      photoAlt: "Mother holding her smiling baby on her lap",
+    },
+    topicsLabel: "Topics",
+    stillTitle: "Still have a question?",
+    groups: [
+      {
+        id: "about-the-app",
+        title: "About the app",
+        items: [
+          {
+            q: "What is LAM?",
+            a: "An iPhone app that gives parents of children 0–9 guidance on next steps when their child is sick. It combines a symptom chat (LIA), guided phone checks and trackers.",
+          },
+          {
+            q: "Does it replace my pediatrician?",
+            a: "No. LAM gives information to help guide what could be watched at home and what may need a doctor. You and your doctor stay in charge.",
+          },
+          {
+            q: "How is it different from Google or ChatGPT?",
+            a: "They can only read what you type. LAM looks at your child's throat, cough, skin and more through your phone, combines it with symptoms, and gives guidance built for children.",
+          },
+          {
+            q: "What ages does it work for?",
+            a: "Children 0–9. Throat Check is for ages 3–9. Head Check is for 0–12 months. Vitals is for 12 months and up.",
+          },
+          {
+            q: "What if I do the check wrong?",
+            a: "The app guides each step and tells you when a video or recording isn't clear enough to use.",
+          },
+          {
+            q: "Is it available on Android?",
+            a: "Coming soon. LAM is available on iPhone today.",
+          },
+          {
+            q: "Is LAM a medical device?",
+            a: "No. LAM is not a regulated medical device and has not been cleared by Health Canada or the FDA. It gives information to help you decide on next steps.",
+          },
+        ],
+      },
+      {
+        id: "privacy-and-data",
+        title: "Privacy and data",
+        items: [
+          {
+            q: "Who can see my child's data?",
+            a: "Only you, and anyone you choose to share it with. Your data is encrypted, never sold and never shared with advertisers.",
+          },
+          {
+            // TODO: confirm. The copy doc gives this as example wording, to match the consent policy.
+            q: "Do you use my child's data to train your AI?",
+            a: "Only with your permission. You can choose to let us use de-identified checks to improve accuracy. You can change this anytime in Settings.",
+          },
+          {
+            q: "Can I delete my data?",
+            a: "Yes, anytime, from the app settings.",
+          },
+          // TODO: "Where is my data stored?" goes here once the region is confirmed (copy doc: "[Canada / US region, confirm]").
+        ],
+      },
+    ],
+    // Safety (one question): shown as the emergency box, text from `checkPage.emergency`.
+    safetyTitle: "Safety",
+  },
+
+  // About (copy doc 5a–5c). Two pages: Mission, and Team & advisors.
+  about: {
+    eyebrow: "About",
+    tabsLabel: "About pages",
+  },
+  missionPage: {
+    meta: {
+      title: "About Little Angel Medical",
+      description: "Built by physicians, engineers and parents to help families with guidance when a child is sick.",
+    },
+    hero: {
+      title: { text: "Every parent deserves a second opinion ", hl: "at 2 a.m." },
+      // The spec's About description, used as the lead (the copy doc has none).
+      lead: "Built by physicians, engineers and parents to help families with guidance when a child is sick.",
+      photoAlt: "Little girl hugging her laughing mother from behind",
+      // phone status bar time + the real LIA chat screen
+      clock: "2:00",
+      screenAlt: "LAM app at 2:00 a.m.: a parent chatting with LIA, who asks what they have noticed about their daughter's fever",
+    },
+    problem: {
+      title: "The problem",
+      body: "Children get sick often, usually when the clinic is closed. Parents either wait and worry, or spend hours in an emergency room for a reassuring answer. Symptom searches can't look at a child.",
+    },
+    what: {
+      title: "What we do",
+      body: "Little Angel Medical turns the phone in your pocket into a guided physical exam for children. We combine AI with the clinical judgment of physicians, so parents get guidance on next steps and doctors get better information.",
+      checksLabel: "The guided exam, on your phone",
+      checks: ["Throat", "Head", "Cough", "Skin", "Vitals"],
+    },
+    story: {
+      title: "Our story",
+      // TODO: the copy doc asks for 1–2 more sentences on the founding story.
+      body: "Founded in Montréal in 2018 by a surgeon and engineers who are also parents.",
+      photoAlt: "Parents holding their baby while a smiling doctor greets her",
+      facts: [
+        { value: "2018", label: "Founded" },
+        { value: "Montréal", label: "Where it started" },
+      ],
+    },
+    going: {
+      title: "Where we're going",
+      body: "Bringing the same checks to nurse lines, virtual care and clinics, so a child gets the right care, at the right place, the first time.",
+      // Not a sequence: the same checks, offered by each of these services on its own.
+      pathLabel: "The same LAM checks, brought to nurse lines, virtual care and clinics",
+      stops: ["Nurse lines", "Virtual care", "Clinics"],
+      partnerLink: "Partner with us",
+    },
+  },
+  teamPage: {
+    meta: {
+      title: "Team and Advisors | Little Angel Medical",
+      description: "Built by physicians, engineers and parents to help families with guidance when a child is sick.",
+    },
+    hero: {
+      title: { text: "Our ", hl: "team" },
+      lead: "Built by physicians, engineers and parents to help families with guidance when a child is sick.",
+    },
+    teamTitle: "Team",
+    team: [
+      {
+        name: "Dr. James Lee",
+        role: "CEO & CMO, co-founder",
+        bio: "Plastic and reconstructive surgeon; assistant professor of surgery, McGill University; electrical engineer; MSc in surgical innovation",
+      },
+      {
+        name: "Chirag Rakholiya",
+        role: "CTO",
+        bio: "Computer engineer; MSc in information systems security; has built LAM's platform since 2018",
+      },
+      {
+        name: "Matthew Toews, PhD",
+        role: "Chief AI Officer",
+        bio: "Engineering professor at ÉTS; former Harvard researcher in medical image analysis",
+      },
+      {
+        name: "Chad Bitar",
+        role: "COO & CPO",
+        bio: "Electrical engineer; operations and project leadership at KBR and Jacobs",
+      },
+      {
+        name: "Dominic Lalli",
+        role: "Head of Sales & Business Development",
+        bio: "McGill engineer; MSc in control systems; Head of Sales, Americas at Zebra Technologies",
+      },
+    ],
+    photoAlt: "Headshot of",
+    advisorsTitle: "Advisors",
+    advisors: [
+      { name: "Dr. Youssef Tahiri", role: "Pediatric craniofacial surgeon" },
+      { name: "Piotr Duma", role: "Cranial orthotist" },
+      { name: "Dr. Catherine Charpentier", role: "General practitioner" },
+    ],
+    cta: {
+      join: "Join our team",
+      partner: "Partner with us",
     },
   },
 

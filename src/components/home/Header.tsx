@@ -23,8 +23,10 @@ const buildNav = (locale: Locale, t: Dictionary): NavItem[] =>
     children: children?.map((c) => ({ key: c, label: t.links[c], href: hrefFor(c, locale) })),
   }));
 
-/** Desktop "Checks ▾" dropdown */
-function ChecksMenu({ label, items, current }: { label: string; items: NavLink[]; current: LinkKey }) {
+/** Desktop dropdown ("Checks ▾", "About ▾") */
+type DropMenuProps = { id: string; label: string; items: NavLink[]; current: LinkKey };
+
+function DropMenu({ id, label, items, current }: DropMenuProps) {
   const active = items.some((item) => item.key === current);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -51,14 +53,14 @@ function ChecksMenu({ label, items, current }: { label: string; items: NavLink[]
         type="button"
         className={active ? "nav__trigger is-active" : "nav__trigger"}
         aria-expanded={open}
-        aria-controls="checks-menu"
+        aria-controls={id}
         onClick={() => setOpen((v) => !v)}
       >
         {label}
         <ChevronDownIcon width={14} height={14} />
       </button>
       {open && (
-        <ul id="checks-menu" className="nav__dropdown">
+        <ul id={id} className="nav__dropdown">
           {items.map((item) => (
             <li key={item.label}>
               <a
@@ -87,7 +89,8 @@ type MobileMenuProps = {
 };
 
 function MobileMenu({ open, onClose, nav, partners, current, t }: MobileMenuProps) {
-  const [checksOpen, setChecksOpen] = useState(false);
+  // which sub-list is expanded (one at a time)
+  const [openSub, setOpenSub] = useState<LinkKey | null>(null);
   let i = 0;
   const stagger = (): CSSProperties => ({ "--i": i++ }) as CSSProperties;
 
@@ -100,15 +103,15 @@ function MobileMenu({ open, onClose, nav, partners, current, t }: MobileMenuProp
               <button
                 type="button"
                 className="mobile-menu__link"
-                aria-expanded={checksOpen}
-                aria-controls="mobile-checks"
-                onClick={() => setChecksOpen((v) => !v)}
+                aria-expanded={openSub === item.key}
+                aria-controls={`mobile-${item.key}`}
+                onClick={() => setOpenSub((v) => (v === item.key ? null : item.key))}
               >
                 {item.label}
                 <ChevronDownIcon width={18} height={18} />
               </button>
-              <div id="mobile-checks" className="mobile-menu__sub" data-open={checksOpen}>
-                <div inert={!checksOpen}>
+              <div id={`mobile-${item.key}`} className="mobile-menu__sub" data-open={openSub === item.key}>
+                <div inert={openSub !== item.key}>
                   {item.children.map((child) => (
                     <a
                       key={child.label}
@@ -193,7 +196,13 @@ export default function Header({ locale, t, current = "home", path = "/" }: Head
         <nav className="nav" aria-label={t.header.mainNavAria}>
           {nav.map((item) =>
             item.children ? (
-              <ChecksMenu key={item.key} label={item.label} items={item.children} current={current} />
+              <DropMenu
+                key={item.key}
+                id={`${item.key}-menu`}
+                label={item.label}
+                items={item.children}
+                current={current}
+              />
             ) : (
               <a key={item.key} href={item.href} aria-current={item.key === current ? "page" : undefined}>
                 {item.label}

@@ -6,16 +6,7 @@
   align-items: center;
   gap: 12px;
 }
-.card__badge--inline {
-  position: static;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-}
-.card__badge--inline img {
-  width: 38px;
-  height: 38px;
-}
+/* .card__badge--inline: shared, in home.css */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -696,30 +687,10 @@
 }
 
 /* ---------- Emergency box ---------- */
+/* Emergency box: shared, in home.css */
 .check-emergency-sec {
   padding-top: 64px;
   padding-bottom: 64px;
-}
-.check-emergency {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px 24px;
-  border-left: 4px solid #b42318;
-  border-radius: 4px;
-  background: #fdecea;
-  color: #5c1a14;
-}
-.check-emergency__icon {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  margin-top: 1px;
-  color: #b42318;
-}
-.check-emergency__title {
-  font-weight: 600;
-  color: #b42318;
 }
 
 /* ---------- Hover (real mouse, wide screens) ---------- */
@@ -850,9 +821,6 @@
   .check-emergency-sec {
     padding-top: 40px;
     padding-bottom: 40px;
-  }
-  .check-emergency {
-    padding: 16px 18px;
   }
 }
 
